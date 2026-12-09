@@ -12,8 +12,8 @@ from pathlib import Path
 REPO = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
 BASE = "https://dh-developers-bay.vercel.app"
 WA = "233200584558"
-src = (REPO / "index.html").read_text()
-BASE_CSS = src[src.index("<style>") + 7: src.index("</style>")]
+# The pages carry their own copy of the brand styles, so they don't depend on the main page.
+BASE_CSS = (Path(__file__).resolve().parent / "lp_base.css").read_text()
 # Root-relative image paths so the pages work at /keelson-court, /keelson-court/ and /keelson-court/invest
 BASE_CSS = BASE_CSS.replace("url(\"data:", "url(\"data:")
 e = html.escape
@@ -208,7 +208,7 @@ def page(p):
 
 <header class="nav lp-nav">
   <div class="wrap bar">
-    <a href="/" class="lockup" data-cross="Home">
+    <a href="#top" class="lockup" aria-label="DH Developers, back to top">
       <img src="/images/dh-mark.png" alt="DH Developers" width="48" height="26" />
       <span class="rule" aria-hidden="true"></span>
       <span class="word"><b>DH</b><span>DEVELOPERS</span></span>
@@ -389,10 +389,9 @@ def page(p):
 
 <footer class="lp-foot">
   <div class="wrap">
-    <a href="/" class="lockup"><img src="/images/dh-mark-flat.png" alt="DH Developers" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></a>
+    <a href="#top" class="lockup" aria-label="DH Developers, back to top"><img src="/images/dh-mark-flat.png" alt="DH Developers" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></a>
     <span class="slg">The Gold Standard</span>
     <div class="links">
-      <a href="/">All developments</a>
       <a href="https://wa.me/{WA}" id="foot-wa" target="_blank" rel="noopener">WhatsApp</a>
       <a href="tel:+233200440730">+233 200 440 730</a>
       <a href="https://instagram.com/dhdevelopersgh" target="_blank" rel="noopener">@dhdevelopersgh</a>
