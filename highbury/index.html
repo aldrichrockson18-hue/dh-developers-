@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Highbury, East Legon Adjiringanor · DH Developers</title>
+<meta name="description" content="A gated family community in Adjiringanor: apartments from $75,000 and detached homes from $320,000. Reserve with $5,000." />
+<meta name="theme-color" content="#FDFCF9" />
+<link rel="icon" type="image/png" href="/images/favicon.png" />
+<link rel="canonical" href="https://dh-developers-bay.vercel.app/highbury" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="DH Developers" />
+<meta property="og:url" content="https://dh-developers-bay.vercel.app/highbury" />
+<meta property="og:title" content="Highbury, East Legon Adjiringanor · DH Developers" />
+<meta property="og:description" content="A gated family community in Adjiringanor: apartments from $75,000 and detached homes from $320,000. Reserve with $5,000." />
+<meta property="og:image" content="https://dh-developers-bay.vercel.app/images/og-highbury.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Render of Highbury&#x27;s detached homes and apartment building" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://dh-developers-bay.vercel.app/images/og-highbury.jpg" />
+<link rel="preload" as="image" href="/images/highbury-sketch.webp" fetchpriority="high" />
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  /* DH brand palette — Ivory 45 · Sand 30 · Stone 12 · Gold 8 · Umber 5 */
+  :root {
+    --ivory: #FDFCF9; --sand: #E8DFCB; --stone: #B3A88F; --gold: #C6A14E; --umber: #1C1914;
+    --sand-tint: #F4EFE6;            /* light sand, as used on the guide's panels */
+    --line: #E5DDCC;                 /* hairline from sand */
+    --ink-2: rgba(28,25,20,.72);     /* umber, softened for secondary text */
+    --on-dark-2: rgba(253,252,249,.68);
+    --radius: 2px;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;  /* display · headlines · wordmark · slogan */
+    --body: "Hanken Grotesk", system-ui, sans-serif;            /* body · captions · UI · numbers */
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); font-weight: 400; background: var(--ivory); color: var(--umber); -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 48rem) { .wrap { padding-inline: 2.5rem; } }
+
+  /* Type — Archivo only at display sizes (18px+); labels, UI and numbers in Hanken */
+  .label { font-family: var(--body); font-weight: 500; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+  .eyebrow { color: var(--umber); display: flex; align-items: center; gap: .75rem; }
+  .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: var(--gold); flex: none; }
+  .muted { color: var(--ink-2); }
+  h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; line-height: 1.12; text-wrap: balance; }
+  .h2 { font-size: clamp(2rem, 4.2vw, 3.125rem); margin-top: 1rem; }
+  .caps-head { font-family: var(--display); font-weight: 500; font-size: 1.125rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; }
+  .lede { font-weight: 300; font-size: 1.125rem; }
+  section { scroll-margin-top: 5.5rem; }
+
+  /* Buttons — square, Hanken Medium caps, umber */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; height: 3rem; padding: 0 1.5rem; border: 1px solid var(--umber); border-radius: var(--radius); font-family: var(--body); font-weight: 500; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease); }
+  .btn svg { width: 12px; height: 12px; flex: none; transition: transform .35s var(--ease); }
+  .btn:hover svg { transform: translate(2px,-2px); }
+  .btn-solid { background: var(--umber); color: var(--ivory); }
+  .btn-solid:hover { background: transparent; color: var(--umber); }
+  .btn-line:hover { background: var(--umber); color: var(--ivory); }
+  .sq { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--umber); border-radius: var(--radius); flex: none; transition: background .25s, color .25s; }
+  .sq svg { width: 13px; height: 13px; }
+  .sq:hover, .sq.fill { background: var(--umber); color: var(--ivory); }
+  .sq.fill:hover { background: transparent; color: var(--umber); }
+  .tag { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 .625rem; border: 1px solid var(--stone); border-radius: var(--radius); font-size: .75rem; font-weight: 500; letter-spacing: .06em; white-space: nowrap; background: var(--ivory); }
+
+  /* Header — solid panel, horizontal lockup */
+  header.nav { position: sticky; top: 0; z-index: 50; background: var(--ivory); border-bottom: 1px solid var(--line); }
+  .nav .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.5rem; }
+  .lockup { display: flex; align-items: center; gap: .875rem; }
+  .lockup img { width: 48px; height: auto; }
+  .lockup .rule { width: 1px; height: 2rem; background: var(--stone); }
+  .lockup .word { display: flex; flex-direction: column; line-height: 1; font-family: var(--display); }
+  .lockup .word b { font-weight: 600; font-size: 1.125rem; letter-spacing: .16em; }
+  .lockup .word span { font-weight: 500; font-size: .5625rem; letter-spacing: .42em; margin-top: .3rem; }
+  .nav ul { display: none; gap: 2rem; }
+  .nav ul a { font-size: .9375rem; color: var(--ink-2); transition: color .2s, border-color .2s; padding-block: .5rem; border-bottom: 1px solid transparent; }
+  .nav ul a:hover { color: var(--umber); border-color: var(--gold); }
+  .nav .btn { height: 2.75rem; padding: 0 1.125rem; }
+  @media (min-width: 62rem) { .nav ul { display: flex; } .menu-btn { display: none !important; } .menu { display: none !important; } }
+  .nav-r { display: flex; align-items: center; gap: .5rem; }
+  .menu { border-top: 1px solid var(--line); background: var(--ivory); }
+  .menu ul { display: grid !important; gap: 0; padding-block: .5rem 1rem; }
+  .nav .menu a { display: block; color: var(--umber); padding: .875rem 0; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 500; font-size: 1.125rem; }
+  .nav .menu li:last-child a { border-bottom: 0; color: var(--ink-2); }
+  .menu-btn svg { width: 16px; height: 16px; }
+  .menu-btn[aria-expanded="true"] { background: var(--umber); color: var(--ivory); }
+  @media (max-width: 26rem) { .nav-r .btn { display: none; } }
+  @media (max-width: 23rem) { .lockup .rule, .lockup .word { display: none; } }
+  @media (max-width: 30rem) { .nav .btn { padding: 0 .875rem; letter-spacing: .12em; } }
+
+  /* Hero — headline over a framed sketch, the render floating as proof */
+  .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+  .hero-top { display: grid; gap: 1.5rem; }
+  @media (min-width: 60rem) { .hero-top { grid-template-columns: 1.45fr 1fr; gap: 4rem; align-items: end; } }
+  .place { display: flex; flex-wrap: wrap; align-items: baseline; gap: .375rem 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); max-width: 40rem; }
+  .place .caps-head { position: relative; padding-left: 2.5rem; }
+  .place .caps-head::before { content: ""; position: absolute; left: 0; top: 50%; width: 1.75rem; height: 1px; background: var(--gold); }
+  .place .where { color: var(--ink-2); font-size: 1rem; }
+  .place .from { font-weight: 500; font-size: 1.125rem; }
+  @media (min-width: 40rem) { .place .from { margin-left: auto; } }
+  .hero h1 { font-size: clamp(2.375rem, 5.4vw, 4.5rem); line-height: 1.05; margin-top: 1rem; max-width: 16ch; }
+  .hero .lede { max-width: 30rem; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.5rem; }
+  .stage { position: relative; }
+  .stage .sketch { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--sand); }
+  @media (max-width: 40rem) { .stage .sketch { aspect-ratio: 4 / 3; } }
+  /* Hero carousel: each development rises floor by floor as a sketch, then its render wipes in. The promise, then the proof. */
+  .stage .sketch { position: relative; }
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility 0s .9s; }
+  .slide.on { opacity: 1; visibility: visible; transition: opacity .9s var(--ease), visibility 0s; z-index: 1; }
+  .slide .drift { position: absolute; inset: 0; }
+  .slide.on .drift { animation: drift 12s ease-in-out forwards; }
+  .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide .ghost { opacity: .16; filter: grayscale(1); }
+  .slide .sk { clip-path: inset(100% 0 0 0); }
+  .slide .rd { clip-path: inset(0 100% 0 0); }
+  .slide .level { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); opacity: 0; }
+  .slide .wipe { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--gold); opacity: 0; }
+  .slide.on .sk { animation: rise 3s steps(10, end) .3s forwards; }
+  .slide.on .level { animation: level 3s steps(10, end) .3s forwards; }
+  .slide.on .rd { animation: reveal 1.5s var(--ease) 4.6s forwards; }
+  .slide.on .wipe { animation: sweep 1.5s var(--ease) 4.6s forwards; }
+  .stage .stamp { display: grid; }
+  .stage .stamp > span { grid-area: 1 / 1; transition: opacity .5s; }
+  .stage .stamp .s2 { opacity: 0; }
+  .stage.proofed .stamp .s1 { opacity: 0; } .stage.proofed .stamp .s2 { opacity: 1; }
+  @keyframes rise { to { clip-path: inset(0 0 0 0); } }
+  @keyframes level { 0% { bottom: 0; opacity: 1; } 99% { bottom: 100%; opacity: 1; } 100% { bottom: 100%; opacity: 0; } }
+  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.05) translate(-1%, -1%); } }
+  @keyframes reveal { to { clip-path: inset(0 0 0 0); } }
+  @keyframes sweep { 0% { left: 0; opacity: 1; } 99% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  /* Development switcher with a progress line under the active one */
+  .switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: clamp(2rem, 5vw, 3rem); margin-bottom: .75rem; }
+  .switch button { text-align: left; padding: .75rem 0 .5rem; border-top: 1px solid var(--line); position: relative; display: grid; gap: .125rem; opacity: .55; transition: opacity .3s; }
+  .switch button:hover, .switch button[aria-selected="true"] { opacity: 1; }
+  .switch button::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--umber); }
+  .switch button[aria-selected="true"]::before { width: var(--p, 0%); }
+  .switch b { font-family: var(--display); font-weight: 500; font-size: clamp(1rem, 1.6vw, 1.125rem); }
+  .switch span { font-size: .8125rem; color: var(--ink-2); }
+  @media (max-width: 40rem) { .switch span { display: none; } }
+  .stage .ctrl { position: absolute; z-index: 3; right: 1rem; bottom: 3.5rem; display: flex; gap: .375rem; }
+  .stage .ctrl .sq { background: var(--ivory); border-color: var(--ivory); width: 2.5rem; height: 2.5rem; }
+  .stage .ctrl .sq:hover { background: var(--umber); border-color: var(--umber); color: var(--ivory); }
+  @media (min-width: 56rem) { .stage .ctrl { bottom: auto; top: 1rem; right: auto; left: 50%; translate: -50% 0; } }
+  .proof img { transition: opacity .4s; }
+
+  /* Parallax images */
+  [data-px] { overflow: hidden; }
+  [data-px] img { transform: translateY(var(--py, 0)) scale(1.12); will-change: transform; }
+
+  /* Gold cursor with ripple trail (mouse and trackpad only) */
+  .cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .3s, width .3s var(--ease), height .3s var(--ease), background .3s, margin .3s var(--ease); }
+  .cur-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--gold); }
+  .cur-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid var(--gold); }
+  .cur-ring.hot { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(198,161,78,.12); }
+  .cur-on .cur-dot, .cur-on .cur-ring { opacity: 1; }
+  #ripples { position: fixed; inset: 0; z-index: 9998; pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) { html.cur, html.cur * { cursor: none !important; } }
+  .stage .stamp { position: absolute; left: 1rem; top: 1rem; z-index: 3; }
+  .proof { z-index: 3; }
+  .proof { display: none; position: absolute; right: 1.25rem; top: 1.25rem; width: 17.5rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; transition: transform .4s var(--ease); }
+  .proof:hover { transform: translateY(-3px); }
+  @media (min-width: 56rem) { .proof { display: block; } }
+  .proof img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--radius); }
+  .proof .b { padding: .875rem .5rem .375rem; }
+  .proof .row { display: flex; justify-content: space-between; align-items: end; gap: .5rem; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+  .proof .price { font-size: 1.25rem; font-weight: 500; line-height: 1.1; }
+  .proof .price small, .card .price small { display: block; font-size: .75rem; font-weight: 400; color: var(--ink-2); }
+
+  .finder { position: relative; margin: -2.25rem 1rem 0; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; display: grid; gap: .5rem; }
+  @media (min-width: 48rem) { .finder { margin-inline: 2rem; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; padding: .5rem .5rem .5rem 1.25rem; } }
+  .finder label { display: flex; flex-direction: column; gap: .125rem; padding: .5rem .75rem; background: var(--sand-tint); border-radius: var(--radius); }
+  @media (min-width: 48rem) { .finder label { background: none; border-right: 1px solid var(--line); border-radius: 0; padding: .25rem 1rem .25rem 0; } .finder label + label { padding-left: .25rem; } }
+  .finder .k { font-size: .6875rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+  .finder select { appearance: none; -webkit-appearance: none; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231C1914' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right center; font-weight: 500; font-size: 1rem; padding-right: 1.25rem; cursor: pointer; width: 100%; }
+
+  .figures { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: clamp(2rem, 5vw, 3rem); border-top: 1px solid var(--line); }
+  @media (min-width: 48rem) { .figures { grid-template-columns: repeat(4, 1fr); } }
+  .figures div { padding: 1.5rem 1.25rem 1.5rem 0; }
+  .figures div:nth-child(n+2) { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+  @media (max-width: 47.99rem) { .figures div:nth-child(3) { border-left: 0; padding-left: 0; } .figures div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+  .figures b { display: block; font-family: var(--body); font-weight: 300; font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1; letter-spacing: -.01em; }
+  .figures span { display: block; margin-top: .625rem; font-size: .875rem; color: var(--ink-2); }
+
+  /* Blocks */
+  .block { padding-block: clamp(4.5rem, 10vw, 7.5rem); }
+  .sand { background: var(--sand); }
+  .head { display: grid; gap: 1.25rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  @media (min-width: 56rem) { .head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
+  .head > p { max-width: 30rem; }
+
+  /* Slogan band */
+  .slogan { display: grid; justify-items: center; text-align: center; gap: 1.25rem; padding-block: clamp(3.5rem, 8vw, 5.5rem); border-bottom: 1px solid var(--line); }
+  .slogan img { width: 76px; }
+  .slogan .s { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 3vw, 1.875rem); letter-spacing: .3em; text-transform: uppercase; padding-left: .3em; }
+  .slogan .rule { width: 3rem; height: 1px; background: var(--gold); }
+  .slogan p { max-width: 38rem; }
+
+  /* Sketch / render compare */
+  .compare { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--sand); user-select: none; --pos: 50%; }
+  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .compare .top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; background: var(--ivory); pointer-events: none; }
+  .compare .knob { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 3rem; height: 3rem; border-radius: var(--radius); background: var(--ivory); color: var(--umber); display: grid; place-items: center; }
+  .compare .tag { position: absolute; top: 1rem; pointer-events: none; border-color: var(--ivory); }
+  .compare .tag.l { left: 1rem; } .compare .tag.r { right: 1rem; }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .compare-cap { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .875rem; }
+
+  /* Projects accordion */
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  .tabs button { height: 2.5rem; padding: 0 1rem; border: 1px solid var(--umber); border-radius: var(--radius); font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: background .25s, color .25s; }
+  .tabs button[aria-pressed="true"] { background: var(--umber); color: var(--ivory); }
+  .proj { border-top: 1px solid rgba(28,25,20,.16); }
+  .proj:last-child { border-bottom: 1px solid rgba(28,25,20,.16); }
+  .proj[hidden] { display: none; }
+  .proj > button { width: 100%; display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1rem 1.5rem; align-items: center; padding: 1.25rem 0; text-align: left; }
+  @media (min-width: 56rem) { .proj > button { grid-template-columns: 8rem 1.1fr 1.4fr auto; } }
+  .proj .thumb { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; transition: opacity .3s; }
+  .proj .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .proj .name { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.15; }
+  .proj .loc { display: block; font-family: var(--body); font-size: .875rem; color: var(--ink-2); margin-top: .25rem; }
+  .proj .line { display: none; color: var(--ink-2); font-size: .9375rem; max-width: 26rem; }
+  @media (min-width: 56rem) { .proj .line { display: block; } }
+  .proj .sq svg { transition: transform .4s var(--ease); }
+  .proj > button[aria-expanded="true"] .sq { background: var(--umber); color: var(--ivory); }
+  .proj > button[aria-expanded="true"] .sq svg { transform: rotate(45deg); }
+  .proj > button[aria-expanded="true"] .thumb { opacity: .4; }
+  .proj .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+  .proj .panel > div { overflow: hidden; }
+  .proj.open .panel { grid-template-rows: 1fr; }
+  .proj .inner { background: var(--ivory); border-radius: var(--radius); padding: .625rem; display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
+  @media (min-width: 56rem) { .proj .inner { grid-template-columns: 1.35fr 1fr; padding: .75rem; gap: 2.5rem; } }
+  .proj .gal .main { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/10; background: var(--sand-tint); position: relative; }
+  .proj .gal .main img { width: 100%; height: 100%; object-fit: cover; transition: opacity .35s; }
+  .proj .gal .main .tag { position: absolute; left: .75rem; bottom: .75rem; }
+  .proj .gal .strip { display: flex; gap: .5rem; margin-top: .5rem; }
+  .proj .gal .strip button { flex: 1; max-width: 6.5rem; aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; opacity: .5; transition: opacity .25s; }
+  .proj .gal .strip button[aria-current="true"], .proj .gal .strip button:hover { opacity: 1; }
+  .proj .gal .strip img { width: 100%; height: 100%; object-fit: cover; }
+  .proj .copy { padding: .5rem .5rem 1rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  @media (min-width: 56rem) { .proj .copy { padding: 1.5rem 1.5rem 1.5rem 0; } }
+  .proj .copy .tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .proj .copy .quote { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; text-wrap: balance; }
+  .proj dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .proj dt { font-size: .6875rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+  .proj dd { font-weight: 500; margin-top: .25rem; }
+  .proj .copy .btn { align-self: flex-start; margin-top: auto; }
+
+  /* Homes & prices */
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 20rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 1rem; }
+  .rail::-webkit-scrollbar { display: none; }
+  @media (min-width: 64rem) { .rail { grid-auto-columns: calc((100% - 3rem) / 4); } }
+  .card[hidden] { display: none; }
+  .card { scroll-snap-align: start; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; transition: border-color .3s; }
+  .card:hover { border-color: var(--stone); }
+  .card .ph { position: relative; overflow: hidden; aspect-ratio: 5/4; background: var(--sand-tint); }
+  .card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .card:hover .ph img { transform: scale(1.04); }
+  .card .ph .tag { position: absolute; top: .75rem; left: .75rem; border-color: var(--ivory); }
+  .card .b { padding: 1.125rem; display: flex; flex-direction: column; gap: .625rem; flex: 1; }
+  .card .meta { font-size: .8125rem; color: var(--ink-2); }
+  .card h3 { font-family: var(--display); font-weight: 500; font-size: 1.1875rem; line-height: 1.2; }
+  .card .tags { display: flex; gap: .375rem; flex-wrap: wrap; }
+  .card .tags .tag { border-color: var(--line); }
+  .card .foot { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: .875rem; border-top: 1px solid var(--line); }
+  .card .price { font-weight: 500; font-size: 1.375rem; line-height: 1.15; }
+  .rail-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1rem; }
+  .rail-note { flex: 1 1 100%; font-size: .8125rem; color: var(--ink-2); order: 3; }
+  .plan-link { align-self: flex-start; font-size: .8125rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); padding: .125rem 0; }
+  .plan-link:hover { color: var(--umber); }
+  dialog.plan-dlg { margin: auto; border: 0; border-radius: var(--radius); padding: 0; width: min(64rem, 94vw); max-height: 92vh; background: var(--ivory); color: var(--umber); }
+  dialog.plan-dlg::backdrop { background: rgba(28,25,20,.6); }
+  .plan-dlg .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  .plan-dlg img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: #fff; }
+  .plan-dlg .bot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--ink-2); }
+  .progress { flex: 1; height: 1px; background: var(--line); overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 30%; background: var(--umber); transition: transform .15s linear; }
+  .rail-ctrl .arrows { display: flex; gap: .5rem; }
+
+  /* Inside the homes */
+  .inside { display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .inside { grid-template-columns: 1fr 1.25fr; gap: 1.5rem; } }
+  .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; align-content: center; padding-block: 1.25rem; }
+  .mosaic button { aspect-ratio: 3/4; border-radius: var(--radius); overflow: hidden; opacity: .5; transition: opacity .35s; }
+  .mosaic button:nth-child(4n+2) { transform: translateY(1.25rem); }
+  .mosaic button:nth-child(4n+4) { transform: translateY(-1rem); }
+  .mosaic button[aria-current="true"], .mosaic button:hover { opacity: 1; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; }
+  .viewer { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--sand-tint); min-height: 28rem; }
+  @media (min-width: 56rem) { .viewer { min-height: 36rem; } }
+  .viewer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s var(--ease); }
+  .viewer .tag { position: absolute; left: 1rem; bottom: 1rem; border-color: var(--ivory); }
+  .viewer .count { position: absolute; right: 1rem; bottom: 1rem; background: var(--ivory); padding: .25rem .625rem; border-radius: var(--radius); font-size: .8125rem; font-weight: 500; }
+
+  /* Location */
+  .loc { display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .loc { grid-template-columns: 1fr 2fr; gap: 1.5rem; } }
+  .loc-list { display: grid; gap: .5rem; align-content: start; }
+  .loc-list button { width: 100%; text-align: left; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.125rem; display: grid; gap: .25rem; transition: background .25s, border-color .25s; }
+  .loc-list button b { font-family: var(--display); font-weight: 500; font-size: 1.125rem; }
+  .loc-list button span { font-size: .875rem; color: var(--ink-2); }
+  .loc-list button[aria-selected="true"] { background: var(--sand); border-color: var(--sand); }
+  .loc-list .office { display: grid; gap: .25rem; padding: 1rem 1.125rem; font-size: .875rem; color: var(--ink-2); }
+  .map { position: relative; min-height: 22rem; border-radius: var(--radius); overflow: hidden; background: var(--sand-tint); }
+  @media (min-width: 56rem) { .map { min-height: 28rem; } }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) sepia(.12); }
+  .map-open { position: absolute; left: 1rem; bottom: 1rem; }
+
+  /* Payment plan */
+  .plan .grid { display: grid; gap: 3rem; }
+  .plan .steps[hidden], #k-plans-wrap[hidden] { display: none; }
+  .plan .tabs button { background: transparent; }
+  .plan .tabs button[aria-selected="true"] { background: var(--umber); color: var(--ivory); }
+  @media (min-width: 60rem) { .plan .grid { grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; } }
+  .plan .intro p.muted { margin-top: 1.25rem; max-width: 26rem; }
+  .plan .intro .btn { margin-top: 2rem; }
+  .steps-h { margin-bottom: 1rem; color: var(--ink-2); }
+  .k-plans { margin-top: clamp(3.5rem, 7vw, 5rem); padding-top: 2.5rem; border-top: 1px solid rgba(28,25,20,.18); }
+  .k-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; margin-bottom: 1.5rem; }
+  .k-grid { display: grid; gap: .75rem; }
+  @media (min-width: 48rem) { .k-grid { grid-template-columns: repeat(3, 1fr); } }
+  .k-grid li { background: var(--ivory); border-radius: var(--radius); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; }
+  .k-grid .n { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; color: var(--ink-2); padding-bottom: .75rem; border-bottom: 1px solid var(--stone); width: fit-content; }
+  .k-grid h3 { font-family: var(--display); font-weight: 500; font-size: 1.125rem; letter-spacing: .12em; text-transform: uppercase; margin-top: 1.25rem; }
+  .k-grid b { font-weight: 300; font-size: clamp(2.25rem, 4vw, 3rem); line-height: 1; margin-top: 1.5rem; }
+  .k-grid .k { font-size: .875rem; color: var(--ink-2); margin-top: .375rem; }
+  .k-grid p { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .9375rem; }
+  .steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: .25rem 1rem; align-items: start; padding: 1.5rem 0; border-top: 1px solid rgba(28,25,20,.18); }
+  @media (min-width: 36rem) { .steps li { grid-template-columns: 3rem 1fr auto; } }
+  .steps li:last-child { border-bottom: 1px solid rgba(28,25,20,.18); }
+  .steps .n { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; padding-top: .3rem; color: var(--ink-2); }
+  .steps h3 { font-family: var(--display); font-weight: 500; font-size: 1.1875rem; letter-spacing: .12em; text-transform: uppercase; }
+  .steps p { color: var(--ink-2); margin-top: .375rem; font-size: .9375rem; }
+  .steps .big { font-weight: 300; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.1; white-space: nowrap; grid-column: 2; }
+  @media (min-width: 36rem) { .steps .big { grid-column: 3; } }
+
+  /* Voice + values */
+  .voice { display: grid; gap: .75rem; margin-bottom: 1rem; }
+  @media (min-width: 48rem) { .voice { grid-template-columns: repeat(3, 1fr); } }
+  .voice li { background: var(--sand-tint); border-radius: var(--radius); padding: 1.75rem 1.5rem; }
+  .voice p { color: var(--ink-2); margin-top: .75rem; font-size: .9375rem; }
+  .values { display: flex; flex-direction: column; gap: .5rem; }
+  @media (min-width: 56rem) { .values { flex-direction: row; height: 22rem; } }
+  .val { border: 1px solid var(--line); border-radius: var(--radius); background: var(--ivory); overflow: hidden; transition: flex .7s var(--ease), background .4s; flex: 1; text-align: left; display: grid; grid-template-columns: 2.75rem 1fr; align-items: baseline; padding: 1.125rem 1.25rem; }
+  .val:hover:not(.on) { background: var(--sand-tint); }
+  .val .n { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; color: var(--ink-2); }
+  .val .t { font-family: var(--display); font-weight: 500; font-size: 1.125rem; letter-spacing: .12em; text-transform: uppercase; }
+  .val .d { display: none; grid-column: 2; max-width: 28rem; color: var(--ink-2); margin-top: 1rem; }
+  @media (min-width: 56rem) {
+    .val { flex: 0 0 5.25rem; display: flex; flex-direction: column; padding: 1.5rem 1.25rem; }
+    .val .n { padding-bottom: .75rem; border-bottom: 1px solid var(--stone); width: fit-content; }
+    .val .t { writing-mode: vertical-rl; margin-top: 1.25rem; white-space: nowrap; }
+  }
+  .val.on { background: var(--sand); border-color: var(--sand); flex: 1 1 auto; }
+  .val.on .t { writing-mode: horizontal-tb; font-size: clamp(1.25rem, 2.4vw, 1.75rem); white-space: normal; }
+  .val.on .d { display: block; animation: fade .6s var(--ease); }
+  @media (min-width: 56rem) { .val.on .d { margin-top: auto; } .val.on .n { border-color: var(--gold); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Award */
+  .award { display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 56rem) { .award { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .award .ph { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/10; }
+  .award .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .award .panel { background: var(--sand); border-radius: var(--radius); padding: clamp(1.75rem, 4vw, 3rem); margin: -2.5rem 1rem 0; position: relative; }
+  @media (min-width: 56rem) { .award .panel { margin: 0 0 0 -5rem; } }
+  .award .panel .rule { display: block; width: 3rem; height: 1px; background: var(--gold); margin-top: 1.25rem; }
+  .award blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.2; margin-top: 1.25rem; text-wrap: balance; }
+  .award .by { margin-top: 1.5rem; color: var(--ink-2); }
+
+  /* FAQ */
+  .faq-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
+  .faq-grid aside > p.muted { margin-top: 1.25rem; max-width: 22rem; }
+  .faq-grid aside .btn { margin-top: 1.75rem; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.375rem 0; cursor: pointer; font-family: var(--display); font-weight: 500; font-size: 1.125rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary .sq { width: 2.25rem; height: 2.25rem; }
+  summary .sq svg { width: 11px; height: 11px; transition: transform .35s var(--ease); }
+  details[open] summary .sq { background: var(--umber); color: var(--ivory); }
+  details[open] summary .sq svg { transform: rotate(45deg); }
+  details .a { padding: 0 3rem 1.5rem 0; color: var(--ink-2); max-width: 40rem; }
+
+  /* Contact */
+  .contact { display: grid; border-radius: var(--radius); overflow: hidden; background: var(--sand-tint); }
+  @media (min-width: 60rem) { .contact { grid-template-columns: 1fr 1.1fr; } }
+  .contact .ph { min-height: 22rem; position: relative; }
+  .contact .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .contact .ph .info { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; background: var(--ivory); border-radius: var(--radius); padding: 1.25rem; display: grid; gap: .875rem; font-size: .9375rem; }
+  .contact .ph .info dt { font-size: .6875rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+  .contact .ph .info dd a:hover { text-decoration: underline; }
+  .contact form { padding: clamp(1.75rem, 5vw, 3.5rem); display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; align-content: center; }
+  .contact form > * { grid-column: 1 / -1; }
+  .contact form h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-top: .25rem; }
+  .contact form > p.muted { margin-bottom: .75rem; }
+  .field { display: grid; gap: .375rem; }
+  @media (min-width: 36rem) { .contact form .field.half { grid-column: span 1; } }
+  .field span { font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--line); background: var(--ivory); border-radius: var(--radius); padding: .8rem .9rem; font-size: 1rem; transition: border-color .2s; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--umber); }
+  .field textarea { min-height: 7rem; resize: vertical; }
+  .contact form .btn { height: 3.25rem; }
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; font-size: .875rem; color: var(--ink-2); }
+  .consent input { width: 1.125rem; height: 1.125rem; margin-top: .15rem; accent-color: var(--umber); }
+  .contact form .note { font-size: .875rem; color: var(--ink-2); }
+
+  /* Footer — umber, flat gold mark, slogan at scale */
+  footer { background: var(--umber); color: var(--ivory); margin-top: clamp(4.5rem, 10vw, 7.5rem); padding-top: clamp(3.5rem, 7vw, 5rem); overflow: hidden; }
+  .f-top { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .f-top { grid-template-columns: 1.6fr 1fr 1fr; } }
+  .f-top .lockup .rule { background: rgba(253,252,249,.25); }
+  .f-top .lockup .word span { color: var(--gold); }
+  .f-top p { margin-top: 1.25rem; max-width: 24rem; color: var(--on-dark-2); font-weight: 300; }
+  .f-top h4 { font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: 1rem; }
+  .f-top li + li { margin-top: .5rem; }
+  .f-top a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .giant { font-family: var(--display); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-align: center; white-space: nowrap; font-size: 6vw; line-height: 1; margin-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 5vw, 3rem); padding-left: .14em; user-select: none; }
+  .f-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding: 1.5rem 0 2rem; border-top: 1px solid rgba(253,252,249,.14); font-size: .8125rem; color: var(--on-dark-2); }
+
+  /* Slow reveals */
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .rv.d1 { transition-delay: .12s; } .rv.d2 { transition-delay: .24s; } .rv.d3 { transition-delay: .36s; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .slide .sk, .slide .rd, .slide .level, .slide .wipe, .slide .drift { animation: none !important; }
+    .slide .rd { clip-path: none; } .slide .level, .slide .wipe { display: none; }
+    [data-px] img { transform: none; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  /* ——— Landing pages ——— */
+  .lp-nav .bar { height: 4.25rem; }
+  .lp-nav .r { display: flex; align-items: center; gap: 1rem; }
+  .lp-nav .tel { font-size: .9375rem; color: var(--ink-2); display: none; }
+  .lp-nav .tel:hover { color: var(--umber); }
+  @media (min-width: 48rem) { .lp-nav .tel { display: inline; } }
+  @media (max-width: 26rem) { .lp-nav .btn { display: inline-flex; padding: 0 .75rem; letter-spacing: .1em; font-size: .75rem; } .lp-nav .lockup .rule, .lp-nav .lockup .word { display: none; } }
+
+  .lp-hero { padding: clamp(1.75rem, 5vw, 3.5rem) 0 0; }
+  .lp-grid { display: grid; gap: 2rem; }
+  @media (min-width: 60rem) { .lp-grid { grid-template-columns: 1fr 1.12fr; gap: 3.5rem; align-items: center; } }
+  .lp-hero h1 { font-size: clamp(2.25rem, 4.8vw, 4rem); line-height: 1.06; margin-top: 1.25rem; max-width: 15ch; transition: opacity .35s var(--ease); }
+  .lp-hero .lede { margin-top: 1.25rem; max-width: 30rem; transition: opacity .35s var(--ease); }
+  .lp-hero .swap { opacity: 0; }
+  .lp-hero .ctas { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.75rem; }
+  .chips { margin-top: 1.75rem; }
+  .chips p { font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); margin-bottom: .625rem; }
+  .chips div { display: flex; flex-wrap: wrap; gap: .375rem; }
+  .chips button { height: 2.25rem; padding: 0 .875rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: .875rem; color: var(--ink-2); background: var(--ivory); transition: border-color .25s, background .25s, color .25s; }
+  .chips button:hover { border-color: var(--umber); color: var(--umber); }
+  .chips button[aria-pressed="true"] { background: var(--umber); border-color: var(--umber); color: var(--ivory); }
+  /* Phones: the building comes first, then the message */
+  @media (max-width: 59.99rem) {
+    .lp-grid { display: flex; flex-direction: column; gap: 0; }
+    .lp-grid > div:first-child { display: contents; }
+    .lp-hero .place { order: 0; margin-bottom: 1rem; }
+    .lp-stage { order: 1; }
+    .lp-hero h1 { order: 2; font-size: clamp(2rem, 8.6vw, 2.75rem); margin-top: 1.5rem; }
+    .lp-hero .lede { order: 3; margin-top: 1rem; font-size: 1.0625rem; }
+    .lp-hero .ctas { order: 4; }
+    .lp-hero .ctas .btn { flex: 1 1 auto; padding: 0 1rem; letter-spacing: .12em; }
+    .chips { order: 5; }
+    .lp-stage .stamp { left: .75rem; top: .75rem; }
+    .lp-stage .price-tag { left: .75rem; bottom: .75rem; padding: .5rem .75rem; }
+    .lp-stage .price-tag b { font-size: 1.0625rem; }
+    .lp-stage .ctrl { right: .75rem; bottom: .75rem; }
+  }
+  .lp-stage .sketch { aspect-ratio: 4 / 3; }
+  @media (min-width: 60rem) { .lp-stage .sketch { aspect-ratio: 5 / 4; } }
+  .lp-stage .ctrl { top: auto; bottom: 1rem; left: auto; right: 1rem; translate: none; }
+  .lp-stage .price-tag { position: absolute; left: 1rem; bottom: 1rem; z-index: 3; background: var(--ivory); border-radius: var(--radius); padding: .625rem .875rem; line-height: 1.15; }
+  .lp-stage .price-tag small { display: block; font-size: .6875rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+  .lp-stage .price-tag b { font-weight: 500; font-size: 1.25rem; }
+
+  .why { display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .why { grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; } }
+  .why .ph { border-radius: var(--radius); overflow: hidden; min-height: 20rem; position: relative; }
+  .why .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .why ol { display: grid; align-content: center; }
+  .why li { display: grid; grid-template-columns: 3rem 1fr; gap: .25rem 1rem; padding: 1.5rem 0; border-top: 1px solid rgba(28,25,20,.18); }
+  .why li:last-child { border-bottom: 1px solid rgba(28,25,20,.18); }
+  .why .n { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; color: var(--ink-2); padding-top: .3rem; }
+  .why h3 { font-family: var(--display); font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
+  .why p { color: var(--ink-2); margin-top: .375rem; font-size: .9375rem; }
+
+  .homes-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
+  @media (min-width: 72rem) { .homes-grid { grid-template-columns: repeat(5, 1fr); gap: .75rem; } .homes-grid .card .b { padding: 1rem; } .homes-grid .card .price { font-size: 1.25rem; } }
+  .homes-grid .card.pick { border-color: var(--umber); }
+
+  .ask { display: grid; gap: .75rem; }
+  @media (min-width: 48rem) { .ask { grid-template-columns: repeat(3, 1fr); } }
+  .ask li { background: var(--sand-tint); border-radius: var(--radius); padding: 1.75rem 1.5rem; }
+  .ask .q { font-family: var(--display); font-weight: 500; font-size: 1.125rem; line-height: 1.3; }
+  .ask .q::before { content: ""; display: block; width: 1.75rem; height: 1px; background: var(--gold); margin-bottom: 1rem; }
+  .ask p { color: var(--ink-2); margin-top: .75rem; font-size: .9375rem; }
+
+  .lp-loc { display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .lp-loc { grid-template-columns: 1fr 2fr; gap: 1.5rem; } }
+  .lp-loc ul { display: grid; align-content: start; }
+  .lp-loc li { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .lp-loc li:last-child { border-bottom: 1px solid var(--line); }
+  .lp-loc li b { font-weight: 500; white-space: nowrap; }
+  .lp-loc .addr { font-family: var(--display); font-weight: 500; font-size: 1.25rem; line-height: 1.3; margin-bottom: 1.25rem; }
+
+  .cross { display: grid; gap: .75rem; }
+  @media (min-width: 48rem) { .cross { grid-template-columns: 1fr 1fr; } }
+  .cross a { display: grid; grid-template-columns: 7rem 1fr auto; gap: 1.25rem; align-items: center; padding: .625rem; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .3s; }
+  .cross a:hover { border-color: var(--stone); }
+  .cross img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); }
+  .cross b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.125rem; }
+  .cross span { font-size: .875rem; color: var(--ink-2); }
+
+  .lp-foot { background: var(--umber); color: var(--on-dark-2); margin-top: clamp(4rem, 9vw, 6.5rem); padding: 2.5rem 0 calc(2.5rem + var(--bar, 0px)); font-size: .875rem; }
+  .lp-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 2rem; }
+  .lp-foot .lockup .rule { background: rgba(253,252,249,.25); }
+  .lp-foot .lockup .word { color: var(--ivory); }
+  .lp-foot .lockup .word span { color: var(--gold); }
+  .lp-foot a:hover { color: var(--ivory); text-decoration: underline; text-underline-offset: 3px; }
+  .lp-foot .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .lp-foot .legal { flex-basis: 100%; padding-top: 1.25rem; border-top: 1px solid rgba(253,252,249,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; font-size: .8125rem; }
+  .lp-foot .slg { font-family: var(--display); font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .875rem; }
+
+  /* Sticky call-to-action on phones */
+  .bar-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .625rem .75rem calc(.625rem + env(safe-area-inset-bottom)); background: var(--ivory); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .4s var(--ease); }
+  .bar-cta.show { transform: none; }
+  .bar-cta .btn { height: 2.875rem; padding: 0 .75rem; letter-spacing: .12em; }
+  @media (min-width: 48rem) { .bar-cta { display: none; } }
+  @media (max-width: 47.99rem) { body { --bar: 4.25rem; } }
+
+  .contact form .field.third { grid-column: span 1; }
+  @media (min-width: 36rem) { .contact form { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-project="Highbury">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="plus" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="wa" viewBox="0 0 14 14"><path d="M7 1.2a5.8 5.8 0 0 0-5 8.7L1.3 12.8l3-.8A5.8 5.8 0 1 0 7 1.2z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</svg>
+
+<header class="nav lp-nav">
+  <div class="wrap bar">
+    <a href="/" class="lockup" data-cross="Home">
+      <img src="/images/dh-mark.png" alt="DH Developers" width="48" height="26" />
+      <span class="rule" aria-hidden="true"></span>
+      <span class="word"><b>DH</b><span>DEVELOPERS</span></span>
+    </a>
+    <div class="r">
+      <a class="tel" href="tel:+233200584558">+233 200 584 558</a>
+      <a class="btn btn-solid js-cta js-short" href="#enquire">Book a family tour</a>
+    </div>
+  </div>
+</header>
+
+<dialog class="plan-dlg" id="plan-dlg" aria-labelledby="plan-title">
+  <div class="top"><h3 class="caps-head" id="plan-title">Floor plan</h3><button type="button" class="sq" id="plan-close" aria-label="Close floor plan"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  <img id="plan-img" src="" alt="" />
+  <div class="bot"><span>Layouts are indicative and can change during construction.</span><a class="btn btn-solid" id="plan-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">Ask about this home<svg><use href="#arr"/></svg></a></div>
+</dialog>
+
+<main id="top">
+  <section class="lp-hero" aria-label="Highbury">
+    <div class="wrap lp-grid">
+      <div>
+        <p class="place"><span class="caps-head">Highbury</span><span class="where">Adjiringanor, East Legon</span><span class="from">From $75,000</span></p>
+        <h1 id="lp-h1">Room for your family to grow, and neighbours to grow up with.</h1>
+        <p class="lede muted" id="lp-lede">A gated community in Adjiringanor with a pool, a gym and 24-hour security. Detached 3 and 4-bed homes, and apartments from $75,000.</p>
+        <div class="ctas">
+          <a class="btn btn-solid js-cta" href="#enquire">Book a family tour<svg><use href="#arr"/></svg></a>
+          <a class="btn btn-line" id="hero-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+        <div class="chips" role="group" aria-labelledby="chips-l"><p id="chips-l">I'm buying</p><div><button type="button" aria-pressed="true" data-track="family">For my family</button><button type="button" aria-pressed="false" data-track="renting">To stop renting</button><button type="button" aria-pressed="false" data-track="abroad">From abroad</button><button type="button" aria-pressed="false" data-track="invest">To rent out</button></div></div>
+      </div>
+      <div class="stage lp-stage" id="stage">
+        <div class="sketch" aria-label="Highbury, from sketch to render">
+          <div class="slide on" id="slide">
+            <div class="drift">
+              <img class="ghost" src="/images/highbury-sketch.webp" alt="" aria-hidden="true" />
+              <img class="sk" src="/images/highbury-sketch.webp" alt="Pencil sketch of Highbury" fetchpriority="high" />
+              <img class="rd" src="/images/highbury-apartments.webp" alt="Render of the Highbury apartment building" />
+            </div>
+            <span class="level" aria-hidden="true"></span>
+            <span class="wipe" aria-hidden="true"></span>
+          </div>
+        </div>
+        <span class="tag stamp"><span class="s1">Drawn before it's built</span><span class="s2" aria-hidden="true">Built as it was drawn</span></span>
+        <span class="price-tag"><small>Detached homes from</small><b>$320,000</b></span>
+        <div class="ctrl"><button type="button" class="sq" id="h-pause" aria-label="Pause"><svg viewBox="0 0 14 14"><path id="h-pi" d="M4 2v10M10 2v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="figures"><div class="rv"><b>270 m²</b><span>Largest detached home</span></div><div class="rv d1"><b data-count>4</b><span>Bedrooms, at most</span></div><div class="rv d2"><b data-count>$5,000</b><span>Reserves a home</span></div><div class="rv d3"><b>3 yrs</b><span>To pay the balance, at most</span></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><p class="label eyebrow">Why Highbury</p><h2 class="h2">A community, not just a compound.</h2></div>
+        <p class="muted rv d1">If community doesn&#x27;t feel like family, it&#x27;s just a compound.</p>
+      </div>
+      <div class="why">
+        <div class="ph rv" data-px><img src="/images/highbury-aerial.webp" alt="Aerial render of Highbury with apartment block, pool and detached homes" loading="lazy" /></div>
+        <ol class="rv d1"><li><span class="n">01</span><div><h3>Gated and watched over</h3><p>A gated community with 24-hour security and a concierge.</p></div></li><li><span class="n">02</span><div><h3>A house with its own front door</h3><p>Fully detached 3 and 4-bed homes of 210 and 270 m², beside an apartment building.</p></div></li><li><span class="n">03</span><div><h3>Somewhere to be together</h3><p>A pool and a gym inside the gates.</p></div></li><li><span class="n">04</span><div><h3>Everyday life, close by</h3><p>Hospitals, schools and supermarkets within five minutes. Calmer than central East Legon, still within reach of it.</p></div></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sand" id="homes">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><p class="label eyebrow">Homes &amp; prices</p><h2 class="h2">From a first studio to a family home.</h2></div>
+        <p class="muted rv d1">Every Highbury home with its size and guide price. Tap the arrow and we reply on WhatsApp with floor plans and availability.</p>
+      </div>
+      <div class="homes-grid">
+        <article class="card rv" data-home="Studio apartment">
+          <div class="ph"><img src="/images/highbury-apartments-sm.webp" width="560" height="448" alt="Highbury: Studio apartment" loading="lazy" /><span class="tag">Off-plan</span></div>
+          <div class="b">
+            <span class="meta">Highbury · East Legon Adjiringanor</span>
+            <h3>Studio apartment</h3>
+            <button type="button" class="plan-link" data-plan="h-studio" data-name="Highbury · Studio apartment" data-size="40 m²">View floor plan</button>
+            <div class="tags"><span class="tag">40 m²</span><span class="tag">Studio</span></div>
+            <div class="foot">
+              <span class="price"><small>Guide price</small>$75,000</span>
+              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Highbury studio apartment (guide price $75,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Highbury Studio apartment on WhatsApp"><svg><use href="#arr"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="card rv" data-home="1-bed apartment">
+          <div class="ph"><img src="/images/highbury-kitchen-sm.webp" width="560" height="448" alt="Highbury: 1-bed apartment" loading="lazy" /><span class="tag">Off-plan</span></div>
+          <div class="b">
+            <span class="meta">Highbury · East Legon Adjiringanor</span>
+            <h3>1-bed apartment</h3>
+            <button type="button" class="plan-link" data-plan="h-1bed" data-name="Highbury · 1-bed apartment" data-size="50 m²">View floor plan</button>
+            <div class="tags"><span class="tag">50 m²</span><span class="tag">1 bedroom</span></div>
+            <div class="foot">
+              <span class="price"><small>Guide price</small>$99,000</span>
+              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Highbury 1-bed apartment (guide price $99,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Highbury 1-bed apartment on WhatsApp"><svg><use href="#arr"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="card rv" data-home="2-bed apartment">
+          <div class="ph"><img src="/images/highbury-bedroom-sm.webp" width="560" height="448" alt="Highbury: 2-bed apartment" loading="lazy" /><span class="tag">Off-plan</span></div>
+          <div class="b">
+            <span class="meta">Highbury · East Legon Adjiringanor</span>
+            <h3>2-bed apartment</h3>
+            <button type="button" class="plan-link" data-plan="h-2bed" data-name="Highbury · 2-bed apartment" data-size="80 m²">View floor plan</button>
+            <div class="tags"><span class="tag">80 m²</span><span class="tag">2 bedrooms</span></div>
+            <div class="foot">
+              <span class="price"><small>Guide price</small>$169,000</span>
+              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Highbury 2-bed apartment (guide price $169,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Highbury 2-bed apartment on WhatsApp"><svg><use href="#arr"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="card rv" data-home="3-bed detached home">
+          <div class="ph"><img src="/images/highbury-homes-day-sm.webp" width="560" height="448" alt="Highbury: 3-bed detached home" loading="lazy" /><span class="tag">Detached</span></div>
+          <div class="b">
+            <span class="meta">Highbury · East Legon Adjiringanor</span>
+            <h3>3-bed detached home</h3>
+            <button type="button" class="plan-link" data-plan="h-3bed" data-name="Highbury · 3-bed detached home" data-size="210 m²">View floor plan</button>
+            <div class="tags"><span class="tag">210 m²</span><span class="tag">3 bedrooms</span></div>
+            <div class="foot">
+              <span class="price"><small>Guide price</small>$320,000</span>
+              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Highbury 3-bed detached home (guide price $320,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Highbury 3-bed detached home on WhatsApp"><svg><use href="#arr"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="card rv" data-home="4-bed detached home">
+          <div class="ph"><img src="/images/highbury-homes-night-sm.webp" width="560" height="448" alt="Highbury: 4-bed detached home" loading="lazy" /><span class="tag">Detached</span></div>
+          <div class="b">
+            <span class="meta">Highbury · East Legon Adjiringanor</span>
+            <h3>4-bed detached home</h3>
+            <button type="button" class="plan-link" data-plan="h-4bed" data-name="Highbury · 4-bed detached home" data-size="270 m²">View floor plan</button>
+            <div class="tags"><span class="tag">270 m²</span><span class="tag">4 bedrooms</span></div>
+            <div class="foot">
+              <span class="price"><small>Guide price</small>$350,000</span>
+              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Highbury 4-bed detached home (guide price $350,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Highbury 4-bed detached home on WhatsApp"><svg><use href="#arr"/></svg></a>
+            </div>
+          </div>
+        </article></div>
+      <p class="rail-note" style="margin-top:1.25rem">Guide prices from our current price list. Prices can change, so confirm with us.</p>
+    </div>
+  </section>
+
+  <section class="block" id="inside">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><p class="label eyebrow">Inside</p><h2 class="h2">Made for everyday family life.</h2></div>
+        <p class="muted rv d1">Open kitchens with breakfast bars, light-filled bedrooms and a double-height living room.</p>
+      </div>
+      <div class="inside rv">
+        <div class="mosaic" id="mosaic"></div>
+        <div class="viewer"><img id="v-img" src="/images/highbury-kitchen.webp" alt="Highbury kitchen with breakfast bar and pendant lights" loading="lazy" /><span class="tag" id="v-cap" aria-live="polite">Kitchen</span><span class="count" id="v-count"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="questions" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><p class="label eyebrow">Before you decide</p><h2 class="h2">What families ask first.</h2></div>
+        <p class="muted rv d1">The questions that matter before a family tour.</p>
+      </div>
+      <ul class="ask"><li class="rv"><p class="q">Is it safe for the children?</p><p>Highbury is gated, with 24-hour security and a concierge.</p></li><li class="rv d1"><p class="q">Can we afford it on a family budget?</p><p>Reserve with $5,000, put down 20% and spread the balance over up to 3 years while it&#x27;s built.</p></li><li class="rv d2"><p class="q">What&#x27;s nearby?</p><p>Hospitals, schools and supermarkets are within five minutes. Ask us for drive times to your children&#x27;s schools.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="block sand plan" id="payment">
+    <div class="wrap grid">
+      <div class="intro rv">
+        <p class="label eyebrow">Payment plan</p>
+        <h2 class="h2">Stop paying rent. Start paying for your own.</h2>
+        <p class="muted">Lock today&#x27;s price, then pay in stages while your home is built.</p>
+        <a class="btn btn-solid js-cta" href="#enquire">Book a family tour<svg><use href="#arr"/></svg></a>
+      </div>
+      <div class="rv"><ol class="steps"><li><span class="n">01</span><div><h3>Reserve</h3><p>A reservation fee holds your home at today&#x27;s price.</p></div><span class="big">$5,000</span></li><li><span class="n">02</span><div><h3>Deposit</h3><p>An initial deposit on the offer price.</p></div><span class="big">20%</span></li><li><span class="n">03</span><div><h3>Balance</h3><p>Spread over the build on an off-plan payment plan.</p></div><span class="big">Up to 3 yrs</span></li><li><span class="n">04</span><div><h3>Keys</h3><p>Collect your keys at handover.</p></div><span class="big">Yours</span></li></ol></div>
+    </div>
+  </section>
+
+  <section class="block" id="location">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv"><p class="label eyebrow">Location</p><h2 class="h2">Calm, and close to everything.</h2></div>
+        <p class="muted rv d1">In Adjiringanor, East Legon, with schools, hospitals and supermarkets a few minutes away.</p>
+      </div>
+      <div class="lp-loc rv">
+        <div><p class="addr">Adjiringanor, East Legon, Accra</p><ul><li><span>Kotoka International Airport</span><b>about 17 min</b></li><li><span>Hospitals</span><b>within 5 min</b></li><li><span>Schools</span><b>within 5 min</b></li><li><span>Supermarkets</span><b>within 5 min</b></li></ul></div>
+        <div class="map">
+          <iframe id="map" title="Map of Highbury" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="btn btn-solid map-open" id="map-open" href="#" target="_blank" rel="noopener">Open in Google Maps<svg><use href="#arr"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <aside class="rv">
+        <p class="label eyebrow">Questions</p>
+        <h2 class="h2">Asked often, answered plainly.</h2>
+        <p class="muted">Anything else? A real person replies on WhatsApp.</p>
+        <a class="btn btn-solid" id="faq-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">Ask us<svg><use href="#arr"/></svg></a>
+      </aside>
+      <div class="rv d1"><details open><summary>What does buying off-plan mean?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">You reserve a home before it&#x27;s finished and pay in stages while it&#x27;s built, at today&#x27;s price.</p></details><details><summary>How much do I need to reserve?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">A $5,000 reservation fee holds your home, followed by a 20% deposit on the offer price.</p></details><details><summary>How long do I have to pay the balance?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Up to 3 years on an off-plan payment plan.</p></details><details><summary>What&#x27;s the difference between the homes?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Studios, 1 and 2-bed apartments are in the apartment building. The 3 and 4-bed homes are fully detached, at 210 and 270 m².</p></details><details><summary>Is Highbury gated?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Yes. It&#x27;s a gated community with 24-hour security, a concierge, a pool and a gym.</p></details><details><summary>Can I rent out a studio or 1-bed?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Yes. Ask us for a rental example on the home you&#x27;re considering. It&#x27;s a forecast, not a promise.</p></details><details><summary>Can we see it as a family?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Yes. Book a family site tour. Saturdays suit most families. If you&#x27;re abroad, we&#x27;ll do a video tour at your local time.</p></details></div>
+    </div>
+  </section>
+
+  <section id="enquire" aria-label="Enquire">
+    <div class="wrap">
+      <div class="contact rv">
+        <div class="ph" data-px>
+          <img src="/images/highbury-homes-day.webp" alt="Daytime aerial render of Highbury&#x27;s detached homes" loading="lazy" />
+          <dl class="info">
+            <div><dt>Phone</dt><dd><a href="tel:+233200584558">+233 200 584 558</a> · <a href="tel:+233200440730">+233 200 440 730</a></dd></div>
+            <div><dt>Sales office</dt><dd>No. 3 Bamboo St, East Legon, Accra. Visits by appointment.</dd></div>
+          </dl>
+        </div>
+        <form id="lead-form">
+          <p class="label eyebrow">Highbury</p>
+          <h2 id="form-h">Book a family tour, or just ask.</h2>
+          <p class="muted">Leave your number and we&#x27;ll call to find a time the whole family can make. Sending opens WhatsApp with your details ready.</p>
+          <label class="field"><span>Phone (required)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+233" required pattern="[0-9 +\(\)\-]{9,}" /></label>
+          <label class="field half"><span>Name</span><input name="name" autocomplete="name" /></label>
+          <label class="field half"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
+          <label class="field half"><span>Home</span><select name="home" id="f-home"><option>Studio apartment</option><option>1-bed apartment</option><option>2-bed apartment</option><option>3-bed detached home</option><option>4-bed detached home</option><option>Not sure yet</option></select></label>
+          <label class="field half"><span>Budget</span><select name="budget"><option value="">Choose a range</option><option>Under $100,000</option><option>$100,000–$200,000</option><option>$200,000–$350,000</option><option>Over $350,000</option><option>Prefer to discuss</option></select></label>
+          <label class="field half"><span>Main reason</span><select name="reason" id="f-reason"><option value="A home for my family" selected>A home for my family</option><option value="To stop renting">To stop renting</option><option value="A family base in Ghana">A family base in Ghana</option><option value="Rental income">Rental income</option><option>Something else</option></select></label>
+          <label class="field half"><span>When</span><select name="when"><option>Ready now</option><option>Within 3 months</option><option>3–12 months</option><option>Just exploring</option></select></label>
+          <label class="field"><span>I'd like to</span><select name="intent" id="f-intent"><option>Book a family site tour</option><option>Book a video tour</option><option>Get prices and a rental example</option><option>Start a reservation</option><option>Ask a question</option></select></label>
+          <label class="field"><span>Anything else</span><textarea name="msg" placeholder="How many in the family, and which schools are the children in?"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that DH Developers may contact me by phone, WhatsApp or email about this enquiry. We won't share your details.</span></label>
+          <button class="btn btn-solid" type="submit">Send on WhatsApp<svg><use href="#arr"/></svg></button>
+          <p class="note">We reply within 15 minutes, 7 am to 10 pm. After hours, we call by 9 am. Prefer to call? <a href="tel:+233200584558" style="text-decoration:underline">+233 200 584 558</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Our other developments" style="padding-bottom:0">
+    <div class="wrap">
+      <p class="label eyebrow rv" style="margin-bottom:1.5rem">Also selling</p>
+      <div class="cross rv"><a href="/keelson-court" data-cross="Keelson Court"><img src="/images/keelson-render-sm.webp" alt="Render of Keelson Court at dusk" loading="lazy" /><span><b>Keelson Court</b><span>East Legon apartments, from ₵1.4M</span></span><span class="sq"><svg><use href="#arr"/></svg></span></a><a href="/casa-viva" data-cross="Casa Viva"><img src="/images/casaviva-front-sm.webp" alt="Render of Casa Viva among trees" loading="lazy" /><span><b>Casa Viva</b><span>Airport Residential, from $120,000</span></span><span class="sq"><svg><use href="#arr"/></svg></span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-foot">
+  <div class="wrap">
+    <a href="/" class="lockup"><img src="/images/dh-mark-flat.png" alt="DH Developers" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></a>
+    <span class="slg">The Gold Standard</span>
+    <div class="links">
+      <a href="/">All developments</a>
+      <a href="https://wa.me/233200584558" id="foot-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+233200440730">+233 200 440 730</a>
+      <a href="https://instagram.com/dhdevelopersgh" target="_blank" rel="noopener">@dhdevelopersgh</a>
+    </div>
+    <div class="legal"><span>© 2026 DH Developers, formerly Daimler Homes. Accra, Ghana.</span><span>Renders and sketches are artist's impressions. Prices are guides and can change.</span></div>
+  </div>
+</footer>
+
+<div class="bar-cta" id="bar-cta">
+  <a class="btn btn-line" id="bar-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-solid js-cta js-short" href="#enquire">Book a family tour</a>
+</div>
+
+<script>const LP = {"name": "Highbury", "slug": "highbury", "def": "family", "tracks": {"family": {"h1": "Room for your family to grow, and neighbours to grow up with.", "lede": "A gated community in Adjiringanor with a pool, a gym and 24-hour security. Detached 3 and 4-bed homes, and apartments from $75,000.", "cta": "Book a family tour", "reason": "A home for my family", "intent": "Book a family site tour"}, "renting": {"h1": "Stop renting someone else's house.", "lede": "Start paying for your own as it's built. Reserve with $5,000 and spread the balance over up to 3 years.", "cta": "Book a family tour", "reason": "To stop renting", "intent": "Book a family site tour"}, "abroad": {"h1": "A family home in Ghana, ready whenever you are.", "lede": "And looked after while you're away, in a gated, managed community about 17 minutes from the airport.", "cta": "Book a video tour", "reason": "A family base in Ghana", "intent": "Book a video tour"}, "invest": {"h1": "An easy first rental.", "lede": "Managed, secure, inside a family community. Studios from $75,000 and 1-beds from $99,000.", "cta": "Get the numbers", "reason": "Rental income", "intent": "Get prices and a rental example"}}, "map": "Adjiringanor, East Legon, Accra"}; const ROOMS = [["highbury-kitchen", "Kitchen", "Highbury kitchen with breakfast bar and pendant lights"], ["highbury-bedroom", "Bedroom", "Highbury bedroom with rattan headboard and green artwork"], ["highbury-living", "Living", "Highbury living room seen from above, with a double-height stair"], ["highbury-homes-night", "Homes", "Evening render of Highbury's detached homes"]];</script>
+<script>
+(() => {
+  const WA = "233200584558";
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Audience: /keelson-court/invest or ?track=invest. Unknown values fall back to the default. */
+  const q = new URLSearchParams(location.search);
+  const seg = location.pathname.replace(/\/+$/, "").split("/")[2] || "";
+  let track = [q.get("track"), seg].map(v => (v || "").toLowerCase()).find(v => LP.tracks[v]) || LP.def;
+
+  /* Lead source: remember the post or ad (?utm_source=instagram&utm_campaign=...&utm_content=...) */
+  const SRC_KEY = "dh_src";
+  const fresh = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"].reduce((o, k) => (q.get(k) ? { ...o, [k]: q.get(k).slice(0, 60) } : o), {});
+  try { if (Object.keys(fresh).length) sessionStorage.setItem(SRC_KEY, JSON.stringify(fresh)); } catch (e) {}
+  const src = (() => { try { return JSON.parse(sessionStorage.getItem(SRC_KEY)) || {}; } catch (e) { return {}; } })();
+  const refTag = () => [LP.name, track, src.ref || src.utm_source, src.utm_campaign, src.utm_content].filter(Boolean).join(" / ");
+  const track_ = (name, data = {}) => {
+    const payload = { project: LP.name, audience: track, ...data, source: src.utm_source || src.ref || "direct", campaign: src.utm_campaign || "" };
+    try { window.va && window.va("event", { name, data: payload }); } catch (e) {}
+    (window.dataLayer = window.dataLayer || []).push({ event: name, ...payload });
+  };
+  const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text + `\n\n(Ref: ${refTag()})`)}`;
+  const openWa = (text, placement, extra = {}) => { track_("whatsapp_click", { placement, ...extra }); window.open(wa(text), "_blank", "noopener"); };
+  const hello = () => `Hi DH Developers, I'm interested in ${LP.name}.`;
+  const bindWa = (el, placement, msg) => { if (!el) return; el.addEventListener("click", ev => { ev.preventDefault(); openWa(typeof msg === "function" ? msg() : msg, placement); }); };
+  bindWa($("#hero-wa"), "hero", hello); bindWa($("#faq-wa"), "faq", () => `Hi DH Developers, I have a question about ${LP.name}.`);
+  bindWa($("#foot-wa"), "footer", hello); bindWa($("#bar-wa"), "sticky_bar", hello);
+  $$('a[href^="tel:"]').forEach(a => a.addEventListener("click", () => track_("call_click", { number: a.getAttribute("href").slice(4) })));
+  $$("[data-cross]").forEach(a => a.addEventListener("click", () => track_("cross_click", { to: a.dataset.cross })));
+
+  /* Audience switch: headline, lede, CTA label and the form's defaults follow the buyer */
+  const h1 = $("#lp-h1"), lede = $("#lp-lede"), fReason = $("#f-reason"), fIntent = $("#f-intent");
+  const setCtas = t => $$(".js-cta").forEach(a => { const svg = a.querySelector("svg"); a.textContent = a.classList.contains("js-short") ? (t.short || t.cta) : t.cta; if (svg) a.append(svg); });
+  const applyTrack = (k, animate) => {
+    track = k; const t = LP.tracks[k];
+    $$(".chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.track === k));
+    const swap = () => { h1.textContent = t.h1; lede.textContent = t.lede; h1.classList.remove("swap"); lede.classList.remove("swap"); };
+    if (animate && !still) { h1.classList.add("swap"); lede.classList.add("swap"); setTimeout(swap, 300); } else swap();
+    setCtas(t);
+    fReason.value = t.reason;
+    if ([...fIntent.options].some(o => o.text === t.intent)) fIntent.value = t.intent;
+  };
+  $$(".chips button").forEach(b => b.addEventListener("click", () => {
+    applyTrack(b.dataset.track, true); track_("audience_select", { to: b.dataset.track });
+    const u = new URL(location.href); u.pathname = `/${LP.slug}/${b.dataset.track}`; u.searchParams.delete("track"); history.replaceState(null, "", u);
+  }));
+  applyTrack(track, false);
+  track_("lp_view", { path: location.pathname });
+  $$(".js-cta").forEach(a => a.addEventListener("click", () => track_("cta_click", { cta: a.textContent.trim() })));
+
+  /* Hero: sketch rises floor by floor, then the render wipes in. Loops; pausable. */
+  const stage = $("#stage"), slide = $("#slide"); let paused = still, loopT, proofT;
+  const play = () => {
+    clearTimeout(loopT); clearTimeout(proofT);
+    slide.classList.remove("on"); void slide.offsetWidth; slide.classList.add("on");
+    stage.classList.remove("proofed"); proofT = setTimeout(() => stage.classList.add("proofed"), still ? 0 : 5000);
+    if (!paused) loopT = setTimeout(play, 13000);
+  };
+  const pb = $("#h-pause");
+  const setPause = on => { paused = on; pb.setAttribute("aria-label", on ? "Play" : "Pause"); $("#h-pi").setAttribute("d", on ? "M4 2l8 5-8 5z" : "M4 2v10M10 2v10"); if (on) clearTimeout(loopT); else play(); };
+  pb.addEventListener("click", () => setPause(!paused));
+  if (still) { stage.classList.add("proofed"); setPause(true); } else play();
+
+  /* Home cards: WhatsApp, floor plans, and preselect the home in the form */
+  $$(".card a.sq").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); openWa(a.dataset.wamsg, "home_card", { home: $("h3", a.closest(".card")).textContent }); }));
+  const dlg = $("#plan-dlg"); let planName = "";
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest(".plan-link"); if (!b) return;
+    planName = b.dataset.name;
+    $("#plan-img").src = `/images/plan-${b.dataset.plan}.webp`;
+    $("#plan-img").alt = `Floor plan: ${b.dataset.name}, ${b.dataset.size}`;
+    $("#plan-title").textContent = `${b.dataset.name} · ${b.dataset.size}`;
+    const home = b.closest(".card").dataset.home; const fh = $("#f-home"); if (fh) fh.value = home;
+    track_("floorplan_view", { home: b.dataset.name });
+    dlg.showModal();
+  });
+  $("#plan-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
+  $("#plan-wa").addEventListener("click", ev => { ev.preventDefault(); openWa(`Hi DH Developers, I've seen the floor plan for the ${planName}. Please send availability.`, "floorplan", { home: planName }); });
+
+  /* Inside: thumbnails and a large viewer */
+  const mosaic = $("#mosaic"), vImg = $("#v-img"), vCap = $("#v-cap"), vCount = $("#v-count");
+  let cur = -1;
+  const show = i => {
+    if (i === cur) return; cur = i;
+    thumbs.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    vImg.style.opacity = 0;
+    setTimeout(() => { vImg.src = "/images/" + ROOMS[i][0] + ".webp"; vImg.alt = ROOMS[i][2]; vCap.textContent = ROOMS[i][1]; vCount.textContent = String(i + 1).padStart(2, "0") + " / " + String(ROOMS.length).padStart(2, "0"); vImg.style.opacity = 1; }, 200);
+  };
+  mosaic.style.gridTemplateColumns = ROOMS.length <= 4 ? "repeat(2, 1fr)" : "";
+  mosaic.innerHTML = ROOMS.map((r, i) => `<button type="button" aria-label="Show ${r[1].toLowerCase()} image ${i + 1}"><img src="/images/${r[0]}-sm.webp" alt="${r[2]}" loading="lazy" /></button>`).join("");
+  const thumbs = $$("button", mosaic);
+  thumbs.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) show(i); }); });
+  show(0);
+
+  /* Map loads when it comes near the screen */
+  const map = $("#map"), qq = encodeURIComponent(LP.map);
+  $("#map-open").href = `https://www.google.com/maps/search/?api=1&query=${qq}`;
+  const mio = new IntersectionObserver(es => { if (es[0].isIntersecting) { map.src = `https://maps.google.com/maps?q=${qq}&z=15&output=embed`; mio.disconnect(); } }, { rootMargin: "300px" });
+  mio.observe(map);
+
+  /* Lead form → WhatsApp, with every answer the sales team qualifies on */
+  $("#lead-form").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const d = new FormData(ev.target);
+    const lines = [`Hi DH Developers, I'd like to ${d.get("intent").toLowerCase()} at ${LP.name}.`];
+    if (d.get("name")) lines.push(`Name: ${d.get("name")}`);
+    lines.push(`Phone: ${d.get("phone")}`);
+    if (d.get("email")) lines.push(`Email: ${d.get("email")}`);
+    lines.push(`Home: ${d.get("home")}`);
+    if (d.get("budget")) lines.push(`Budget: ${d.get("budget")}`);
+    lines.push(`Main reason: ${d.get("reason")}`, `Timing: ${d.get("when")}`);
+    if (d.get("msg")) lines.push(d.get("msg"));
+    openWa(lines.join("\n"), "lead_form", { intent: d.get("intent"), home: d.get("home"), budget: d.get("budget"), reason: d.get("reason"), when: d.get("when") });
+    track_("lead_submit", { intent: d.get("intent"), home: d.get("home") });
+  });
+
+  /* Sticky bar on phones: after the hero, hidden while the form is on screen */
+  const bar = $("#bar-cta"), hero = $(".lp-hero"), form = $("#enquire");
+  let pastHero = false, atForm = false;
+  const sync = () => bar.classList.toggle("show", pastHero && !atForm);
+  new IntersectionObserver(es => { pastHero = !es[0].isIntersecting; sync(); }).observe(hero);
+  new IntersectionObserver(es => { atForm = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(form);
+
+  /* Figures count up */
+  const countUp = el => {
+    const raw = el.textContent, m = raw.match(/[\d,]+/); if (!m || still) return;
+    const end = +m[0].replace(/,/g, ""), t0 = performance.now(), dur = 1400;
+    const tick = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = raw.replace(m[0], v.toLocaleString("en-US")); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const cio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } }), { threshold: .6 });
+  $$("[data-count]").forEach(el => cio.observe(el));
+
+  /* Parallax */
+  const pxs = $$("[data-px]");
+  if (!still && pxs.length) {
+    let ticking = false;
+    const px = () => { ticking = false; const vh = innerHeight; pxs.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = (r.top + r.height / 2 - vh / 2) / vh; el.style.setProperty("--py", (p * -8).toFixed(2) + "%"); }); };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(px); } }, { passive: true }); px();
+  }
+
+  /* Gold cursor + ripples (mouse and trackpad only) */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const root = document.documentElement; root.classList.add("cur");
+    const dot = document.createElement("div"), ring = document.createElement("div"); dot.className = "cur-dot"; ring.className = "cur-ring";
+    const cv = document.createElement("canvas"); cv.id = "ripples"; document.body.append(cv, ring, dot);
+    const ctx = cv.getContext("2d"); let dpr = 1;
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; };
+    size(); addEventListener("resize", size);
+    let mx = -100, my = -100, rx = -100, ry = -100, lx = 0, ly = 0, lt = 0, running = false;
+    const ripples = [];
+    const add = (x, y, big) => { if (!still) ripples.push({ x, y, t: performance.now(), max: big ? 70 : 34, life: big ? 1100 : 900 }); };
+    const loop = t => {
+      rx += (mx - rx) * (still ? 1 : .18); ry += (my - ry) * (still ? 1 : .18);
+      dot.style.transform = `translate(${mx}px,${my}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i], k = Math.max(0, (t - r.t) / r.life); if (k >= 1) { ripples.splice(i, 1); continue; }
+        const e = 1 - Math.pow(1 - k, 3);
+        ctx.beginPath(); ctx.arc(r.x, r.y, 3 + r.max * e, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(198,161,78,${(.75 * (1 - k)).toFixed(3)})`; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      if (ripples.length || Math.abs(mx - rx) + Math.abs(my - ry) > .2) requestAnimationFrame(loop); else running = false;
+    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+    addEventListener("mousemove", ev => {
+      mx = ev.clientX; my = ev.clientY; root.classList.add("cur-on");
+      const now = performance.now();
+      if (Math.hypot(mx - lx, my - ly) > 26 || now - lt > 140) { add(mx, my); lx = mx; ly = my; lt = now; }
+      ring.classList.toggle("hot", !!ev.target.closest("a, button, select, input, textarea, label, summary, [role=button]"));
+      kick();
+    }, { passive: true });
+    addEventListener("mousedown", ev => { add(ev.clientX, ev.clientY, true); kick(); });
+    document.addEventListener("mouseleave", () => root.classList.remove("cur-on"));
+  }
+
+  /* Slow reveals */
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  $$(".rv").forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

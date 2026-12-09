@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/keelson-court/:track", "destination": "/keelson-court/index.html" },
+    { "source": "/highbury/:track", "destination": "/highbury/index.html" },
+    { "source": "/casa-viva/:track", "destination": "/casa-viva/index.html" }
+  ]
+}
