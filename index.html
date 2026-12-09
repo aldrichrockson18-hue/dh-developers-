@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DH Developers — The Gold Standard</title>
+<meta name="claude:search" content="Landing page for DH Developers, an Accra real estate developer, built to the DH brand guidelines: ivory and sand layout led by the Keelson Court pencil sketch, a sketch-versus-render slider, project accordion, home-and-price cards, interior mosaic, payment-plan steps, FAQ and a WhatsApp enquiry form. Archivo headings, Hanken Grotesk body, gold kept to one accent." />
+<meta name="description" content="DH Developers builds residences in Accra's most sought-after neighbourhoods. Now selling off-plan: Keelson Court, Highbury and Casa Viva." />
+<meta name="theme-color" content="#FDFCF9" />
+<link rel="icon" type="image/png" href="images/favicon.png" />
+<meta property="og:title" content="DH Developers — The Gold Standard" />
+<meta property="og:description" content="The best time to buy real estate is before it's real." />
+<meta property="og:image" content="images/keelson-sketch.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  /* DH brand palette — Ivory 45 · Sand 30 · Stone 12 · Gold 8 · Umber 5 */
+  :root {
+    --ivory: #FDFCF9; --sand: #E8DFCB; --stone: #B3A88F; --gold: #C6A14E; --umber: #1C1914;
+    --sand-tint: #F4EFE6;            /* light sand, as used on the guide's panels */
+    --line: #E5DDCC;                 /* hairline from sand */
+    --ink-2: rgba(28,25,20,.72);     /* umber, softened for secondary text */
+    --on-dark-2: rgba(253,252,249,.68);
+    --radius: 2px;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;  /* display · headlines · wordmark · slogan */
+    --body: "Hanken Grotesk", system-ui, sans-serif;            /* body · captions · UI · numbers */
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); font-weight: 400; background: var(--ivory); color: var(--umber); -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 48rem) { .wrap { padding-inline: 2.5rem; } }
+
+  /* Type — Archivo only at display sizes (18px+); labels, UI and numbers in Hanken */
+  .label { font-family: var(--body); font-weight: 500; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+  .eyebrow { color: var(--gold); }
+  .muted { color: var(--ink-2); }
+  h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; line-height: 1.12; text-wrap: balance; }
+  .h2 { font-size: clamp(2rem, 4.2vw, 3.125rem); margin-top: 1rem; }
+  .caps-head { font-family: var(--display); font-weight: 500; font-size: 1.125rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; }
+  .lede { font-weight: 300; font-size: 1.125rem; }
+  section { scroll-margin-top: 5.5rem; }
+
+  /* Buttons — square, Hanken Medium caps, umber */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; height: 3rem; padding: 0 1.5rem; border: 1px solid var(--umber); border-radius: var(--radius); font-family: var(--body); font-weight: 500; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease); }
+  .btn svg { width: 12px; height: 12px; flex: none; transition: transform .35s var(--ease); }
+  .btn:hover svg { transform: translate(2px,-2px); }
+  .btn-solid { background: var(--umber); color: var(--ivory); }
+  .btn-solid:hover { background: transparent; color: var(--umber); }
+  .btn-line:hover { background: var(--umber); color: var(--ivory); }
+  .sq { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--umber); border-radius: var(--radius); flex: none; transition: background .25s, color .25s; }
+  .sq svg { width: 13px; height: 13px; }
+  .sq:hover, .sq.fill { background: var(--umber); color: var(--ivory); }
+  .sq.fill:hover { background: transparent; color: var(--umber); }
+  .tag { display: inline-flex; align-items: center; height: 1.75rem; padding: 0 .625rem; border: 1px solid var(--stone); border-radius: var(--radius); font-size: .75rem; font-weight: 500; letter-spacing: .06em; white-space: nowrap; background: var(--ivory); }
+
+  /* Header — solid panel, horizontal lockup */
+  header.nav { position: sticky; top: 0; z-index: 50; background: var(--ivory); border-bottom: 1px solid var(--line); }
+  .nav .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.5rem; }
+  .lockup { display: flex; align-items: center; gap: .875rem; }
+  .lockup img { width: 48px; height: auto; }
+  .lockup .rule { width: 1px; height: 2rem; background: var(--stone); }
+  .lockup .word { display: flex; flex-direction: column; line-height: 1; font-family: var(--display); }
+  .lockup .word b { font-weight: 600; font-size: 1.125rem; letter-spacing: .16em; }
+  .lockup .word span { font-weight: 500; font-size: .5625rem; letter-spacing: .42em; margin-top: .3rem; }
+  .nav ul { display: none; gap: 2rem; }
+  .nav ul a { font-size: .9375rem; color: var(--ink-2); transition: color .2s, border-color .2s; padding-block: .5rem; border-bottom: 1px solid transparent; }
+  .nav ul a:hover { color: var(--umber); border-color: var(--gold); }
+  .nav .btn { height: 2.75rem; padding: 0 1.125rem; }
+  @media (min-width: 62rem) { .nav ul { display: flex; } }
+  @media (max-width: 23rem) { .lockup .rule, .lockup .word { display: none; } }
+  @media (max-width: 30rem) { .nav .btn { padding: 0 .875rem; letter-spacing: .12em; } }
+
+  /* Hero — headline over a framed sketch, the render floating as proof */
+  .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+  .hero-top { display: grid; gap: 1.5rem; }
+  @media (min-width: 60rem) { .hero-top { grid-template-columns: 1.45fr 1fr; gap: 4rem; align-items: end; } }
+  .hero h1 { font-size: clamp(2.375rem, 5.4vw, 4.5rem); line-height: 1.05; margin-top: 1rem; max-width: 16ch; }
+  .hero .lede { max-width: 30rem; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.5rem; }
+  .stage { position: relative; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .stage .sketch { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--sand); }
+  @media (max-width: 40rem) { .stage .sketch { aspect-ratio: 4 / 3; } }
+  /* The building rises floor by floor, then the render wipes in over the sketch: the promise, then the proof */
+  .stage .sketch { position: relative; }
+  .stage .drift { position: absolute; inset: 0; animation: drift 24s ease-in-out infinite alternate; }
+  .stage .drift img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stage .ghost { opacity: .16; filter: grayscale(1); }
+  .stage .sk { clip-path: inset(100% 0 0 0); animation: rise 3s steps(10, end) .15s forwards; }
+  .stage .rd { clip-path: inset(0 100% 0 0); animation: proof 16s var(--ease) 3.6s infinite; }
+  .stage .level { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); animation: level 3s steps(10, end) .15s forwards; }
+  .stage .wipe { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--gold); opacity: 0; animation: wipe 16s var(--ease) 3.6s infinite; }
+  .stage .stamp { display: grid; }
+  .stage .stamp > span { grid-area: 1 / 1; }
+  .stage .stamp .s2 { opacity: 0; animation: s2 16s 3.6s infinite; }
+  .stage .stamp .s1 { animation: s1 16s 3.6s infinite; }
+  @keyframes rise { to { clip-path: inset(0 0 0 0); } }
+  @keyframes level { 0% { bottom: 0; opacity: 1; } 99% { bottom: 100%; opacity: 1; } 100% { bottom: 100%; opacity: 0; } }
+  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.06) translate(-1%, -1%); } }
+  @keyframes proof { 0%, 22% { clip-path: inset(0 100% 0 0); } 34%, 72% { clip-path: inset(0 0 0 0); } 84%, 100% { clip-path: inset(0 0 0 100%); } }
+  @keyframes wipe { 0%, 22% { left: 0; opacity: 0; } 23% { opacity: 1; } 34% { left: 100%; opacity: 1; } 35%, 72% { left: 0; opacity: 0; } 73% { opacity: 1; } 84% { left: 100%; opacity: 1; } 85%, 100% { left: 100%; opacity: 0; } }
+  @keyframes s1 { 0%, 26% { opacity: 1; } 30%, 78% { opacity: 0; } 82%, 100% { opacity: 1; } }
+  @keyframes s2 { 0%, 26% { opacity: 0; } 30%, 78% { opacity: 1; } 82%, 100% { opacity: 0; } }
+
+  /* Parallax images */
+  [data-px] { overflow: hidden; }
+  [data-px] img { transform: translateY(var(--py, 0)) scale(1.12); will-change: transform; }
+
+  /* Gold cursor with ripple trail (mouse and trackpad only) */
+  .cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .3s, width .3s var(--ease), height .3s var(--ease), background .3s, margin .3s var(--ease); }
+  .cur-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--gold); }
+  .cur-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid var(--gold); }
+  .cur-ring.hot { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(198,161,78,.12); }
+  .cur-on .cur-dot, .cur-on .cur-ring { opacity: 1; }
+  #ripples { position: fixed; inset: 0; z-index: 9998; pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) { html.cur, html.cur * { cursor: none !important; } }
+  .stage .stamp { position: absolute; left: 1rem; top: 1rem; }
+  .proof { display: none; position: absolute; right: 1.25rem; top: 1.25rem; width: 17.5rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; transition: transform .4s var(--ease); }
+  .proof:hover { transform: translateY(-3px); }
+  @media (min-width: 56rem) { .proof { display: block; } }
+  .proof img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--radius); }
+  .proof .b { padding: .875rem .5rem .375rem; }
+  .proof .row { display: flex; justify-content: space-between; align-items: end; gap: .5rem; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+  .proof .price { font-size: 1.25rem; font-weight: 500; line-height: 1.1; }
+  .proof .price small, .card .price small { display: block; font-size: .75rem; font-weight: 400; color: var(--ink-2); }
+
+  .finder { position: relative; margin: -2.25rem 1rem 0; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; display: grid; gap: .5rem; }
+  @media (min-width: 48rem) { .finder { margin-inline: 2rem; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; padding: .5rem .5rem .5rem 1.25rem; } }
+  .finder label { display: flex; flex-direction: column; gap: .125rem; padding: .5rem .75rem; background: var(--sand-tint); border-radius: var(--radius); }
+  @media (min-width: 48rem) { .finder label { background: none; border-right: 1px solid var(--line); border-radius: 0; padding: .25rem 1rem .25rem 0; } .finder label + label { padding-left: .25rem; } }
+  .finder .k { font-size: .6875rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+  .finder select { appearance: none; -webkit-appearance: none; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231C1914' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right center; font-weight: 500; font-size: 1rem; padding-right: 1.25rem; cursor: pointer; width: 100%; }
+
+  .figures { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: clamp(2rem, 5vw, 3rem); border-top: 1px solid var(--line); }
+  @media (min-width: 48rem) { .figures { grid-template-columns: repeat(4, 1fr); } }
+  .figures div { padding: 1.5rem 1.25rem 1.5rem 0; }
+  .figures div:nth-child(n+2) { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+  @media (max-width: 47.99rem) { .figures div:nth-child(3) { border-left: 0; padding-left: 0; } .figures div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+  .figures b { display: block; font-family: var(--body); font-weight: 300; font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1; letter-spacing: -.01em; }
+  .figures span { display: block; margin-top: .625rem; font-size: .875rem; color: var(--ink-2); }
+
+  /* Blocks */
+  .block { padding-block: clamp(4.5rem, 10vw, 7.5rem); }
+  .sand { background: var(--sand); }
+  .head { display: grid; gap: 1.25rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  @media (min-width: 56rem) { .head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
+  .head > p { max-width: 30rem; }
+  .sand .eyebrow { color: var(--umber); }
+
+  /* Slogan band */
+  .slogan { display: grid; justify-items: center; text-align: center; gap: 1.25rem; padding-block: clamp(3.5rem, 8vw, 5.5rem); border-bottom: 1px solid var(--line); }
+  .slogan img { width: 76px; }
+  .slogan .s { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 3vw, 1.875rem); letter-spacing: .3em; text-transform: uppercase; padding-left: .3em; }
+  .slogan .rule { width: 3rem; height: 1px; background: var(--gold); }
+  .slogan p { max-width: 38rem; }
+
+  /* Sketch / render compare */
+  .compare { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--sand); user-select: none; --pos: 50%; }
+  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .compare .top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; background: var(--ivory); pointer-events: none; }
+  .compare .knob { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 3rem; height: 3rem; border-radius: var(--radius); background: var(--ivory); color: var(--umber); display: grid; place-items: center; }
+  .compare .tag { position: absolute; top: 1rem; pointer-events: none; border-color: var(--ivory); }
+  .compare .tag.l { left: 1rem; } .compare .tag.r { right: 1rem; }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .compare-cap { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .875rem; }
+
+  /* Projects accordion */
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  .tabs button { height: 2.5rem; padding: 0 1rem; border: 1px solid var(--umber); border-radius: var(--radius); font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: background .25s, color .25s; }
+  .tabs button[aria-pressed="true"] { background: var(--umber); color: var(--ivory); }
+  .proj { border-top: 1px solid rgba(28,25,20,.16); }
+  .proj:last-child { border-bottom: 1px solid rgba(28,25,20,.16); }
+  .proj[hidden] { display: none; }
+  .proj > button { width: 100%; display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1rem 1.5rem; align-items: center; padding: 1.25rem 0; text-align: left; }
+  @media (min-width: 56rem) { .proj > button { grid-template-columns: 8rem 1.1fr 1.4fr auto; } }
+  .proj .thumb { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; transition: opacity .3s; }
+  .proj .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .proj .name { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.15; }
+  .proj .loc { display: block; font-family: var(--body); font-size: .875rem; color: var(--ink-2); margin-top: .25rem; }
+  .proj .line { display: none; color: var(--ink-2); font-size: .9375rem; max-width: 26rem; }
+  @media (min-width: 56rem) { .proj .line { display: block; } }
+  .proj .sq svg { transition: transform .4s var(--ease); }
+  .proj > button[aria-expanded="true"] .sq { background: var(--umber); color: var(--ivory); }
+  .proj > button[aria-expanded="true"] .sq svg { transform: rotate(45deg); }
+  .proj > button[aria-expanded="true"] .thumb { opacity: .4; }
+  .proj .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+  .proj .panel > div { overflow: hidden; }
+  .proj.open .panel { grid-template-rows: 1fr; }
+  .proj .inner { background: var(--ivory); border-radius: var(--radius); padding: .625rem; display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
+  @media (min-width: 56rem) { .proj .inner { grid-template-columns: 1.35fr 1fr; padding: .75rem; gap: 2.5rem; } }
+  .proj .gal .main { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/10; background: var(--sand-tint); position: relative; }
+  .proj .gal .main img { width: 100%; height: 100%; object-fit: cover; transition: opacity .35s; }
+  .proj .gal .main .tag { position: absolute; left: .75rem; bottom: .75rem; }
+  .proj .gal .strip { display: flex; gap: .5rem; margin-top: .5rem; }
+  .proj .gal .strip button { flex: 1; max-width: 6.5rem; aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; opacity: .5; transition: opacity .25s; }
+  .proj .gal .strip button[aria-current="true"], .proj .gal .strip button:hover { opacity: 1; }
+  .proj .gal .strip img { width: 100%; height: 100%; object-fit: cover; }
+  .proj .copy { padding: .5rem .5rem 1rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  @media (min-width: 56rem) { .proj .copy { padding: 1.5rem 1.5rem 1.5rem 0; } }
+  .proj .copy .tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .proj .copy .quote { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; text-wrap: balance; }
+  .proj dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .proj dt { font-size: .6875rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+  .proj dd { font-weight: 500; margin-top: .25rem; }
+  .proj .copy .btn { align-self: flex-start; margin-top: auto; }
+
+  /* Homes & prices */
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 20rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 1rem; }
+  .rail::-webkit-scrollbar { display: none; }
+  @media (min-width: 64rem) { .rail { grid-auto-columns: calc((100% - 3rem) / 4); } }
+  .card[hidden] { display: none; }
+  .card { scroll-snap-align: start; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; transition: border-color .3s; }
+  .card:hover { border-color: var(--stone); }
+  .card .ph { position: relative; overflow: hidden; aspect-ratio: 5/4; background: var(--sand-tint); }
+  .card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .card:hover .ph img { transform: scale(1.04); }
+  .card .ph .tag { position: absolute; top: .75rem; left: .75rem; border-color: var(--ivory); }
+  .card .b { padding: 1.125rem; display: flex; flex-direction: column; gap: .625rem; flex: 1; }
+  .card .meta { font-size: .8125rem; color: var(--ink-2); }
+  .card h3 { font-family: var(--display); font-weight: 500; font-size: 1.1875rem; line-height: 1.2; }
+  .card .tags { display: flex; gap: .375rem; flex-wrap: wrap; }
+  .card .tags .tag { border-color: var(--line); }
+  .card .foot { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: .875rem; border-top: 1px solid var(--line); }
+  .card .price { font-weight: 500; font-size: 1.375rem; line-height: 1.15; }
+  .rail-ctrl { display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .progress { flex: 1; height: 1px; background: var(--line); overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 30%; background: var(--umber); transition: transform .15s linear; }
+  .rail-ctrl .arrows { display: flex; gap: .5rem; }
+
+  /* Inside Keelson */
+  .inside { display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .inside { grid-template-columns: 1fr 1.25fr; gap: 1.5rem; } }
+  .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; align-content: center; padding-block: 1.25rem; }
+  .mosaic button { aspect-ratio: 3/4; border-radius: var(--radius); overflow: hidden; opacity: .5; transition: opacity .35s; }
+  .mosaic button:nth-child(4n+2) { transform: translateY(1.25rem); }
+  .mosaic button:nth-child(4n+4) { transform: translateY(-1rem); }
+  .mosaic button[aria-current="true"], .mosaic button:hover { opacity: 1; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; }
+  .viewer { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--sand-tint); min-height: 28rem; }
+  @media (min-width: 56rem) { .viewer { min-height: 36rem; } }
+  .viewer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s var(--ease); }
+  .viewer .tag { position: absolute; left: 1rem; bottom: 1rem; border-color: var(--ivory); }
+  .viewer .count { position: absolute; right: 1rem; bottom: 1rem; background: var(--ivory); padding: .25rem .625rem; border-radius: var(--radius); font-size: .8125rem; font-weight: 500; }
+
+  /* Payment plan */
+  .plan .grid { display: grid; gap: 3rem; }
+  @media (min-width: 60rem) { .plan .grid { grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; } }
+  .plan .intro p.muted { margin-top: 1.25rem; max-width: 26rem; }
+  .plan .intro .btn { margin-top: 2rem; }
+  .steps-h { margin-bottom: 1rem; color: var(--ink-2); }
+  .k-plans { margin-top: clamp(3.5rem, 7vw, 5rem); padding-top: 2.5rem; border-top: 1px solid rgba(28,25,20,.18); }
+  .k-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; margin-bottom: 1.5rem; }
+  .k-grid { display: grid; gap: .75rem; }
+  @media (min-width: 48rem) { .k-grid { grid-template-columns: repeat(3, 1fr); } }
+  .k-grid li { background: var(--ivory); border-radius: var(--radius); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; }
+  .k-grid .n { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; color: var(--ink-2); padding-bottom: .75rem; border-bottom: 1px solid var(--stone); width: fit-content; }
+  .k-grid h3 { font-family: var(--display); font-weight: 500; font-size: 1.125rem; letter-spacing: .12em; text-transform: uppercase; margin-top: 1.25rem; }
+  .k-grid b { font-weight: 300; font-size: clamp(2.25rem, 4vw, 3rem); line-height: 1; margin-top: 1.5rem; }
+  .k-grid .k { font-size: .875rem; color: var(--ink-2); margin-top: .375rem; }
+  .k-grid p { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .9375rem; }
+  .steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: .25rem 1rem; align-items: start; padding: 1.5rem 0; border-top: 1px solid rgba(28,25,20,.18); }
+  @media (min-width: 36rem) { .steps li { grid-template-columns: 3rem 1fr auto; } }
+  .steps li:last-child { border-bottom: 1px solid rgba(28,25,20,.18); }
+  .steps .n { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; padding-top: .3rem; color: var(--ink-2); }
+  .steps h3 { font-family: var(--display); font-weight: 500; font-size: 1.1875rem; letter-spacing: .12em; text-transform: uppercase; }
+  .steps p { color: var(--ink-2); margin-top: .375rem; font-size: .9375rem; }
+  .steps .big { font-weight: 300; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.1; white-space: nowrap; grid-column: 2; }
+  @media (min-width: 36rem) { .steps .big { grid-column: 3; } }
+
+  /* Voice + values */
+  .voice { display: grid; gap: .75rem; margin-bottom: 1rem; }
+  @media (min-width: 48rem) { .voice { grid-template-columns: repeat(3, 1fr); } }
+  .voice li { background: var(--sand-tint); border-radius: var(--radius); padding: 1.75rem 1.5rem; }
+  .voice p { color: var(--ink-2); margin-top: .75rem; font-size: .9375rem; }
+  .values { display: flex; flex-direction: column; gap: .5rem; }
+  @media (min-width: 56rem) { .values { flex-direction: row; height: 22rem; } }
+  .val { border: 1px solid var(--line); border-radius: var(--radius); background: var(--ivory); overflow: hidden; transition: flex .7s var(--ease), background .4s; flex: 1; text-align: left; display: grid; grid-template-columns: 2.75rem 1fr; align-items: baseline; padding: 1.125rem 1.25rem; }
+  .val:hover:not(.on) { background: var(--sand-tint); }
+  .val .n { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; color: var(--ink-2); }
+  .val .t { font-family: var(--display); font-weight: 500; font-size: 1.125rem; letter-spacing: .12em; text-transform: uppercase; }
+  .val .d { display: none; grid-column: 2; max-width: 28rem; color: var(--ink-2); margin-top: 1rem; }
+  @media (min-width: 56rem) {
+    .val { flex: 0 0 5.25rem; display: flex; flex-direction: column; padding: 1.5rem 1.25rem; }
+    .val .n { padding-bottom: .75rem; border-bottom: 1px solid var(--stone); width: fit-content; }
+    .val .t { writing-mode: vertical-rl; margin-top: 1.25rem; white-space: nowrap; }
+  }
+  .val.on { background: var(--sand); border-color: var(--sand); flex: 1 1 auto; }
+  .val.on .t { writing-mode: horizontal-tb; font-size: clamp(1.25rem, 2.4vw, 1.75rem); white-space: normal; }
+  .val.on .d { display: block; animation: fade .6s var(--ease); }
+  @media (min-width: 56rem) { .val.on .d { margin-top: auto; } .val.on .n { border-color: var(--gold); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Award */
+  .award { display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 56rem) { .award { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .award .ph { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/10; }
+  .award .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .award .panel { background: var(--sand); border-radius: var(--radius); padding: clamp(1.75rem, 4vw, 3rem); margin: -2.5rem 1rem 0; position: relative; }
+  @media (min-width: 56rem) { .award .panel { margin: 0 0 0 -5rem; } }
+  .award .panel .rule { display: block; width: 3rem; height: 1px; background: var(--gold); margin-top: 1.25rem; }
+  .award blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.2; margin-top: 1.25rem; text-wrap: balance; }
+  .award .by { margin-top: 1.5rem; color: var(--ink-2); }
+
+  /* FAQ */
+  .faq-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
+  .faq-grid aside > p.muted { margin-top: 1.25rem; max-width: 22rem; }
+  .faq-grid aside .btn { margin-top: 1.75rem; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.375rem 0; cursor: pointer; font-family: var(--display); font-weight: 500; font-size: 1.125rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary .sq { width: 2.25rem; height: 2.25rem; }
+  summary .sq svg { width: 11px; height: 11px; transition: transform .35s var(--ease); }
+  details[open] summary .sq { background: var(--umber); color: var(--ivory); }
+  details[open] summary .sq svg { transform: rotate(45deg); }
+  details .a { padding: 0 3rem 1.5rem 0; color: var(--ink-2); max-width: 40rem; }
+
+  /* Contact */
+  .contact { display: grid; border-radius: var(--radius); overflow: hidden; background: var(--sand-tint); }
+  @media (min-width: 60rem) { .contact { grid-template-columns: 1fr 1.1fr; } }
+  .contact .ph { min-height: 22rem; position: relative; }
+  .contact .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .contact .ph .info { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; background: var(--ivory); border-radius: var(--radius); padding: 1.25rem; display: grid; gap: .875rem; font-size: .9375rem; }
+  .contact .ph .info dt { font-size: .6875rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+  .contact .ph .info dd a:hover { text-decoration: underline; }
+  .contact form { padding: clamp(1.75rem, 5vw, 3.5rem); display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; align-content: center; }
+  .contact form > * { grid-column: 1 / -1; }
+  .contact form h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-top: .25rem; }
+  .contact form > p.muted { margin-bottom: .75rem; }
+  .field { display: grid; gap: .375rem; }
+  @media (min-width: 36rem) { .contact form .field.half { grid-column: span 1; } }
+  .field span { font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--line); background: var(--ivory); border-radius: var(--radius); padding: .8rem .9rem; font-size: 1rem; transition: border-color .2s; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--umber); }
+  .field textarea { min-height: 7rem; resize: vertical; }
+  .contact form .btn { height: 3.25rem; }
+  .contact form .note { font-size: .875rem; color: var(--ink-2); }
+
+  /* Footer — umber, flat gold mark, slogan at scale */
+  footer { background: var(--umber); color: var(--ivory); margin-top: clamp(4.5rem, 10vw, 7.5rem); padding-top: clamp(3.5rem, 7vw, 5rem); overflow: hidden; }
+  .f-top { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .f-top { grid-template-columns: 1.6fr 1fr 1fr; } }
+  .f-top .lockup .rule { background: rgba(253,252,249,.25); }
+  .f-top .lockup .word span { color: var(--gold); }
+  .f-top p { margin-top: 1.25rem; max-width: 24rem; color: var(--on-dark-2); font-weight: 300; }
+  .f-top h4 { font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: 1rem; }
+  .f-top li + li { margin-top: .5rem; }
+  .f-top a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .giant { font-family: var(--display); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-align: center; white-space: nowrap; font-size: 6vw; line-height: 1; margin-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 5vw, 3rem); padding-left: .14em; user-select: none; }
+  .f-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding: 1.5rem 0 2rem; border-top: 1px solid rgba(253,252,249,.14); font-size: .8125rem; color: var(--on-dark-2); }
+
+  /* Slow reveals */
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .rv.d1 { transition-delay: .12s; } .rv.d2 { transition-delay: .24s; } .rv.d3 { transition-delay: .36s; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .stage .sk, .stage .rd, .stage .level, .stage .wipe, .stage .drift, .stage .stamp > span { animation: none !important; }
+    .stage .sk { clip-path: none; } .stage .rd, .stage .level, .stage .wipe, .stage .stamp .s2 { display: none; }
+    [data-px] img { transform: none; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="plus" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="left" viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="right" viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap bar">
+    <a href="#top" class="lockup" aria-label="DH Developers home">
+      <img src="images/dh-mark.png" alt="" width="48" height="26" />
+      <span class="rule" aria-hidden="true"></span>
+      <span class="word"><b>DH</b><span>DEVELOPERS</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#homes">Homes &amp; prices</a></li>
+        <li><a href="#payment">Payment plan</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-solid" href="#contact">Reserve a unit</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <p class="label eyebrow">Keelson Court · East Legon</p>
+          <h1>The best time to buy real estate is before it's real</h1>
+        </div>
+        <div>
+          <p class="lede muted">Reserve off-plan with staged payments tied to construction milestones, and watch the courtyard take shape floor by floor.</p>
+          <div class="ctas">
+            <a class="btn btn-solid" href="#contact">Reserve a unit<svg><use href="#arr"/></svg></a>
+            <a class="btn btn-line" href="#homes">Homes &amp; prices</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="sketch" id="build">
+          <div class="drift">
+            <img class="ghost" src="images/keelson-sketch.jpg" alt="" aria-hidden="true" />
+            <img class="sk" src="images/keelson-sketch.jpg" alt="Pencil sketch of Keelson Court, a terraced mid-rise with a gold-accented glass base among palms" fetchpriority="high" />
+            <img class="rd" src="images/keelson-render.jpg" alt="" aria-hidden="true" />
+          </div>
+          <span class="level" aria-hidden="true"></span>
+          <span class="wipe" aria-hidden="true"></span>
+        </div>
+        <span class="tag stamp" aria-live="off"><span class="s1">Drawn before it's built</span><span class="s2" aria-hidden="true">Built as it was drawn</span></span>
+        <a class="proof" href="#keelson" id="feat" aria-label="Keelson Court render, from ₵1.4M">
+          <img src="images/keelson-render.jpg" alt="" />
+          <div class="b">
+            <span class="label muted" style="font-size:.6875rem">The render</span>
+            <div class="caps-head" style="margin-top:.25rem">Keelson Court</div>
+            <div class="row">
+              <span class="price"><small>From</small>₵1.4M</span>
+              <span class="sq fill" aria-hidden="true"><svg><use href="#arr"/></svg></span>
+            </div>
+          </div>
+        </a>
+        <form class="finder" id="finder" aria-label="Ask about a home">
+          <label><span class="k">Development</span>
+            <select id="f-proj">
+              <option value="Keelson Court">Keelson Court</option>
+              <option value="Highbury">Highbury</option>
+              <option value="Casa Viva">Casa Viva</option>
+            </select>
+          </label>
+          <label><span class="k">Home type</span><select id="f-type"></select></label>
+          <label><span class="k">I'd like to</span>
+            <select id="f-want">
+              <option>Get the price list</option>
+              <option>Book a site visit</option>
+              <option>Reserve a unit</option>
+              <option>See floor plans</option>
+            </select>
+          </label>
+          <button class="btn btn-solid" type="submit">Ask on WhatsApp<svg><use href="#arr"/></svg></button>
+        </form>
+      </div>
+
+      <div class="figures">
+        <div class="rv"><b data-count>10</b><span>Storeys at Keelson Court</span></div>
+        <div class="rv d1"><b data-count>3</b><span>Developments selling now</span></div>
+        <div class="rv d2"><b data-count>$5,000</b><span>Reserves a unit</span></div>
+        <div class="rv d3"><b data-count>3 yrs</b><span>To pay at Highbury &amp; Casa Viva</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="slogan rv">
+        <img src="images/dh-mark.png" alt="" width="76" height="42" />
+        <span class="s">The Gold Standard</span>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="muted">DH Developers is the next chapter of Daimler Homes. We build residences in Accra's most sought-after neighbourhoods: a young company doing great things, bold enough to move with confidence, never noisy about it.</p>
+      </div>
+    </div>
+    <div class="wrap block">
+      <div class="head">
+        <div class="rv">
+          <p class="label eyebrow">01 — Drawn before it's built</p>
+          <h2 class="h2">The promise and the proof, side by side.</h2>
+        </div>
+        <p class="muted rv d1">Every project starts as a pencil sketch, honest about what isn't built yet. Drag across to see what it becomes.</p>
+      </div>
+      <div class="compare rv" id="compare">
+        <img src="images/keelson-render.jpg" alt="Render of Keelson Court at dusk" />
+        <img class="top" src="images/keelson-sketch.jpg" alt="Pencil sketch of Keelson Court" />
+        <span class="tag l">The sketch</span><span class="tag r">The render</span>
+        <div class="handle"><span class="knob" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M6 2L1 7l5 5M12 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the Keelson Court sketch with the render" />
+      </div>
+      <div class="compare-cap muted"><span>Keelson Court, East Legon</span><span>Winner, Best Apartment/Condominium Development in Ghana, African Property Awards</span></div>
+    </div>
+  </section>
+
+  <section class="block sand" id="projects">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv">
+          <p class="label eyebrow">02 — The projects</p>
+          <h2 class="h2">Three addresses. One standard.</h2>
+        </div>
+        <p class="muted rv d1">All three are selling off-plan now. Open one for the sketch, the renders and the numbers.</p>
+      </div>
+
+      <div class="tabs" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="apt">Apartments</button>
+        <button type="button" aria-pressed="false" data-filter="house">Houses &amp; townhomes</button>
+      </div>
+
+      <div>
+        <article class="proj open" id="keelson" data-kind="apt">
+          <button type="button" aria-expanded="true" aria-controls="p-keelson">
+            <span class="thumb"><img src="images/keelson-sketch.jpg" alt="" loading="lazy" /></span>
+            <span class="name">Keelson Court<span class="loc">East Legon · from ₵1.4M</span></span>
+            <span class="line">10 storeys, award-winning, in the heart of East Legon.</span>
+            <span class="sq"><svg><use href="#plus"/></svg></span>
+          </button>
+          <div class="panel" id="p-keelson"><div>
+            <div class="inner">
+              <div class="gal">
+                <div class="main"><img src="images/keelson-sketch.jpg" alt="Pencil sketch of Keelson Court" loading="lazy" /><span class="tag">Sketch</span></div>
+                <div class="strip">
+                  <button type="button" aria-current="true" aria-label="Sketch" data-tag="Sketch" data-src="images/keelson-sketch.jpg" data-alt="Pencil sketch of Keelson Court"><img src="images/keelson-sketch.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Render" data-tag="Render" data-src="images/keelson-render.jpg" data-alt="Dusk render of Keelson Court with lit glass lobby"><img src="images/keelson-render.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Kitchen render" data-tag="Interior" data-src="images/keelson-kitchen-wide.jpg" data-alt="Keelson Court kitchen with marble waterfall counter"><img src="images/keelson-kitchen-wide.jpg" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+              <div class="copy">
+                <div class="tags"><span class="tag">Award winner</span><span class="tag">Off-plan</span></div>
+                <p class="quote">Seen anything like Keelson Court? Report to us immediately.</p>
+                <p class="muted">Studio, 1 and 2-bed apartments on floors one to five, with 2 and 3-bed penthouses above. Pool and rooftop lounge, gym, restaurant, dental clinic, concierge, lifts and backup power. Approved for short and long-term lettings.</p>
+                <dl>
+                  <div><dt>From</dt><dd>₵1.4M</dd></div>
+                  <div><dt>Lettings</dt><dd>Short &amp; long-term approved</dd></div>
+                  <div><dt>Sizes</dt><dd>31 m² – 185 m²</dd></div>
+                  <div><dt>Location</dt><dd>East Legon</dd></div>
+                </dl>
+                <a class="btn btn-solid" href="#homes" data-goto="Keelson Court">Keelson sizes<svg><use href="#arr"/></svg></a>
+              </div>
+            </div>
+          </div></div>
+        </article>
+
+        <article class="proj" id="highbury" data-kind="apt house">
+          <button type="button" aria-expanded="false" aria-controls="p-highbury">
+            <span class="thumb"><img src="images/highbury-sketch.jpg" alt="" loading="lazy" /></span>
+            <span class="name">Highbury<span class="loc">East Legon Adjiringanor · from $75,000</span></span>
+            <span class="line">A gated community: apartments, a pool and fully detached homes.</span>
+            <span class="sq"><svg><use href="#plus"/></svg></span>
+          </button>
+          <div class="panel" id="p-highbury"><div>
+            <div class="inner">
+              <div class="gal">
+                <div class="main"><img src="images/highbury-sketch.jpg" alt="Pencil sketch of the Highbury apartment building" loading="lazy" /><span class="tag">Sketch</span></div>
+                <div class="strip">
+                  <button type="button" aria-current="true" aria-label="Sketch" data-tag="Sketch" data-src="images/highbury-sketch.jpg" data-alt="Pencil sketch of the Highbury apartment building"><img src="images/highbury-sketch.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Apartments render" data-tag="Render" data-src="images/highbury-apartments.jpg" data-alt="Render of the Highbury apartment building"><img src="images/highbury-apartments.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Detached homes render" data-tag="Render" data-src="images/highbury-homes-day.jpg" data-alt="Daytime aerial render of Highbury's detached homes"><img src="images/highbury-homes-day.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Aerial render" data-tag="Render" data-src="images/highbury-aerial.jpg" data-alt="Aerial render of Highbury with apartment block, pool and detached homes"><img src="images/highbury-aerial.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Kitchen render" data-tag="Interior" data-src="images/highbury-kitchen.jpg" data-alt="Highbury kitchen with breakfast bar"><img src="images/highbury-kitchen.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Bedroom render" data-tag="Interior" data-src="images/highbury-bedroom.jpg" data-alt="Highbury bedroom with rattan headboard and green artwork"><img src="images/highbury-bedroom.jpg" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+              <div class="copy">
+                <div class="tags"><span class="tag">Off-plan</span><span class="tag">Gated</span></div>
+                <p class="quote">If community doesn't feel like family, it's just a compound.</p>
+                <p class="muted">An apartment building and fully detached homes in a gated community in East Legon Adjiringanor, with a pool, gym, concierge and 24-hour security. Hospitals, schools and supermarkets within five minutes.</p>
+                <dl>
+                  <div><dt>Apartments</dt><dd>Studio–2 bed, from $75,000</dd></div>
+                  <div><dt>Detached</dt><dd>3 &amp; 4 bed, from $320,000</dd></div>
+                  <div><dt>Sizes</dt><dd>40 m² – 270 m²</dd></div>
+                  <div><dt>Location</dt><dd>East Legon Adjiringanor</dd></div>
+                </dl>
+                <a class="btn btn-solid" href="#homes" data-goto="Highbury">Highbury prices<svg><use href="#arr"/></svg></a>
+              </div>
+            </div>
+          </div></div>
+        </article>
+
+        <article class="proj" id="casa-viva" data-kind="apt house">
+          <button type="button" aria-expanded="false" aria-controls="p-casa">
+            <span class="thumb"><img src="images/casaviva-sketch.jpg" alt="" loading="lazy" /></span>
+            <span class="name">Casa Viva<span class="loc">Airport Residential · from $120,000</span></span>
+            <span class="line">Wood, curves and greenery, five minutes from the airport.</span>
+            <span class="sq"><svg><use href="#plus"/></svg></span>
+          </button>
+          <div class="panel" id="p-casa"><div>
+            <div class="inner">
+              <div class="gal">
+                <div class="main"><img src="images/casaviva-sketch.jpg" alt="Pencil sketch of Casa Viva" loading="lazy" /><span class="tag">Sketch</span></div>
+                <div class="strip">
+                  <button type="button" aria-current="true" aria-label="Sketch" data-tag="Sketch" data-src="images/casaviva-sketch.jpg" data-alt="Pencil sketch of Casa Viva"><img src="images/casaviva-sketch.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Render" data-tag="Render" data-src="images/casaviva-render.jpg" data-alt="Render of a Casa Viva home with timber screens and curved balconies"><img src="images/casaviva-render.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Courtyard render" data-tag="Render" data-src="images/casaviva-courtyard.jpg" data-alt="Render of the Casa Viva courtyard"><img src="images/casaviva-courtyard.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Pool render" data-tag="Amenity" data-src="images/casaviva-pool.jpg" data-alt="Casa Viva indoor pool with loungers"><img src="images/casaviva-pool.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-label="Apartment render" data-tag="Interior" data-src="images/casaviva-kitchen.jpg" data-alt="Casa Viva apartment living room and kitchen in timber and stone"><img src="images/casaviva-kitchen.jpg" alt="" loading="lazy" /></button>
+                </div>
+              </div>
+              <div class="copy">
+                <div class="tags"><span class="tag">Off-plan</span><span class="tag">Smart-home ready</span></div>
+                <p class="quote">Every Casa Viva home is a statement. Yours could say, '1 of 1'.</p>
+                <p class="muted">Townhomes beside an apartment building, designed around wood, curves and greenery. Pool and lounge, garden courtyard, gym, concierge and optional smart-home tech. International schools, hospitals and the airport within five minutes.</p>
+                <dl>
+                  <div><dt>Apartments</dt><dd>Studio–2 bed, from $120,000</dd></div>
+                  <div><dt>Townhomes</dt><dd>3 &amp; 4 bed, from $450,000</dd></div>
+                  <div><dt>Sizes</dt><dd>50 m² – 220 m²</dd></div>
+                  <div><dt>Location</dt><dd>Airport Residential</dd></div>
+                </dl>
+                <a class="btn btn-solid" href="#homes" data-goto="Casa Viva">Casa Viva homes<svg><use href="#arr"/></svg></a>
+              </div>
+            </div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="homes">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv">
+          <p class="label eyebrow">03 — Homes &amp; prices</p>
+          <h2 class="h2">Real numbers, up front.</h2>
+        </div>
+        <p class="muted rv d1">Every home we're selling, with its size and price. Tap the arrow and we reply on WhatsApp with floor plans and availability.</p>
+      </div>
+      <div class="rv">
+        <div class="tabs" id="home-tabs" role="group" aria-label="Filter homes by development">
+          <button type="button" aria-pressed="true" data-p="all">All</button>
+          <button type="button" aria-pressed="false" data-p="Keelson Court">Keelson Court</button>
+          <button type="button" aria-pressed="false" data-p="Highbury">Highbury</button>
+          <button type="button" aria-pressed="false" data-p="Casa Viva">Casa Viva</button>
+        </div>
+        <div class="rail" id="rail" tabindex="0" aria-label="Homes and prices"></div>
+        <div class="rail-ctrl">
+          <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+          <div class="arrows">
+            <button type="button" class="sq" id="prev" aria-label="Previous homes"><svg><use href="#left"/></svg></button>
+            <button type="button" class="sq" id="next" aria-label="Next homes"><svg><use href="#right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="inside" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv">
+          <p class="label eyebrow">04 — Inside Keelson Court</p>
+          <h2 class="h2">Every room, considered.</h2>
+        </div>
+        <p class="muted rv d1">Studios, 1-bed and 2-bed apartments: marble floors, handleless kitchens, backlit feature walls and en-suite baths.</p>
+      </div>
+      <div class="inside rv">
+        <div class="mosaic" id="mosaic"></div>
+        <div class="viewer">
+          <img id="v-img" src="images/keelson-living-balcony.jpg" alt="" />
+          <span class="tag" id="v-cap" aria-live="polite">Living</span>
+          <span class="count" id="v-count">01 / 08</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sand plan" id="payment">
+    <div class="wrap grid">
+      <div class="intro rv">
+        <p class="label eyebrow">05 — Payment plan</p>
+        <h2 class="h2">Buy it before it's real. Pay while it's built.</h2>
+        <p class="muted">Lock today's price while it's still a sketch, and spread the balance over the build.</p>
+        <a class="btn btn-solid" href="#contact">Reserve a unit<svg><use href="#arr"/></svg></a>
+      </div>
+      <div>
+      <p class="label steps-h rv">Highbury &amp; Casa Viva</p>
+      <ol class="steps">
+        <li class="rv"><span class="n">01</span><div><h3>Reserve</h3><p>A reservation fee holds your home at today's price.</p></div><span class="big">$5,000</span></li>
+        <li class="rv d1"><span class="n">02</span><div><h3>Deposit</h3><p>An initial deposit on the offer price.</p></div><span class="big">20%</span></li>
+        <li class="rv d2"><span class="n">03</span><div><h3>Balance</h3><p>Paid in stages while your home is built.</p></div><span class="big">Up to 3 yrs</span></li>
+        <li class="rv d3"><span class="n">04</span><div><h3>Keys</h3><p>Collect your keys at handover. Move in, or let it out.</p></div><span class="big">Yours</span></li>
+      </ol>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="k-plans">
+        <div class="k-head rv">
+          <p class="label">Keelson Court · Three ways to pay</p>
+          <p class="muted">Every option starts with a $5,000 reservation.</p>
+        </div>
+        <ul class="k-grid">
+          <li class="rv"><span class="n">A</span><h3>Standard cash</h3><b>20%</b><span class="k">down payment</span><p>Balance of 80% over four quarterly instalments.</p></li>
+          <li class="rv d1"><span class="n">B</span><h3>Flexible cash</h3><b>30%</b><span class="k">down payment</span><p>Balance of 70% over five quarterly instalments.</p></li>
+          <li class="rv d2"><span class="n">C</span><h3>Mortgage</h3><b>20–30%</b><span class="k">down payment</span><p>Balance of 70–80% financed by mortgage.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="values">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv">
+          <p class="label eyebrow">06 — Why DH Developers</p>
+          <h2 class="h2">Luxury without the velvet rope.</h2>
+        </div>
+        <p class="muted rv d1">To shape the future of continental luxury real estate by delivering outstanding design and long-term value.</p>
+      </div>
+      <ul class="voice">
+        <li class="rv"><h3 class="caps-head">Confident</h3><p>We say it plainly and deliver it early.</p></li>
+        <li class="rv d1"><h3 class="caps-head">Daring</h3><p>We take on what others study from a distance.</p></li>
+        <li class="rv d2"><h3 class="caps-head">Relatable</h3><p>We talk with you, not at you.</p></li>
+      </ul>
+      <div class="values rv" aria-label="Core values">
+        <button type="button" class="val"><span class="n">01</span><span class="t">Integrity</span><span class="d">Real numbers, real timelines, no fine-print surprises.</span></button>
+        <button type="button" class="val on"><span class="n">02</span><span class="t">Quality</span><span class="d">Contemporary buildings where uniqueness and functionality converge to deliver timeless value.</span></button>
+        <button type="button" class="val"><span class="n">03</span><span class="t">Efficiency</span><span class="d">Clear stages, clear payments and a team that answers.</span></button>
+        <button type="button" class="val"><span class="n">04</span><span class="t">Customer Experience</span><span class="d">Questions are welcome, on WhatsApp, at the office or on site. Jargon isn't.</span></button>
+        <button type="button" class="val"><span class="n">05</span><span class="t">Attention to Detail</span><span class="d">From the first pencil line to the last light switch.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0" aria-label="Award">
+    <div class="wrap">
+      <div class="award rv">
+        <div class="ph" data-px><img src="images/keelson-render.jpg" alt="Render of Keelson Court at dusk" loading="lazy" /></div>
+        <div class="panel">
+          <p class="label">African Property Awards · Winner</p>
+          <span class="rule" aria-hidden="true"></span>
+          <blockquote>Best Apartment/<wbr>Condominium Development in Ghana</blockquote>
+          <p class="by">Awarded to Keelson Court, East Legon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <aside class="rv">
+        <p class="label eyebrow">07 — Questions</p>
+        <h2 class="h2">Asked often, answered plainly.</h2>
+        <p class="muted">Anything else? A real person replies on WhatsApp.</p>
+        <a class="btn btn-solid" href="https://wa.me/233200584558" target="_blank" rel="noopener">Ask us<svg><use href="#arr"/></svg></a>
+      </aside>
+      <div class="rv d1">
+        <details open><summary>What does buying off-plan mean?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">You reserve a home before it's finished and pay in stages while it's built, at today's price.</p></details>
+        <details><summary>How much do I need to reserve a unit?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">A $5,000 reservation fee holds your unit. After that comes a deposit of 20% of the offer price, or 20–30% at Keelson Court depending on the plan you choose.</p></details>
+        <details><summary>How long do I have to pay the balance?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Up to 3 years at Highbury and Casa Viva. At Keelson Court, the balance is paid in four quarterly instalments after a 20% deposit, five after a 30% deposit, or by mortgage.</p></details>
+        <details><summary>Where are your developments?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Keelson Court is in East Legon, Highbury is in East Legon Adjiringanor, and Casa Viva is in Airport Residential, all in Accra.</p></details>
+        <details><summary>Can I rent my home out?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Yes. Keelson Court is approved for short and long-term lettings. Ask us for the rental projections on the home you're considering. They're forecasts, not promises.</p></details>
+        <details><summary>Can I buy it furnished?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">At Keelson Court, furnishing packages cover everything a tenant needs to move in: from $9,000 for a 1-bed, $12,000 for a 2-bed and $23,000 for a penthouse, excluding VAT.</p></details>
+        <details><summary>Can I use a mortgage?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">At Keelson Court, yes. Reserve with $5,000, put down 20–30% and finance the balance with a mortgage.</p></details>
+        <details><summary>Can I visit the site or the office?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Yes. Message us to book a site visit, or come to No. 3 Bamboo St, East Legon.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <div class="wrap">
+      <div class="contact rv">
+        <div class="ph" data-px>
+          <img src="images/casaviva-courtyard.jpg" alt="Render of the Casa Viva courtyard" loading="lazy" />
+          <dl class="info">
+            <div><dt>Phone</dt><dd><a href="tel:+233200584558">+233 200 584 558</a> · <a href="tel:+233200440730">+233 200 440 730</a></dd></div>
+            <div><dt>Office</dt><dd>No. 3 Bamboo St, East Legon, Accra</dd></div>
+          </dl>
+        </div>
+        <form id="contact-form">
+          <p class="label eyebrow">08 — Talk to us</p>
+          <h2>Come see it before it's real.</h2>
+          <p class="muted">Floor plans, payment plans, site visits. Send this and WhatsApp opens with your message ready.</p>
+          <label class="field half"><span>Name</span><input name="name" autocomplete="name" required /></label>
+          <label class="field half"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+233" /></label>
+          <label class="field"><span>Development</span>
+            <select name="proj"><option>Keelson Court</option><option>Highbury</option><option>Casa Viva</option><option>Not sure yet</option></select>
+          </label>
+          <label class="field"><span>Message</span><textarea name="msg" placeholder="What are you looking for?"></textarea></label>
+          <button class="btn btn-solid" type="submit">Send on WhatsApp<svg><use href="#arr"/></svg></button>
+          <p class="note">Prefer to call? <a href="tel:+233200584558" style="text-decoration:underline">+233 200 584 558</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <span class="lockup"><img src="images/dh-mark-flat.png" alt="" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></span>
+        <p>Residences in Accra's most sought-after neighbourhoods.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#projects">Projects</a></li><li><a href="#homes">Homes &amp; prices</a></li><li><a href="#payment">Payment plan</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/233200584558" target="_blank" rel="noopener">WhatsApp +233 200 584 558</a></li>
+          <li><a href="tel:+233200440730">+233 200 440 730</a></li>
+          <li><a href="https://instagram.com/dhdevelopersgh" target="_blank" rel="noopener">@dhdevelopersgh</a></li>
+          <li><a href="https://dhdevelopersgh.com">dhdevelopersgh.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true"><span>The Gold Standard</span></div>
+    <div class="f-bot"><span>© 2026 DH Developers, formerly Daimler Homes. Accra, Ghana.</span><span>Renders and sketches are artist's impressions.</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const WA = "233200584558";
+  const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Hero enquiry */
+  const types = {
+    "Keelson Court": ["Studio apartment", "1-bed apartment", "2-bed apartment", "2-bed duplex penthouse", "3-bed penthouse"],
+    "Highbury": ["Studio apartment", "1-bed apartment", "2-bed apartment", "3-bed detached home", "4-bed detached home"],
+    "Casa Viva": ["Studio apartment", "1-bed apartment", "2-bed apartment", "3-bed townhome", "4-bed townhome"]
+  };
+  const fp = $("#f-proj"), ft = $("#f-type"), fw = $("#f-want");
+  const fill = () => { ft.innerHTML = types[fp.value].map(t => `<option>${t}</option>`).join(""); };
+  fp.addEventListener("change", fill); fill();
+  $("#finder").addEventListener("submit", e => {
+    e.preventDefault();
+    window.open(wa(`Hi DH Developers, I'm interested in a ${ft.value.toLowerCase()} at ${fp.value}. I'd like to ${fw.value.toLowerCase()}.`), "_blank", "noopener");
+  });
+
+  /* Sketch / render slider */
+  const cmp = $("#compare");
+  $("input", cmp).addEventListener("input", e => cmp.style.setProperty("--pos", e.target.value + "%"));
+
+  /* Projects */
+  const projs = $$(".proj");
+  const setOpen = (p, on) => { p.classList.toggle("open", on); $(":scope > button", p).setAttribute("aria-expanded", on); };
+  const openProj = (p, force) => { const on = force || !p.classList.contains("open"); projs.forEach(q => setOpen(q, q === p && on)); };
+  projs.forEach(p => {
+    $(":scope > button", p).addEventListener("click", () => openProj(p));
+    const main = $(".main img", p), tag = $(".main .tag", p);
+    $$(".strip button", p).forEach(b => b.addEventListener("click", () => {
+      $$(".strip button", p).forEach(x => x.removeAttribute("aria-current"));
+      b.setAttribute("aria-current", "true");
+      main.style.opacity = 0;
+      setTimeout(() => { main.src = b.dataset.src; main.alt = b.dataset.alt; tag.textContent = b.dataset.tag; main.style.opacity = 1; }, 180);
+    }));
+  });
+  $("#feat").addEventListener("click", () => openProj($("#keelson"), true));
+  $$("#projects .tabs button").forEach(b => b.addEventListener("click", () => {
+    $$("#projects .tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = b.dataset.filter;
+    projs.forEach(p => { p.hidden = f !== "all" && !p.dataset.kind.split(" ").includes(f); });
+  }));
+
+  /* Homes & prices */
+  const K = "East Legon", H = "East Legon Adjiringanor", C = "Airport Residential";
+  const homes = [
+    { p: "Keelson Court", t: "Studio apartment", img: "keelson-living-balcony.jpg", tags: ["31–45 m²", "Studio"], meta: K, price: "$95,000", pre: "Avg. price", badge: "Award winner" },
+    { p: "Keelson Court", t: "1-bed apartment", img: "keelson-bedroom-niche.jpg", tags: ["64–70 m²", "1 bedroom"], meta: K, price: "$120,000", pre: "Avg. price", badge: "Award winner" },
+    { p: "Keelson Court", t: "2-bed apartment", img: "keelson-open-plan.jpg", tags: ["89–95 m²", "2 bedrooms"], meta: K, price: "$195,000", pre: "Avg. price", badge: "Award winner" },
+    { p: "Keelson Court", t: "3-bed penthouse", img: "keelson-render.jpg", tags: ["175 m²", "3 bed + study"], meta: K, badge: "Penthouse" },
+    { p: "Keelson Court", t: "2-bed duplex penthouse", img: "keelson-living-lit.jpg", tags: ["185 m²", "2 bed + office"], meta: K, price: "$320,000", pre: "Avg. price", badge: "Penthouse" },
+    { p: "Highbury", t: "Studio apartment", img: "highbury-apartments.jpg", tags: ["40 m²", "Studio"], meta: H, price: "$75,000", badge: "Off-plan" },
+    { p: "Highbury", t: "1-bed apartment", img: "highbury-kitchen.jpg", tags: ["50 m²", "1 bedroom"], meta: H, price: "$99,000", badge: "Off-plan" },
+    { p: "Highbury", t: "2-bed apartment", img: "highbury-bedroom.jpg", tags: ["80 m²", "2 bedrooms"], meta: H, price: "$169,000", badge: "Off-plan" },
+    { p: "Highbury", t: "3-bed detached home", img: "highbury-homes-day.jpg", tags: ["210 m²", "3 bedrooms"], meta: H, price: "$320,000", badge: "Detached" },
+    { p: "Highbury", t: "4-bed detached home", img: "highbury-homes-night.jpg", tags: ["270 m²", "4 bedrooms"], meta: H, price: "$350,000", badge: "Detached" },
+    { p: "Casa Viva", t: "Studio apartment", img: "casaviva-living.jpg", tags: ["50 m²", "Studio"], meta: C, price: "$120,000", badge: "Off-plan" },
+    { p: "Casa Viva", t: "1-bed apartment", img: "casaviva-bedroom.jpg", tags: ["65–75 m²", "1 bedroom"], meta: C, price: "$165,000", badge: "Off-plan" },
+    { p: "Casa Viva", t: "2-bed apartment", img: "casaviva-kitchen.jpg", tags: ["100–125 m²", "2 bedrooms"], meta: C, price: "$240,000", badge: "Off-plan" },
+    { p: "Casa Viva", t: "3-bed townhome", img: "casaviva-render.jpg", tags: ["160 m²", "3 bedrooms"], meta: C, price: "$450,000", badge: "Townhome" },
+    { p: "Casa Viva", t: "4-bed townhome", img: "casaviva-townhome-dining.jpg", tags: ["220 m²", "4 bedrooms"], meta: C, price: "$620,000", badge: "Townhome" }
+  ];
+  const rail = $("#rail");
+  rail.innerHTML = homes.map(h => `
+    <article class="card" data-proj="${h.p}">
+      <div class="ph"><img src="images/${h.img}" alt="${h.p}: ${h.t}" loading="lazy" /><span class="tag">${h.badge}</span></div>
+      <div class="b">
+        <span class="meta">${h.p} · ${h.meta}</span>
+        <h3>${h.t}</h3>
+        <div class="tags">${h.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        <div class="foot">
+          <span class="price"><small>${h.price ? h.pre || "Price" : "Price"}</small>${h.price || "On request"}</span>
+          <a class="sq fill" href="${wa(`Hi DH Developers, I'm interested in the ${h.p} ${h.t.toLowerCase()}${h.price ? ` (${h.pre ? h.pre.toLowerCase() + " " : ""}${h.price})` : ""}. Please send floor plans and availability.`)}" target="_blank" rel="noopener" aria-label="Ask about the ${h.p} ${h.t} on WhatsApp"><svg><use href="#arr"/></svg></a>
+        </div>
+      </div>
+    </article>`).join("");
+  const prog = $("#prog");
+  const upd = () => {
+    const vis = Math.min(1, rail.clientWidth / rail.scrollWidth), max = rail.scrollWidth - rail.clientWidth;
+    prog.style.width = vis * 100 + "%";
+    prog.style.transform = `translateX(${max > 0 ? (rail.scrollLeft / max) * ((1 - vis) / vis) * 100 : 0}%)`;
+  };
+  rail.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  const step = () => $(".card", rail).getBoundingClientRect().width + 16;
+  $("#prev").onclick = () => rail.scrollBy({ left: -step(), behavior: "smooth" });
+  $("#next").onclick = () => rail.scrollBy({ left: step(), behavior: "smooth" });
+  const hTabs = $$("#home-tabs button");
+  const filterHomes = p => {
+    hTabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
+    $$(".card", rail).forEach(c => { c.hidden = p !== "all" && c.dataset.proj !== p; });
+    rail.scrollLeft = 0; upd();
+  };
+  hTabs.forEach(b => b.addEventListener("click", () => filterHomes(b.dataset.p)));
+  $$("[data-goto]").forEach(a => a.addEventListener("click", () => filterHomes(a.dataset.goto)));
+
+  /* Inside Keelson */
+  const rooms = [
+    ["keelson-living-balcony.jpg", "Living", "Living room with ring pendant, backlit TV wall and doors to the balcony"],
+    ["keelson-kitchen-wide.jpg", "Kitchen", "Handleless charcoal kitchen with marble waterfall counter"],
+    ["keelson-bedroom-niche.jpg", "Bedroom", "Bedroom with a lit display niche above the bed"],
+    ["keelson-open-plan.jpg", "Open plan", "Open-plan living and kitchen with marble floors"],
+    ["keelson-bedroom-ensuite.jpg", "Bedroom", "Bedroom with floating console and a view into the en-suite"],
+    ["keelson-shower.jpg", "Bath", "Walk-in shower room with backlit mirror"],
+    ["keelson-living-lit.jpg", "Living", "Living room with linear light strips and a backlit media wall"],
+    ["keelson-bedroom-warm.jpg", "Bedroom", "Warm-lit bedroom with linen curtains and brass lamps"]
+  ];
+  const mosaic = $("#mosaic"), vImg = $("#v-img"), vCap = $("#v-cap"), vCount = $("#v-count");
+  mosaic.innerHTML = rooms.map((r, i) => `<button type="button" aria-label="Show ${r[1].toLowerCase()} render ${i + 1}"><img src="images/${r[0]}" alt="" loading="lazy" /></button>`).join("");
+  const thumbs = $$("button", mosaic);
+  let cur = -1;
+  const show = i => {
+    if (i === cur) return; cur = i;
+    thumbs.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    vImg.style.opacity = 0;
+    setTimeout(() => { vImg.src = "images/" + rooms[i][0]; vImg.alt = rooms[i][2]; vCap.textContent = rooms[i][1]; vCount.textContent = String(i + 1).padStart(2, "0") + " / 08"; vImg.style.opacity = 1; }, 200);
+  };
+  thumbs.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) show(i); }); });
+  show(0);
+
+  /* Values */
+  const vals = $$(".val");
+  const pick = v => vals.forEach(x => { x.classList.toggle("on", x === v); x.setAttribute("aria-expanded", x === v); });
+  vals.forEach(v => v.addEventListener("click", () => pick(v)));
+  pick($(".val.on"));
+
+  /* Contact → WhatsApp */
+  $("#contact-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const msg = `Hi DH Developers, I'm ${d.get("name")}${d.get("phone") ? " (" + d.get("phone") + ")" : ""}. I'm interested in ${d.get("proj")}.${d.get("msg") ? " " + d.get("msg") : ""}`;
+    window.open(wa(msg), "_blank", "noopener");
+  });
+
+  /* Slogan sized to the footer width */
+  const giant = $(".giant");
+  const fit = () => { giant.style.fontSize = ""; const w = giant.clientWidth, sw = giant.firstElementChild.getBoundingClientRect().width; if (sw) giant.style.fontSize = (parseFloat(getComputedStyle(giant).fontSize) * (w / sw) * .98) + "px"; };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); addEventListener("resize", fit);
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Figures count up */
+  const countUp = el => {
+    const raw = el.textContent, m = raw.match(/[\d,]+/); if (!m || still) return;
+    const end = +m[0].replace(/,/g, ""), t0 = performance.now(), dur = 1400;
+    const tick = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = raw.replace(m[0], v.toLocaleString("en-US")); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const cio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } }), { threshold: .6 });
+  $$("[data-count]").forEach(el => cio.observe(el));
+
+  /* Compare slider sweeps once to show it moves */
+  let touched = false; $("input", cmp).addEventListener("pointerdown", () => touched = true);
+  const sio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting || still) return; sio.disconnect();
+    const keys = [50, 22, 78, 50], t0 = performance.now() + 500, seg = 900;
+    const tick = t => { if (touched) return; const e = Math.max(0, t - t0), i = Math.min(2, Math.floor(e / seg)), k = Math.min(1, (e - i * seg) / seg), q = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const v = keys[i] + (keys[i + 1] - keys[i]) * q; cmp.style.setProperty("--pos", v + "%"); $("input", cmp).value = v; if (e < seg * 3) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .5 });
+  sio.observe(cmp);
+
+  /* Parallax */
+  const pxs = $$("[data-px]");
+  if (!still && pxs.length) {
+    let ticking = false;
+    const px = () => { ticking = false; const vh = innerHeight; pxs.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = (r.top + r.height / 2 - vh / 2) / vh; el.style.setProperty("--py", (p * -8).toFixed(2) + "%"); }); };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(px); } }, { passive: true }); px();
+  }
+
+  /* Gold cursor + ripples */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const root = document.documentElement; root.classList.add("cur");
+    const dot = document.createElement("div"), ring = document.createElement("div"); dot.className = "cur-dot"; ring.className = "cur-ring";
+    const cv = document.createElement("canvas"); cv.id = "ripples"; document.body.append(cv, ring, dot);
+    const ctx = cv.getContext("2d"); let dpr = 1;
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; };
+    size(); addEventListener("resize", size);
+    let mx = -100, my = -100, rx = -100, ry = -100, lx = 0, ly = 0, lt = 0, running = false;
+    const ripples = [];
+    const add = (x, y, big) => { if (!still) ripples.push({ x, y, t: performance.now(), max: big ? 70 : 34, life: big ? 1100 : 900 }); };
+    const loop = t => {
+      rx += (mx - rx) * (still ? 1 : .18); ry += (my - ry) * (still ? 1 : .18);
+      dot.style.transform = `translate(${mx}px,${my}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i], k = Math.max(0, (t - r.t) / r.life); if (k >= 1) { ripples.splice(i, 1); continue; }
+        const e = 1 - Math.pow(1 - k, 3);
+        ctx.beginPath(); ctx.arc(r.x, r.y, 3 + r.max * e, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(198,161,78,${(.75 * (1 - k)).toFixed(3)})`; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      if (ripples.length || Math.abs(mx - rx) + Math.abs(my - ry) > .2) requestAnimationFrame(loop); else running = false;
+    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+    addEventListener("mousemove", e => {
+      mx = e.clientX; my = e.clientY; root.classList.add("cur-on");
+      const now = performance.now();
+      if (Math.hypot(mx - lx, my - ly) > 26 || now - lt > 140) { add(mx, my); lx = mx; ly = my; lt = now; }
+      ring.classList.toggle("hot", !!e.target.closest("a, button, select, input, textarea, label, summary, [role=button]"));
+      kick();
+    }, { passive: true });
+    addEventListener("mousedown", e => { add(e.clientX, e.clientY, true); kick(); });
+    document.addEventListener("mouseleave", () => root.classList.remove("cur-on"));
+  }
+
+  /* Slow reveals */
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  $$(".rv").forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
