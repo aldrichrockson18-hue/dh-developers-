@@ -4,13 +4,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DH Developers — The Gold Standard</title>
-<meta name="claude:search" content="Landing page for DH Developers, an Accra real estate developer, built to the DH brand guidelines: ivory and sand layout led by the Keelson Court pencil sketch, a sketch-versus-render slider, project accordion, home-and-price cards, interior mosaic, payment-plan steps, FAQ and a WhatsApp enquiry form. Archivo headings, Hanken Grotesk body, gold kept to one accent." />
 <meta name="description" content="DH Developers builds residences in Accra's most sought-after neighbourhoods. Now selling off-plan: Keelson Court, Highbury and Casa Viva." />
 <meta name="theme-color" content="#FDFCF9" />
 <link rel="icon" type="image/png" href="images/favicon.png" />
+<link rel="canonical" href="https://dh-developers-bay.vercel.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="DH Developers" />
+<meta property="og:url" content="https://dh-developers-bay.vercel.app/" />
 <meta property="og:title" content="DH Developers — The Gold Standard" />
-<meta property="og:description" content="The best time to buy real estate is before it's real." />
-<meta property="og:image" content="images/keelson-sketch.jpg" />
+<meta property="og:description" content="Keelson Court, Highbury and Casa Viva: off-plan homes in East Legon and Airport Residential, Accra. Reserve with $5,000." />
+<meta property="og:image" content="https://dh-developers-bay.vercel.app/images/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Keelson Court, East Legon, at dusk" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://dh-developers-bay.vercel.app/images/og.jpg" />
+<link rel="preload" as="image" href="images/keelson-sketch.webp" fetchpriority="high" />
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -42,7 +53,8 @@
 
   /* Type — Archivo only at display sizes (18px+); labels, UI and numbers in Hanken */
   .label { font-family: var(--body); font-weight: 500; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
-  .eyebrow { color: var(--gold); }
+  .eyebrow { color: var(--umber); display: flex; align-items: center; gap: .75rem; }
+  .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: var(--gold); flex: none; }
   .muted { color: var(--ink-2); }
   h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: 0; line-height: 1.12; text-wrap: balance; }
   .h2 { font-size: clamp(2rem, 4.2vw, 3.125rem); margin-top: 1rem; }
@@ -76,7 +88,15 @@
   .nav ul a { font-size: .9375rem; color: var(--ink-2); transition: color .2s, border-color .2s; padding-block: .5rem; border-bottom: 1px solid transparent; }
   .nav ul a:hover { color: var(--umber); border-color: var(--gold); }
   .nav .btn { height: 2.75rem; padding: 0 1.125rem; }
-  @media (min-width: 62rem) { .nav ul { display: flex; } }
+  @media (min-width: 62rem) { .nav ul { display: flex; } .menu-btn { display: none !important; } .menu { display: none !important; } }
+  .nav-r { display: flex; align-items: center; gap: .5rem; }
+  .menu { border-top: 1px solid var(--line); background: var(--ivory); }
+  .menu ul { display: grid !important; gap: 0; padding-block: .5rem 1rem; }
+  .nav .menu a { display: block; color: var(--umber); padding: .875rem 0; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 500; font-size: 1.125rem; }
+  .nav .menu li:last-child a { border-bottom: 0; color: var(--ink-2); }
+  .menu-btn svg { width: 16px; height: 16px; }
+  .menu-btn[aria-expanded="true"] { background: var(--umber); color: var(--ivory); }
+  @media (max-width: 26rem) { .nav-r .btn { display: none; } }
   @media (max-width: 23rem) { .lockup .rule, .lockup .word { display: none; } }
   @media (max-width: 30rem) { .nav .btn { padding: 0 .875rem; letter-spacing: .12em; } }
 
@@ -84,6 +104,12 @@
   .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
   .hero-top { display: grid; gap: 1.5rem; }
   @media (min-width: 60rem) { .hero-top { grid-template-columns: 1.45fr 1fr; gap: 4rem; align-items: end; } }
+  .place { display: flex; flex-wrap: wrap; align-items: baseline; gap: .375rem 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); max-width: 40rem; }
+  .place .caps-head { position: relative; padding-left: 2.5rem; }
+  .place .caps-head::before { content: ""; position: absolute; left: 0; top: 50%; width: 1.75rem; height: 1px; background: var(--gold); }
+  .place .where { color: var(--ink-2); font-size: 1rem; }
+  .place .from { font-weight: 500; font-size: 1.125rem; }
+  @media (min-width: 40rem) { .place .from { margin-left: auto; } }
   .hero h1 { font-size: clamp(2.375rem, 5.4vw, 4.5rem); line-height: 1.05; margin-top: 1rem; max-width: 16ch; }
   .hero .lede { max-width: 30rem; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.5rem; }
@@ -154,7 +180,6 @@
   .head { display: grid; gap: 1.25rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
   @media (min-width: 56rem) { .head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
   .head > p { max-width: 30rem; }
-  .sand .eyebrow { color: var(--umber); }
 
   /* Slogan band */
   .slogan { display: grid; justify-items: center; text-align: center; gap: 1.25rem; padding-block: clamp(3.5rem, 8vw, 5.5rem); border-bottom: 1px solid var(--line); }
@@ -232,7 +257,15 @@
   .card .tags .tag { border-color: var(--line); }
   .card .foot { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: .875rem; border-top: 1px solid var(--line); }
   .card .price { font-weight: 500; font-size: 1.375rem; line-height: 1.15; }
-  .rail-ctrl { display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .rail-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1rem; }
+  .rail-note { flex: 1 1 100%; font-size: .8125rem; color: var(--ink-2); order: 3; }
+  .plan-link { align-self: flex-start; font-size: .8125rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); padding: .125rem 0; }
+  .plan-link:hover { color: var(--umber); }
+  dialog.plan-dlg { margin: auto; border: 0; border-radius: var(--radius); padding: 0; width: min(64rem, 94vw); max-height: 92vh; background: var(--ivory); color: var(--umber); }
+  dialog.plan-dlg::backdrop { background: rgba(28,25,20,.6); }
+  .plan-dlg .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  .plan-dlg img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: #fff; }
+  .plan-dlg .bot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--ink-2); }
   .progress { flex: 1; height: 1px; background: var(--line); overflow: hidden; }
   .progress i { display: block; height: 100%; width: 30%; background: var(--umber); transition: transform .15s linear; }
   .rail-ctrl .arrows { display: flex; gap: .5rem; }
@@ -252,8 +285,25 @@
   .viewer .tag { position: absolute; left: 1rem; bottom: 1rem; border-color: var(--ivory); }
   .viewer .count { position: absolute; right: 1rem; bottom: 1rem; background: var(--ivory); padding: .25rem .625rem; border-radius: var(--radius); font-size: .8125rem; font-weight: 500; }
 
+  /* Location */
+  .loc { display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .loc { grid-template-columns: 1fr 2fr; gap: 1.5rem; } }
+  .loc-list { display: grid; gap: .5rem; align-content: start; }
+  .loc-list button { width: 100%; text-align: left; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.125rem; display: grid; gap: .25rem; transition: background .25s, border-color .25s; }
+  .loc-list button b { font-family: var(--display); font-weight: 500; font-size: 1.125rem; }
+  .loc-list button span { font-size: .875rem; color: var(--ink-2); }
+  .loc-list button[aria-selected="true"] { background: var(--sand); border-color: var(--sand); }
+  .loc-list .office { display: grid; gap: .25rem; padding: 1rem 1.125rem; font-size: .875rem; color: var(--ink-2); }
+  .map { position: relative; min-height: 22rem; border-radius: var(--radius); overflow: hidden; background: var(--sand-tint); }
+  @media (min-width: 56rem) { .map { min-height: 28rem; } }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) sepia(.12); }
+  .map-open { position: absolute; left: 1rem; bottom: 1rem; }
+
   /* Payment plan */
   .plan .grid { display: grid; gap: 3rem; }
+  .plan .steps[hidden], #k-plans-wrap[hidden] { display: none; }
+  .plan .tabs button { background: transparent; }
+  .plan .tabs button[aria-selected="true"] { background: var(--umber); color: var(--ivory); }
   @media (min-width: 60rem) { .plan .grid { grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; } }
   .plan .intro p.muted { margin-top: 1.25rem; max-width: 26rem; }
   .plan .intro .btn { margin-top: 2rem; }
@@ -345,6 +395,8 @@
   .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--umber); }
   .field textarea { min-height: 7rem; resize: vertical; }
   .contact form .btn { height: 3.25rem; }
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; font-size: .875rem; color: var(--ink-2); }
+  .consent input { width: 1.125rem; height: 1.125rem; margin-top: .15rem; accent-color: var(--umber); }
   .contact form .note { font-size: .875rem; color: var(--ink-2); }
 
   /* Footer — umber, flat gold mark, slogan at scale */
@@ -385,8 +437,8 @@
 
 <header class="nav">
   <div class="wrap bar">
-    <a href="#top" class="lockup" aria-label="DH Developers home">
-      <img src="images/dh-mark.png" alt="" width="48" height="26" />
+    <a href="#top" class="lockup">
+      <img src="images/dh-mark.png" alt="DH Developers" width="48" height="26" />
       <span class="rule" aria-hidden="true"></span>
       <span class="word"><b>DH</b><span>DEVELOPERS</span></span>
     </a>
@@ -394,27 +446,48 @@
       <ul>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#homes">Homes &amp; prices</a></li>
+        <li><a href="#location">Location</a></li>
         <li><a href="#payment">Payment plan</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-    <a class="btn btn-solid" href="#contact">Reserve a unit</a>
+    <div class="nav-r">
+      <a class="btn btn-solid" href="#contact" data-intent="Start a reservation">Reserve a unit</a>
+      <button type="button" class="sq menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 14 14"><path d="M1 4h12M1 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <ul class="wrap">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#homes">Homes &amp; prices</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#payment">Payment plan</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" data-intent="Start a reservation">Start a reservation</a></li>
+    </ul>
   </div>
 </header>
+
+<dialog class="plan-dlg" id="plan-dlg" aria-labelledby="plan-title">
+  <div class="top"><h3 class="caps-head" id="plan-title">Floor plan</h3><button type="button" class="sq" id="plan-close" aria-label="Close floor plan"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  <img id="plan-img" src="" alt="" />
+  <div class="bot"><span>Layouts are indicative and can change during construction.</span><a class="btn btn-solid" id="plan-wa" href="#" target="_blank" rel="noopener" data-track="floorplan">Ask about this home<svg><use href="#arr"/></svg></a></div>
+</dialog>
 
 <main id="top">
   <section class="hero" aria-label="Introduction">
     <div class="wrap">
       <div class="hero-top">
         <div>
-          <p class="label eyebrow">Keelson Court · East Legon</p>
+          <p class="place"><span class="caps-head">Keelson Court</span><span class="where">Nii Kotey Amlin Street, East Legon</span><span class="from">From ₵1.4M</span></p>
           <h1>The best time to buy real estate is before it's real</h1>
         </div>
         <div>
           <p class="lede muted">Reserve off-plan with staged payments tied to construction milestones, and watch the courtyard take shape floor by floor.</p>
           <div class="ctas">
-            <a class="btn btn-solid" href="#contact">Reserve a unit<svg><use href="#arr"/></svg></a>
+            <a class="btn btn-solid" href="#contact" data-intent="Start a reservation">Reserve a unit<svg><use href="#arr"/></svg></a>
             <a class="btn btn-line" href="#homes">Homes &amp; prices</a>
           </div>
         </div>
@@ -423,16 +496,16 @@
       <div class="stage">
         <div class="sketch" id="build">
           <div class="drift">
-            <img class="ghost" src="images/keelson-sketch.jpg" alt="" aria-hidden="true" />
-            <img class="sk" src="images/keelson-sketch.jpg" alt="Pencil sketch of Keelson Court, a terraced mid-rise with a gold-accented glass base among palms" fetchpriority="high" />
-            <img class="rd" src="images/keelson-render.jpg" alt="" aria-hidden="true" />
+            <img class="ghost" src="images/keelson-sketch.webp" alt="" aria-hidden="true" />
+            <img class="sk" src="images/keelson-sketch.webp" alt="Pencil sketch of Keelson Court, a terraced mid-rise with a gold-accented glass base among palms" fetchpriority="high" />
+            <img class="rd" src="images/keelson-render.webp" alt="" aria-hidden="true" />
           </div>
           <span class="level" aria-hidden="true"></span>
           <span class="wipe" aria-hidden="true"></span>
         </div>
         <span class="tag stamp" aria-live="off"><span class="s1">Drawn before it's built</span><span class="s2" aria-hidden="true">Built as it was drawn</span></span>
         <a class="proof" href="#keelson" id="feat" aria-label="Keelson Court render, from ₵1.4M">
-          <img src="images/keelson-render.jpg" alt="" />
+          <img src="images/keelson-render-sm.webp" alt="Render of Keelson Court at dusk" />
           <div class="b">
             <span class="label muted" style="font-size:.6875rem">The render</span>
             <div class="caps-head" style="margin-top:.25rem">Keelson Court</div>
@@ -467,7 +540,7 @@
         <div class="rv"><b data-count>10</b><span>Storeys at Keelson Court</span></div>
         <div class="rv d1"><b data-count>3</b><span>Developments selling now</span></div>
         <div class="rv d2"><b data-count>$5,000</b><span>Reserves a unit</span></div>
-        <div class="rv d3"><b data-count>3 yrs</b><span>To pay at Highbury &amp; Casa Viva</span></div>
+        <div class="rv d3"><b data-count>$75,000</b><span>Lowest guide price (Highbury studio)</span></div>
       </div>
     </div>
   </section>
@@ -475,7 +548,7 @@
   <section id="about">
     <div class="wrap">
       <div class="slogan rv">
-        <img src="images/dh-mark.png" alt="" width="76" height="42" />
+        <img src="images/dh-mark.png" alt="DH Developers mark" width="76" height="42" />
         <span class="s">The Gold Standard</span>
         <span class="rule" aria-hidden="true"></span>
         <p class="muted">DH Developers is the next chapter of Daimler Homes. We build residences in Accra's most sought-after neighbourhoods: a young company doing great things, bold enough to move with confidence, never noisy about it.</p>
@@ -490,8 +563,8 @@
         <p class="muted rv d1">Every project starts as a pencil sketch, honest about what isn't built yet. Drag across to see what it becomes.</p>
       </div>
       <div class="compare rv" id="compare">
-        <img src="images/keelson-render.jpg" alt="Render of Keelson Court at dusk" />
-        <img class="top" src="images/keelson-sketch.jpg" alt="Pencil sketch of Keelson Court" />
+        <img src="images/keelson-render.webp" alt="Render of Keelson Court at dusk" />
+        <img class="top" src="images/keelson-sketch.webp" alt="Pencil sketch of Keelson Court" />
         <span class="tag l">The sketch</span><span class="tag r">The render</span>
         <div class="handle"><span class="knob" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M6 2L1 7l5 5M12 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
         <input type="range" min="0" max="100" value="50" aria-label="Compare the Keelson Court sketch with the render" />
@@ -519,7 +592,7 @@
       <div>
         <article class="proj open" id="keelson" data-kind="apt">
           <button type="button" aria-expanded="true" aria-controls="p-keelson">
-            <span class="thumb"><img src="images/keelson-sketch.jpg" alt="" loading="lazy" /></span>
+            <span class="thumb"><img src="images/keelson-sketch-sm.webp" alt="Pencil sketch of Keelson Court" loading="lazy" /></span>
             <span class="name">Keelson Court<span class="loc">East Legon · from ₵1.4M</span></span>
             <span class="line">10 storeys, award-winning, in the heart of East Legon.</span>
             <span class="sq"><svg><use href="#plus"/></svg></span>
@@ -527,16 +600,16 @@
           <div class="panel" id="p-keelson"><div>
             <div class="inner">
               <div class="gal">
-                <div class="main"><img src="images/keelson-sketch.jpg" alt="Pencil sketch of Keelson Court" loading="lazy" /><span class="tag">Sketch</span></div>
+                <div class="main"><img src="images/keelson-sketch.webp" alt="Pencil sketch of Keelson Court" loading="lazy" /><span class="tag">Sketch</span></div>
                 <div class="strip">
-                  <button type="button" aria-current="true" aria-label="Sketch" data-tag="Sketch" data-src="images/keelson-sketch.jpg" data-alt="Pencil sketch of Keelson Court"><img src="images/keelson-sketch.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Render" data-tag="Render" data-src="images/keelson-render.jpg" data-alt="Dusk render of Keelson Court with lit glass lobby"><img src="images/keelson-render.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Kitchen render" data-tag="Interior" data-src="images/keelson-kitchen-wide.jpg" data-alt="Keelson Court kitchen with marble waterfall counter"><img src="images/keelson-kitchen-wide.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-current="true" data-tag="Sketch" data-src="images/keelson-sketch.webp" data-alt="Pencil sketch of Keelson Court"><img src="images/keelson-sketch-sm.webp" alt="Pencil sketch of Keelson Court" loading="lazy" /></button>
+                  <button type="button" data-tag="Render" data-src="images/keelson-render.webp" data-alt="Dusk render of Keelson Court with lit glass lobby"><img src="images/keelson-render-sm.webp" alt="Dusk render of Keelson Court with lit glass lobby" loading="lazy" /></button>
+                  <button type="button" data-tag="Interior" data-src="images/keelson-kitchen-wide.webp" data-alt="Keelson Court kitchen with marble waterfall counter"><img src="images/keelson-kitchen-wide-sm.webp" alt="Keelson Court kitchen with marble waterfall counter" loading="lazy" /></button>
                 </div>
               </div>
               <div class="copy">
                 <div class="tags"><span class="tag">Award winner</span><span class="tag">Off-plan</span></div>
-                <p class="quote">Seen anything like Keelson Court? Report to us immediately.</p>
+                <p class="quote">Award-winning before the last floor is poured.</p>
                 <p class="muted">Studio, 1 and 2-bed apartments on floors one to five, with 2 and 3-bed penthouses above. Pool and rooftop lounge, gym, restaurant, dental clinic, concierge, lifts and backup power. Approved for short and long-term lettings.</p>
                 <dl>
                   <div><dt>From</dt><dd>₵1.4M</dd></div>
@@ -552,7 +625,7 @@
 
         <article class="proj" id="highbury" data-kind="apt house">
           <button type="button" aria-expanded="false" aria-controls="p-highbury">
-            <span class="thumb"><img src="images/highbury-sketch.jpg" alt="" loading="lazy" /></span>
+            <span class="thumb"><img src="images/highbury-sketch-sm.webp" alt="Pencil sketch of Highbury" loading="lazy" /></span>
             <span class="name">Highbury<span class="loc">East Legon Adjiringanor · from $75,000</span></span>
             <span class="line">A gated community: apartments, a pool and fully detached homes.</span>
             <span class="sq"><svg><use href="#plus"/></svg></span>
@@ -560,14 +633,14 @@
           <div class="panel" id="p-highbury"><div>
             <div class="inner">
               <div class="gal">
-                <div class="main"><img src="images/highbury-sketch.jpg" alt="Pencil sketch of the Highbury apartment building" loading="lazy" /><span class="tag">Sketch</span></div>
+                <div class="main"><img src="images/highbury-sketch.webp" alt="Pencil sketch of the Highbury apartment building" loading="lazy" /><span class="tag">Sketch</span></div>
                 <div class="strip">
-                  <button type="button" aria-current="true" aria-label="Sketch" data-tag="Sketch" data-src="images/highbury-sketch.jpg" data-alt="Pencil sketch of the Highbury apartment building"><img src="images/highbury-sketch.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Apartments render" data-tag="Render" data-src="images/highbury-apartments.jpg" data-alt="Render of the Highbury apartment building"><img src="images/highbury-apartments.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Detached homes render" data-tag="Render" data-src="images/highbury-homes-day.jpg" data-alt="Daytime aerial render of Highbury's detached homes"><img src="images/highbury-homes-day.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Aerial render" data-tag="Render" data-src="images/highbury-aerial.jpg" data-alt="Aerial render of Highbury with apartment block, pool and detached homes"><img src="images/highbury-aerial.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Kitchen render" data-tag="Interior" data-src="images/highbury-kitchen.jpg" data-alt="Highbury kitchen with breakfast bar"><img src="images/highbury-kitchen.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Bedroom render" data-tag="Interior" data-src="images/highbury-bedroom.jpg" data-alt="Highbury bedroom with rattan headboard and green artwork"><img src="images/highbury-bedroom.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-current="true" data-tag="Sketch" data-src="images/highbury-sketch.webp" data-alt="Pencil sketch of the Highbury apartment building"><img src="images/highbury-sketch-sm.webp" alt="Pencil sketch of the Highbury apartment building" loading="lazy" /></button>
+                  <button type="button" data-tag="Render" data-src="images/highbury-apartments.webp" data-alt="Render of the Highbury apartment building"><img src="images/highbury-apartments-sm.webp" alt="Render of the Highbury apartment building" loading="lazy" /></button>
+                  <button type="button" data-tag="Render" data-src="images/highbury-homes-day.webp" data-alt="Daytime aerial render of Highbury's detached homes"><img src="images/highbury-homes-day-sm.webp" alt="Daytime aerial render of Highbury's detached homes" loading="lazy" /></button>
+                  <button type="button" data-tag="Render" data-src="images/highbury-aerial.webp" data-alt="Aerial render of Highbury with apartment block, pool and detached homes"><img src="images/highbury-aerial-sm.webp" alt="Aerial render of Highbury with apartment block, pool and detached homes" loading="lazy" /></button>
+                  <button type="button" data-tag="Interior" data-src="images/highbury-kitchen.webp" data-alt="Highbury kitchen with breakfast bar"><img src="images/highbury-kitchen-sm.webp" alt="Highbury kitchen with breakfast bar" loading="lazy" /></button>
+                  <button type="button" data-tag="Interior" data-src="images/highbury-bedroom.webp" data-alt="Highbury bedroom with rattan headboard and green artwork"><img src="images/highbury-bedroom-sm.webp" alt="Highbury bedroom with rattan headboard and green artwork" loading="lazy" /></button>
                 </div>
               </div>
               <div class="copy">
@@ -588,7 +661,7 @@
 
         <article class="proj" id="casa-viva" data-kind="apt house">
           <button type="button" aria-expanded="false" aria-controls="p-casa">
-            <span class="thumb"><img src="images/casaviva-sketch.jpg" alt="" loading="lazy" /></span>
+            <span class="thumb"><img src="images/casaviva-sketch-sm.webp" alt="Pencil sketch of Casa Viva" loading="lazy" /></span>
             <span class="name">Casa Viva<span class="loc">Airport Residential · from $120,000</span></span>
             <span class="line">Wood, curves and greenery, five minutes from the airport.</span>
             <span class="sq"><svg><use href="#plus"/></svg></span>
@@ -596,13 +669,13 @@
           <div class="panel" id="p-casa"><div>
             <div class="inner">
               <div class="gal">
-                <div class="main"><img src="images/casaviva-sketch.jpg" alt="Pencil sketch of Casa Viva" loading="lazy" /><span class="tag">Sketch</span></div>
+                <div class="main"><img src="images/casaviva-sketch.webp" alt="Pencil sketch of Casa Viva" loading="lazy" /><span class="tag">Sketch</span></div>
                 <div class="strip">
-                  <button type="button" aria-current="true" aria-label="Sketch" data-tag="Sketch" data-src="images/casaviva-sketch.jpg" data-alt="Pencil sketch of Casa Viva"><img src="images/casaviva-sketch.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Render" data-tag="Render" data-src="images/casaviva-render.jpg" data-alt="Render of a Casa Viva home with timber screens and curved balconies"><img src="images/casaviva-render.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Courtyard render" data-tag="Render" data-src="images/casaviva-courtyard.jpg" data-alt="Render of the Casa Viva courtyard"><img src="images/casaviva-courtyard.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Pool render" data-tag="Amenity" data-src="images/casaviva-pool.jpg" data-alt="Casa Viva indoor pool with loungers"><img src="images/casaviva-pool.jpg" alt="" loading="lazy" /></button>
-                  <button type="button" aria-label="Apartment render" data-tag="Interior" data-src="images/casaviva-kitchen.jpg" data-alt="Casa Viva apartment living room and kitchen in timber and stone"><img src="images/casaviva-kitchen.jpg" alt="" loading="lazy" /></button>
+                  <button type="button" aria-current="true" data-tag="Sketch" data-src="images/casaviva-sketch.webp" data-alt="Pencil sketch of Casa Viva"><img src="images/casaviva-sketch-sm.webp" alt="Pencil sketch of Casa Viva" loading="lazy" /></button>
+                  <button type="button" data-tag="Render" data-src="images/casaviva-render.webp" data-alt="Render of a Casa Viva home with timber screens and curved balconies"><img src="images/casaviva-render-sm.webp" alt="Render of a Casa Viva home with timber screens and curved balconies" loading="lazy" /></button>
+                  <button type="button" data-tag="Render" data-src="images/casaviva-courtyard.webp" data-alt="Render of the Casa Viva courtyard"><img src="images/casaviva-courtyard-sm.webp" alt="Render of the Casa Viva courtyard" loading="lazy" /></button>
+                  <button type="button" data-tag="Amenity" data-src="images/casaviva-pool.webp" data-alt="Casa Viva indoor pool with loungers"><img src="images/casaviva-pool-sm.webp" alt="Casa Viva indoor pool with loungers" loading="lazy" /></button>
+                  <button type="button" data-tag="Interior" data-src="images/casaviva-kitchen.webp" data-alt="Casa Viva apartment living room and kitchen in timber and stone"><img src="images/casaviva-kitchen-sm.webp" alt="Casa Viva apartment living room and kitchen in timber and stone" loading="lazy" /></button>
                 </div>
               </div>
               <div class="copy">
@@ -642,6 +715,7 @@
         </div>
         <div class="rail" id="rail" tabindex="0" aria-label="Homes and prices"></div>
         <div class="rail-ctrl">
+          <p class="rail-note">Guide prices from our current brochures. Keelson Court figures are averages across layouts. Prices can change, so confirm on WhatsApp.</p>
           <div class="progress" aria-hidden="true"><i id="prog"></i></div>
           <div class="arrows">
             <button type="button" class="sq" id="prev" aria-label="Previous homes"><svg><use href="#left"/></svg></button>
@@ -664,9 +738,33 @@
       <div class="inside rv">
         <div class="mosaic" id="mosaic"></div>
         <div class="viewer">
-          <img id="v-img" src="images/keelson-living-balcony.jpg" alt="" />
+          <img id="v-img" src="images/keelson-living-balcony.webp" alt="" />
           <span class="tag" id="v-cap" aria-live="polite">Living</span>
           <span class="count" id="v-count">01 / 08</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="location" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div class="rv">
+          <p class="label eyebrow">05 — Location</p>
+          <h2 class="h2">Where you'll live.</h2>
+        </div>
+        <p class="muted rv d1">Two of Accra's most sought-after neighbourhoods, with schools, hospitals and supermarkets a few minutes away.</p>
+      </div>
+      <div class="loc rv">
+        <ul class="loc-list" role="tablist" aria-label="Choose a development">
+          <li><button type="button" role="tab" aria-selected="true" data-q="Nii Kotey Amlin Street, East Legon, Accra"><b>Keelson Court</b><span>Nii Kotey Amlin Street, East Legon</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-q="Adjiringanor, East Legon, Accra"><b>Highbury</b><span>East Legon Adjiringanor</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-q="37 Aviation Road, Airport Residential Area, Accra"><b>Casa Viva</b><span>37 Aviation Road, Airport Residential</span></button></li>
+          <li class="office"><span class="label">Sales office</span><span>No. 3 Bamboo St, East Legon. Visits by appointment.</span></li>
+        </ul>
+        <div class="map">
+          <iframe id="map" title="Map of Keelson Court" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Nii%20Kotey%20Amlin%20Street%2C%20East%20Legon%2C%20Accra&z=15&output=embed"></iframe>
+          <a class="btn btn-solid map-open" id="map-open" href="https://www.google.com/maps/search/?api=1&query=Nii%20Kotey%20Amlin%20Street%2C%20East%20Legon%2C%20Accra" target="_blank" rel="noopener">Open in Google Maps<svg><use href="#arr"/></svg></a>
         </div>
       </div>
     </div>
@@ -675,31 +773,41 @@
   <section class="block sand plan" id="payment">
     <div class="wrap grid">
       <div class="intro rv">
-        <p class="label eyebrow">05 — Payment plan</p>
+        <p class="label eyebrow">06 — Payment plan</p>
         <h2 class="h2">Buy it before it's real. Pay while it's built.</h2>
-        <p class="muted">Lock today's price while it's still a sketch, and spread the balance over the build.</p>
-        <a class="btn btn-solid" href="#contact">Reserve a unit<svg><use href="#arr"/></svg></a>
+        <p class="muted">Lock today's price while it's still a sketch. Each development has its own timeline: pick one to see it.</p>
+        <a class="btn btn-solid" href="#contact" data-intent="Start a reservation">Reserve a unit<svg><use href="#arr"/></svg></a>
       </div>
-      <div>
-      <p class="label steps-h rv">Highbury &amp; Casa Viva</p>
-      <ol class="steps">
-        <li class="rv"><span class="n">01</span><div><h3>Reserve</h3><p>A reservation fee holds your home at today's price.</p></div><span class="big">$5,000</span></li>
-        <li class="rv d1"><span class="n">02</span><div><h3>Deposit</h3><p>An initial deposit on the offer price.</p></div><span class="big">20%</span></li>
-        <li class="rv d2"><span class="n">03</span><div><h3>Balance</h3><p>Paid in stages while your home is built.</p></div><span class="big">Up to 3 yrs</span></li>
-        <li class="rv d3"><span class="n">04</span><div><h3>Keys</h3><p>Collect your keys at handover. Move in, or let it out.</p></div><span class="big">Yours</span></li>
-      </ol>
+      <div class="rv">
+        <div class="tabs" id="pay-tabs" role="tablist" aria-label="Payment timeline by development">
+          <button type="button" role="tab" aria-selected="true" aria-controls="pay-keelson" data-pay="keelson">Keelson Court</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="pay-hc" data-pay="hc">Highbury</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="pay-hc" data-pay="hc2">Casa Viva</button>
+        </div>
+        <ol class="steps" id="pay-keelson" role="tabpanel">
+          <li><span class="n">01</span><div><h3>Reserve</h3><p>A reservation fee holds your home at today's price.</p></div><span class="big">$5,000</span></li>
+          <li><span class="n">02</span><div><h3>Deposit</h3><p>20% on the standard plan, 30% on the flexible plan.</p></div><span class="big">20–30%</span></li>
+          <li><span class="n">03</span><div><h3>Balance</h3><p>Four quarterly instalments after 20% down, or five after 30%. Or finance it by mortgage.</p></div><span class="big">12–15 months</span></li>
+          <li><span class="n">04</span><div><h3>Keys</h3><p>Collect your keys at handover. Move in, or let it out.</p></div><span class="big">Yours</span></li>
+        </ol>
+        <ol class="steps" id="pay-hc" role="tabpanel" hidden>
+          <li><span class="n">01</span><div><h3>Reserve</h3><p>A reservation fee holds your home at today's price.</p></div><span class="big">$5,000</span></li>
+          <li><span class="n">02</span><div><h3>Deposit</h3><p>An initial deposit on the offer price.</p></div><span class="big">20%</span></li>
+          <li><span class="n">03</span><div><h3>Balance</h3><p>Spread over the build on an off-plan payment plan.</p></div><span class="big">Up to 3 yrs</span></li>
+          <li><span class="n">04</span><div><h3>Keys</h3><p>Collect your keys at handover. Move in, or let it out.</p></div><span class="big">Yours</span></li>
+        </ol>
       </div>
     </div>
-    <div class="wrap">
+    <div class="wrap" id="k-plans-wrap">
       <div class="k-plans">
-        <div class="k-head rv">
+        <div class="k-head">
           <p class="label">Keelson Court · Three ways to pay</p>
           <p class="muted">Every option starts with a $5,000 reservation.</p>
         </div>
         <ul class="k-grid">
-          <li class="rv"><span class="n">A</span><h3>Standard cash</h3><b>20%</b><span class="k">down payment</span><p>Balance of 80% over four quarterly instalments.</p></li>
-          <li class="rv d1"><span class="n">B</span><h3>Flexible cash</h3><b>30%</b><span class="k">down payment</span><p>Balance of 70% over five quarterly instalments.</p></li>
-          <li class="rv d2"><span class="n">C</span><h3>Mortgage</h3><b>20–30%</b><span class="k">down payment</span><p>Balance of 70–80% financed by mortgage.</p></li>
+          <li><span class="n">A</span><h3>Standard cash</h3><b>20%</b><span class="k">down payment</span><p>Balance of 80% over four quarterly instalments (12 months).</p></li>
+          <li><span class="n">B</span><h3>Flexible cash</h3><b>30%</b><span class="k">down payment</span><p>Balance of 70% over five quarterly instalments (15 months).</p></li>
+          <li><span class="n">C</span><h3>Mortgage</h3><b>20–30%</b><span class="k">down payment</span><p>Balance of 70–80% financed by mortgage.</p></li>
         </ul>
       </div>
     </div>
@@ -709,7 +817,7 @@
     <div class="wrap">
       <div class="head">
         <div class="rv">
-          <p class="label eyebrow">06 — Why DH Developers</p>
+          <p class="label eyebrow">07 — Why DH Developers</p>
           <h2 class="h2">Luxury without the velvet rope.</h2>
         </div>
         <p class="muted rv d1">To shape the future of continental luxury real estate by delivering outstanding design and long-term value.</p>
@@ -732,7 +840,7 @@
   <section class="block" style="padding-top:0" aria-label="Award">
     <div class="wrap">
       <div class="award rv">
-        <div class="ph" data-px><img src="images/keelson-render.jpg" alt="Render of Keelson Court at dusk" loading="lazy" /></div>
+        <div class="ph" data-px><img src="images/keelson-render.webp" alt="Render of Keelson Court at dusk" loading="lazy" /></div>
         <div class="panel">
           <p class="label">African Property Awards · Winner</p>
           <span class="rule" aria-hidden="true"></span>
@@ -746,10 +854,10 @@
   <section class="block" id="faq" style="padding-top:0">
     <div class="wrap faq-grid">
       <aside class="rv">
-        <p class="label eyebrow">07 — Questions</p>
+        <p class="label eyebrow">08 — Questions</p>
         <h2 class="h2">Asked often, answered plainly.</h2>
         <p class="muted">Anything else? A real person replies on WhatsApp.</p>
-        <a class="btn btn-solid" href="https://wa.me/233200584558" target="_blank" rel="noopener">Ask us<svg><use href="#arr"/></svg></a>
+        <a class="btn btn-solid" href="https://wa.me/233200584558" data-wa="faq" target="_blank" rel="noopener">Ask us<svg><use href="#arr"/></svg></a>
       </aside>
       <div class="rv d1">
         <details open><summary>What does buying off-plan mean?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">You reserve a home before it's finished and pay in stages while it's built, at today's price.</p></details>
@@ -768,22 +876,27 @@
     <div class="wrap">
       <div class="contact rv">
         <div class="ph" data-px>
-          <img src="images/casaviva-courtyard.jpg" alt="Render of the Casa Viva courtyard" loading="lazy" />
+          <img src="images/casaviva-courtyard.webp" alt="Render of the Casa Viva courtyard" loading="lazy" />
           <dl class="info">
             <div><dt>Phone</dt><dd><a href="tel:+233200584558">+233 200 584 558</a> · <a href="tel:+233200440730">+233 200 440 730</a></dd></div>
             <div><dt>Office</dt><dd>No. 3 Bamboo St, East Legon, Accra</dd></div>
           </dl>
         </div>
         <form id="contact-form">
-          <p class="label eyebrow">08 — Talk to us</p>
-          <h2>Come see it before it's real.</h2>
-          <p class="muted">Floor plans, payment plans, site visits. Send this and WhatsApp opens with your message ready.</p>
-          <label class="field half"><span>Name</span><input name="name" autocomplete="name" required /></label>
-          <label class="field half"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+233" /></label>
-          <label class="field"><span>Development</span>
+          <p class="label eyebrow">09 — Start a reservation</p>
+          <h2>Start a reservation, or just ask.</h2>
+          <p class="muted">Leave your number and our sales team will call you back. Sending opens WhatsApp with your details ready.</p>
+          <label class="field half"><span>Phone (required)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+233" required pattern="[+0-9 ()-]{9,}" /></label>
+          <label class="field half"><span>Name</span><input name="name" autocomplete="name" /></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
+          <label class="field half"><span>Development</span>
             <select name="proj"><option>Keelson Court</option><option>Highbury</option><option>Casa Viva</option><option>Not sure yet</option></select>
           </label>
+          <label class="field half"><span>I'd like to</span>
+            <select name="intent" id="c-intent"><option>Start a reservation</option><option>Book a site visit</option><option>Get floor plans and prices</option><option>Ask a question</option></select>
+          </label>
           <label class="field"><span>Message</span><textarea name="msg" placeholder="What are you looking for?"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that DH Developers may contact me by phone, WhatsApp or email about this enquiry. We won't share your details.</span></label>
           <button class="btn btn-solid" type="submit">Send on WhatsApp<svg><use href="#arr"/></svg></button>
           <p class="note">Prefer to call? <a href="tel:+233200584558" style="text-decoration:underline">+233 200 584 558</a></p>
         </form>
@@ -796,7 +909,7 @@
   <div class="wrap">
     <div class="f-top">
       <div>
-        <span class="lockup"><img src="images/dh-mark-flat.png" alt="" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></span>
+        <span class="lockup"><img src="images/dh-mark-flat.png" alt="DH Developers" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></span>
         <p>Residences in Accra's most sought-after neighbourhoods.</p>
       </div>
       <div>
@@ -806,7 +919,7 @@
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="https://wa.me/233200584558" target="_blank" rel="noopener">WhatsApp +233 200 584 558</a></li>
+          <li><a href="https://wa.me/233200584558" data-wa="footer" target="_blank" rel="noopener">WhatsApp +233 200 584 558</a></li>
           <li><a href="tel:+233200440730">+233 200 440 730</a></li>
           <li><a href="https://instagram.com/dhdevelopersgh" target="_blank" rel="noopener">@dhdevelopersgh</a></li>
           <li><a href="https://dhdevelopersgh.com">dhdevelopersgh.com</a></li>
@@ -821,8 +934,33 @@
 <script>
 (() => {
   const WA = "233200584558";
-  const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Lead source: remember the post or ad a visitor came from (?utm_source=instagram&utm_campaign=keelson-reel-01, or ?ref=...) */
+  const SRC_KEY = "dh_src";
+  const q = new URLSearchParams(location.search);
+  const fresh = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"].reduce((o, k) => (q.get(k) ? { ...o, [k]: q.get(k).slice(0, 60) } : o), {});
+  try { if (Object.keys(fresh).length) sessionStorage.setItem(SRC_KEY, JSON.stringify(fresh)); } catch (e) {}
+  const src = (() => { try { return JSON.parse(sessionStorage.getItem(SRC_KEY)) || {}; } catch (e) { return {}; } })();
+  const srcTag = [src.ref || src.utm_source, src.utm_campaign, src.utm_content].filter(Boolean).join(" / ");
+  const track = (name, data = {}) => {
+    const payload = { ...data, source: src.utm_source || src.ref || "direct", campaign: src.utm_campaign || "" };
+    try { window.va && window.va("event", { name, data: payload }); } catch (e) {}
+    (window.dataLayer = window.dataLayer || []).push({ event: name, ...payload });
+  };
+  const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text + (srcTag ? `\n\n(Ref: ${srcTag})` : ""))}`;
+  const openWa = (text, placement, extra = {}) => { track("whatsapp_click", { placement, ...extra }); window.open(wa(text), "_blank", "noopener"); };
+  $$("[data-wa]").forEach(a => { a.href = wa("Hi DH Developers, I have a question."); a.addEventListener("click", () => track("whatsapp_click", { placement: a.dataset.wa })); });
+  $$('a[href^="tel:"]').forEach(a => a.addEventListener("click", () => track("call_click", { number: a.getAttribute("href").slice(4) })));
+
+  /* Mobile menu */
+  const mb = $("#menu-btn"), menu = $("#menu");
+  const setMenu = on => { mb.setAttribute("aria-expanded", on); mb.setAttribute("aria-label", on ? "Close menu" : "Open menu"); menu.hidden = !on; };
+  mb.addEventListener("click", () => setMenu(menu.hidden));
+  $$("a", menu).forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+  /* Buttons that lead to the form preselect what the visitor wants */
+  $$("[data-intent]").forEach(a => a.addEventListener("click", () => { const sel = $("#c-intent"); if (sel) sel.value = a.dataset.intent; track("cta_click", { cta: a.textContent.trim() }); }));
 
   /* Hero enquiry */
   const types = {
@@ -835,7 +973,7 @@
   fp.addEventListener("change", fill); fill();
   $("#finder").addEventListener("submit", e => {
     e.preventDefault();
-    window.open(wa(`Hi DH Developers, I'm interested in a ${ft.value.toLowerCase()} at ${fp.value}. I'd like to ${fw.value.toLowerCase()}.`), "_blank", "noopener");
+    openWa(`Hi DH Developers, I'm interested in a ${ft.value.toLowerCase()} at ${fp.value}. I'd like to ${fw.value.toLowerCase()}.`, "hero_finder", { project: fp.value, home: ft.value });
   });
 
   /* Sketch / render slider */
@@ -866,36 +1004,76 @@
   /* Homes & prices */
   const K = "East Legon", H = "East Legon Adjiringanor", C = "Airport Residential";
   const homes = [
-    { p: "Keelson Court", t: "Studio apartment", img: "keelson-living-balcony.jpg", tags: ["31–45 m²", "Studio"], meta: K, price: "$95,000", pre: "Avg. price", badge: "Award winner" },
-    { p: "Keelson Court", t: "1-bed apartment", img: "keelson-bedroom-niche.jpg", tags: ["64–70 m²", "1 bedroom"], meta: K, price: "$120,000", pre: "Avg. price", badge: "Award winner" },
-    { p: "Keelson Court", t: "2-bed apartment", img: "keelson-open-plan.jpg", tags: ["89–95 m²", "2 bedrooms"], meta: K, price: "$195,000", pre: "Avg. price", badge: "Award winner" },
-    { p: "Keelson Court", t: "3-bed penthouse", img: "keelson-render.jpg", tags: ["175 m²", "3 bed + study"], meta: K, badge: "Penthouse" },
-    { p: "Keelson Court", t: "2-bed duplex penthouse", img: "keelson-living-lit.jpg", tags: ["185 m²", "2 bed + office"], meta: K, price: "$320,000", pre: "Avg. price", badge: "Penthouse" },
-    { p: "Highbury", t: "Studio apartment", img: "highbury-apartments.jpg", tags: ["40 m²", "Studio"], meta: H, price: "$75,000", badge: "Off-plan" },
-    { p: "Highbury", t: "1-bed apartment", img: "highbury-kitchen.jpg", tags: ["50 m²", "1 bedroom"], meta: H, price: "$99,000", badge: "Off-plan" },
-    { p: "Highbury", t: "2-bed apartment", img: "highbury-bedroom.jpg", tags: ["80 m²", "2 bedrooms"], meta: H, price: "$169,000", badge: "Off-plan" },
-    { p: "Highbury", t: "3-bed detached home", img: "highbury-homes-day.jpg", tags: ["210 m²", "3 bedrooms"], meta: H, price: "$320,000", badge: "Detached" },
-    { p: "Highbury", t: "4-bed detached home", img: "highbury-homes-night.jpg", tags: ["270 m²", "4 bedrooms"], meta: H, price: "$350,000", badge: "Detached" },
-    { p: "Casa Viva", t: "Studio apartment", img: "casaviva-living.jpg", tags: ["50 m²", "Studio"], meta: C, price: "$120,000", badge: "Off-plan" },
-    { p: "Casa Viva", t: "1-bed apartment", img: "casaviva-bedroom.jpg", tags: ["65–75 m²", "1 bedroom"], meta: C, price: "$165,000", badge: "Off-plan" },
-    { p: "Casa Viva", t: "2-bed apartment", img: "casaviva-kitchen.jpg", tags: ["100–125 m²", "2 bedrooms"], meta: C, price: "$240,000", badge: "Off-plan" },
-    { p: "Casa Viva", t: "3-bed townhome", img: "casaviva-render.jpg", tags: ["160 m²", "3 bedrooms"], meta: C, price: "$450,000", badge: "Townhome" },
-    { p: "Casa Viva", t: "4-bed townhome", img: "casaviva-townhome-dining.jpg", tags: ["220 m²", "4 bedrooms"], meta: C, price: "$620,000", badge: "Townhome" }
+    { p: "Keelson Court", t: "Studio apartment", img: "keelson-living-balcony", plan: "k-studio", tags: ["31–45 m²", "Studio"], meta: K, price: "$95,000", badge: "Award winner" },
+    { p: "Keelson Court", t: "1-bed apartment", img: "keelson-bedroom-niche", plan: "k-1bed", tags: ["64–70 m²", "1 bedroom"], meta: K, price: "$120,000", badge: "Award winner" },
+    { p: "Keelson Court", t: "2-bed apartment", img: "keelson-open-plan", plan: "k-2bed", tags: ["89–95 m²", "2 bedrooms"], meta: K, price: "$195,000", badge: "Award winner" },
+    { p: "Keelson Court", t: "3-bed penthouse", img: "keelson-render", plan: "k-3ph", tags: ["175 m²", "3 bed + study"], meta: K, badge: "Penthouse" },
+    { p: "Keelson Court", t: "2-bed duplex penthouse", img: "keelson-living-lit", plan: "k-2ph", tags: ["185 m²", "2 bed + office"], meta: K, price: "$320,000", badge: "Penthouse" },
+    { p: "Highbury", t: "Studio apartment", img: "highbury-apartments", plan: "h-studio", tags: ["40 m²", "Studio"], meta: H, price: "$75,000", badge: "Off-plan" },
+    { p: "Highbury", t: "1-bed apartment", img: "highbury-kitchen", plan: "h-1bed", tags: ["50 m²", "1 bedroom"], meta: H, price: "$99,000", badge: "Off-plan" },
+    { p: "Highbury", t: "2-bed apartment", img: "highbury-bedroom", plan: "h-2bed", tags: ["80 m²", "2 bedrooms"], meta: H, price: "$169,000", badge: "Off-plan" },
+    { p: "Highbury", t: "3-bed detached home", img: "highbury-homes-day", plan: "h-3bed", tags: ["210 m²", "3 bedrooms"], meta: H, price: "$320,000", badge: "Detached" },
+    { p: "Highbury", t: "4-bed detached home", img: "highbury-homes-night", plan: "h-4bed", tags: ["270 m²", "4 bedrooms"], meta: H, price: "$350,000", badge: "Detached" },
+    { p: "Casa Viva", t: "Studio apartment", img: "casaviva-living", plan: "c-studio", tags: ["50 m²", "Studio"], meta: C, price: "$120,000", badge: "Off-plan" },
+    { p: "Casa Viva", t: "1-bed apartment", img: "casaviva-bedroom", plan: "c-1bed", tags: ["65–75 m²", "1 bedroom"], meta: C, price: "$165,000", badge: "Off-plan" },
+    { p: "Casa Viva", t: "2-bed apartment", img: "casaviva-kitchen", plan: "c-2bed", tags: ["100–125 m²", "2 bedrooms"], meta: C, price: "$240,000", badge: "Off-plan" },
+    { p: "Casa Viva", t: "3-bed townhome", img: "casaviva-render", plan: "c-3th", tags: ["160 m²", "3 bedrooms"], meta: C, price: "$450,000", badge: "Townhome" },
+    { p: "Casa Viva", t: "4-bed townhome", img: "casaviva-townhome-dining", plan: "c-4th", tags: ["220 m²", "4 bedrooms"], meta: C, price: "$620,000", badge: "Townhome" }
   ];
   const rail = $("#rail");
   rail.innerHTML = homes.map(h => `
     <article class="card" data-proj="${h.p}">
-      <div class="ph"><img src="images/${h.img}" alt="${h.p}: ${h.t}" loading="lazy" /><span class="tag">${h.badge}</span></div>
+      <div class="ph"><img src="images/${h.img}-sm.webp" width="560" height="448" alt="${h.p}: ${h.t}" loading="lazy" /><span class="tag">${h.badge}</span></div>
       <div class="b">
         <span class="meta">${h.p} · ${h.meta}</span>
         <h3>${h.t}</h3>
+        <button type="button" class="plan-link" data-plan="${h.plan}" data-name="${h.p} · ${h.t}" data-size="${h.tags[0]}">View floor plan</button>
         <div class="tags">${h.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
         <div class="foot">
-          <span class="price"><small>${h.price ? h.pre || "Price" : "Price"}</small>${h.price || "On request"}</span>
-          <a class="sq fill" href="${wa(`Hi DH Developers, I'm interested in the ${h.p} ${h.t.toLowerCase()}${h.price ? ` (${h.pre ? h.pre.toLowerCase() + " " : ""}${h.price})` : ""}. Please send floor plans and availability.`)}" target="_blank" rel="noopener" aria-label="Ask about the ${h.p} ${h.t} on WhatsApp"><svg><use href="#arr"/></svg></a>
+          <span class="price"><small>Guide price</small>${h.price || "On request"}</span>
+          <a class="sq fill" href="${wa(`Hi DH Developers, I'm interested in the ${h.p} ${h.t.toLowerCase()}${h.price ? ` (guide price ${h.price})` : ""}. Please send floor plans and availability.`)}" target="_blank" rel="noopener" aria-label="Ask about the ${h.p} ${h.t} on WhatsApp"><svg><use href="#arr"/></svg></a>
         </div>
       </div>
     </article>`).join("");
+  rail.addEventListener("click", e => {
+    const a = e.target.closest("a.sq"); if (a) { const c = a.closest(".card"); track("whatsapp_click", { placement: "home_card", project: c.dataset.proj, home: $("h3", c).textContent }); }
+  });
+
+  /* Floor plans */
+  const dlg = $("#plan-dlg");
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".plan-link"); if (!b) return;
+    $("#plan-img").src = `images/plan-${b.dataset.plan}.webp`;
+    $("#plan-img").alt = `Floor plan: ${b.dataset.name}, ${b.dataset.size}`;
+    $("#plan-title").textContent = `${b.dataset.name} · ${b.dataset.size}`;
+    $("#plan-wa").href = wa(`Hi DH Developers, I've seen the floor plan for the ${b.dataset.name} (${b.dataset.size}). Please send availability.`);
+    $("#plan-wa").dataset.name = b.dataset.name;
+    track("floorplan_view", { home: b.dataset.name });
+    dlg.showModal();
+  });
+  $("#plan-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  $("#plan-wa").addEventListener("click", e => track("whatsapp_click", { placement: "floorplan", home: e.currentTarget.dataset.name }));
+
+  /* Payment timelines */
+  const payTabs = $$("#pay-tabs button");
+  payTabs.forEach(b => b.addEventListener("click", () => {
+    payTabs.forEach(x => x.setAttribute("aria-selected", x === b));
+    const k = b.dataset.pay === "keelson";
+    $("#pay-keelson").hidden = !k; $("#pay-hc").hidden = k; $("#k-plans-wrap").hidden = !k;
+  }));
+
+  /* Map */
+  const map = $("#map"), mapOpen = $("#map-open");
+  const mio = new IntersectionObserver(es => { if (es[0].isIntersecting) { map.src = map.dataset.src; mio.disconnect(); } }, { rootMargin: "300px" });
+  mio.observe(map);
+  $$(".loc-list button").forEach(b => b.addEventListener("click", () => {
+    $$(".loc-list button").forEach(x => x.setAttribute("aria-selected", x === b));
+    const qq = encodeURIComponent(b.dataset.q);
+    map.src = `https://maps.google.com/maps?q=${qq}&z=15&output=embed`; map.title = `Map of ${$("b", b).textContent}`;
+    mapOpen.href = `https://www.google.com/maps/search/?api=1&query=${qq}`;
+  }));
+
   const prog = $("#prog");
   const upd = () => {
     const vis = Math.min(1, rail.clientWidth / rail.scrollWidth), max = rail.scrollWidth - rail.clientWidth;
@@ -917,24 +1095,24 @@
 
   /* Inside Keelson */
   const rooms = [
-    ["keelson-living-balcony.jpg", "Living", "Living room with ring pendant, backlit TV wall and doors to the balcony"],
-    ["keelson-kitchen-wide.jpg", "Kitchen", "Handleless charcoal kitchen with marble waterfall counter"],
-    ["keelson-bedroom-niche.jpg", "Bedroom", "Bedroom with a lit display niche above the bed"],
-    ["keelson-open-plan.jpg", "Open plan", "Open-plan living and kitchen with marble floors"],
-    ["keelson-bedroom-ensuite.jpg", "Bedroom", "Bedroom with floating console and a view into the en-suite"],
-    ["keelson-shower.jpg", "Bath", "Walk-in shower room with backlit mirror"],
-    ["keelson-living-lit.jpg", "Living", "Living room with linear light strips and a backlit media wall"],
-    ["keelson-bedroom-warm.jpg", "Bedroom", "Warm-lit bedroom with linen curtains and brass lamps"]
+    ["keelson-living-balcony", "Living", "Living room with ring pendant, backlit TV wall and doors to the balcony"],
+    ["keelson-kitchen-wide", "Kitchen", "Handleless charcoal kitchen with marble waterfall counter"],
+    ["keelson-bedroom-niche", "Bedroom", "Bedroom with a lit display niche above the bed"],
+    ["keelson-open-plan", "Open plan", "Open-plan living and kitchen with marble floors"],
+    ["keelson-bedroom-ensuite", "Bedroom", "Bedroom with floating console and a view into the en-suite"],
+    ["keelson-shower", "Bath", "Walk-in shower room with backlit mirror"],
+    ["keelson-living-lit", "Living", "Living room with linear light strips and a backlit media wall"],
+    ["keelson-bedroom-warm", "Bedroom", "Warm-lit bedroom with linen curtains and brass lamps"]
   ];
   const mosaic = $("#mosaic"), vImg = $("#v-img"), vCap = $("#v-cap"), vCount = $("#v-count");
-  mosaic.innerHTML = rooms.map((r, i) => `<button type="button" aria-label="Show ${r[1].toLowerCase()} render ${i + 1}"><img src="images/${r[0]}" alt="" loading="lazy" /></button>`).join("");
+  mosaic.innerHTML = rooms.map((r, i) => `<button type="button" aria-label="Show ${r[1].toLowerCase()} render ${i + 1}"><img src="images/${r[0]}-sm.webp" alt="${r[2]}" loading="lazy" /></button>`).join("");
   const thumbs = $$("button", mosaic);
   let cur = -1;
   const show = i => {
     if (i === cur) return; cur = i;
     thumbs.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
     vImg.style.opacity = 0;
-    setTimeout(() => { vImg.src = "images/" + rooms[i][0]; vImg.alt = rooms[i][2]; vCap.textContent = rooms[i][1]; vCount.textContent = String(i + 1).padStart(2, "0") + " / 08"; vImg.style.opacity = 1; }, 200);
+    setTimeout(() => { vImg.src = "images/" + rooms[i][0] + ".webp"; vImg.alt = rooms[i][2]; vCap.textContent = rooms[i][1]; vCount.textContent = String(i + 1).padStart(2, "0") + " / 08"; vImg.style.opacity = 1; }, 200);
   };
   thumbs.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) show(i); }); });
   show(0);
@@ -949,8 +1127,12 @@
   $("#contact-form").addEventListener("submit", e => {
     e.preventDefault();
     const d = new FormData(e.target);
-    const msg = `Hi DH Developers, I'm ${d.get("name")}${d.get("phone") ? " (" + d.get("phone") + ")" : ""}. I'm interested in ${d.get("proj")}.${d.get("msg") ? " " + d.get("msg") : ""}`;
-    window.open(wa(msg), "_blank", "noopener");
+    const lines = [`Hi DH Developers, I'd like to ${d.get("intent").toLowerCase()} at ${d.get("proj")}.`];
+    if (d.get("name")) lines.push(`Name: ${d.get("name")}`);
+    lines.push(`Phone: ${d.get("phone")}`);
+    if (d.get("email")) lines.push(`Email: ${d.get("email")}`);
+    if (d.get("msg")) lines.push(d.get("msg"));
+    openWa(lines.join("\n"), "contact_form", { project: d.get("proj"), intent: d.get("intent") });
   });
 
   /* Slogan sized to the footer width */
