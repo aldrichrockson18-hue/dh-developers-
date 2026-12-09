@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://dh-developers-bay.vercel.app/images/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Keelson Court, East Legon, at dusk" />
+<meta property="og:image:alt" content="Keelson Court, Highbury and Casa Viva" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://dh-developers-bay.vercel.app/images/og.jpg" />
 <link rel="preload" as="image" href="images/keelson-sketch.webp" fetchpriority="high" />
@@ -113,29 +113,48 @@
   .hero h1 { font-size: clamp(2.375rem, 5.4vw, 4.5rem); line-height: 1.05; margin-top: 1rem; max-width: 16ch; }
   .hero .lede { max-width: 30rem; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.5rem; }
-  .stage { position: relative; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .stage { position: relative; }
   .stage .sketch { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--sand); }
   @media (max-width: 40rem) { .stage .sketch { aspect-ratio: 4 / 3; } }
-  /* The building rises floor by floor, then the render wipes in over the sketch: the promise, then the proof */
+  /* Hero carousel: each development rises floor by floor as a sketch, then its render wipes in. The promise, then the proof. */
   .stage .sketch { position: relative; }
-  .stage .drift { position: absolute; inset: 0; animation: drift 24s ease-in-out infinite alternate; }
-  .stage .drift img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .stage .ghost { opacity: .16; filter: grayscale(1); }
-  .stage .sk { clip-path: inset(100% 0 0 0); animation: rise 3s steps(10, end) .15s forwards; }
-  .stage .rd { clip-path: inset(0 100% 0 0); animation: proof 16s var(--ease) 3.6s infinite; }
-  .stage .level { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); animation: level 3s steps(10, end) .15s forwards; }
-  .stage .wipe { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--gold); opacity: 0; animation: wipe 16s var(--ease) 3.6s infinite; }
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility 0s .9s; }
+  .slide.on { opacity: 1; visibility: visible; transition: opacity .9s var(--ease), visibility 0s; z-index: 1; }
+  .slide .drift { position: absolute; inset: 0; }
+  .slide.on .drift { animation: drift 12s ease-in-out forwards; }
+  .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide .ghost { opacity: .16; filter: grayscale(1); }
+  .slide .sk { clip-path: inset(100% 0 0 0); }
+  .slide .rd { clip-path: inset(0 100% 0 0); }
+  .slide .level { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); opacity: 0; }
+  .slide .wipe { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--gold); opacity: 0; }
+  .slide.on .sk { animation: rise 3s steps(10, end) .3s forwards; }
+  .slide.on .level { animation: level 3s steps(10, end) .3s forwards; }
+  .slide.on .rd { animation: reveal 1.5s var(--ease) 4.6s forwards; }
+  .slide.on .wipe { animation: sweep 1.5s var(--ease) 4.6s forwards; }
   .stage .stamp { display: grid; }
-  .stage .stamp > span { grid-area: 1 / 1; }
-  .stage .stamp .s2 { opacity: 0; animation: s2 16s 3.6s infinite; }
-  .stage .stamp .s1 { animation: s1 16s 3.6s infinite; }
+  .stage .stamp > span { grid-area: 1 / 1; transition: opacity .5s; }
+  .stage .stamp .s2 { opacity: 0; }
+  .stage.proofed .stamp .s1 { opacity: 0; } .stage.proofed .stamp .s2 { opacity: 1; }
   @keyframes rise { to { clip-path: inset(0 0 0 0); } }
   @keyframes level { 0% { bottom: 0; opacity: 1; } 99% { bottom: 100%; opacity: 1; } 100% { bottom: 100%; opacity: 0; } }
-  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.06) translate(-1%, -1%); } }
-  @keyframes proof { 0%, 22% { clip-path: inset(0 100% 0 0); } 34%, 72% { clip-path: inset(0 0 0 0); } 84%, 100% { clip-path: inset(0 0 0 100%); } }
-  @keyframes wipe { 0%, 22% { left: 0; opacity: 0; } 23% { opacity: 1; } 34% { left: 100%; opacity: 1; } 35%, 72% { left: 0; opacity: 0; } 73% { opacity: 1; } 84% { left: 100%; opacity: 1; } 85%, 100% { left: 100%; opacity: 0; } }
-  @keyframes s1 { 0%, 26% { opacity: 1; } 30%, 78% { opacity: 0; } 82%, 100% { opacity: 1; } }
-  @keyframes s2 { 0%, 26% { opacity: 0; } 30%, 78% { opacity: 1; } 82%, 100% { opacity: 0; } }
+  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.05) translate(-1%, -1%); } }
+  @keyframes reveal { to { clip-path: inset(0 0 0 0); } }
+  @keyframes sweep { 0% { left: 0; opacity: 1; } 99% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  /* Development switcher with a progress line under the active one */
+  .switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: clamp(2rem, 5vw, 3rem); margin-bottom: .75rem; }
+  .switch button { text-align: left; padding: .75rem 0 .5rem; border-top: 1px solid var(--line); position: relative; display: grid; gap: .125rem; opacity: .55; transition: opacity .3s; }
+  .switch button:hover, .switch button[aria-selected="true"] { opacity: 1; }
+  .switch button::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--umber); }
+  .switch button[aria-selected="true"]::before { width: var(--p, 0%); }
+  .switch b { font-family: var(--display); font-weight: 500; font-size: clamp(1rem, 1.6vw, 1.125rem); }
+  .switch span { font-size: .8125rem; color: var(--ink-2); }
+  @media (max-width: 40rem) { .switch span { display: none; } }
+  .stage .ctrl { position: absolute; z-index: 3; right: 1rem; bottom: 3.5rem; display: flex; gap: .375rem; }
+  .stage .ctrl .sq { background: var(--ivory); border-color: var(--ivory); width: 2.5rem; height: 2.5rem; }
+  .stage .ctrl .sq:hover { background: var(--umber); border-color: var(--umber); color: var(--ivory); }
+  @media (min-width: 56rem) { .stage .ctrl { bottom: auto; top: 1rem; right: auto; left: 50%; translate: -50% 0; } }
+  .proof img { transition: opacity .4s; }
 
   /* Parallax images */
   [data-px] { overflow: hidden; }
@@ -149,7 +168,8 @@
   .cur-on .cur-dot, .cur-on .cur-ring { opacity: 1; }
   #ripples { position: fixed; inset: 0; z-index: 9998; pointer-events: none; }
   @media (hover: hover) and (pointer: fine) { html.cur, html.cur * { cursor: none !important; } }
-  .stage .stamp { position: absolute; left: 1rem; top: 1rem; }
+  .stage .stamp { position: absolute; left: 1rem; top: 1rem; z-index: 3; }
+  .proof { z-index: 3; }
   .proof { display: none; position: absolute; right: 1.25rem; top: 1.25rem; width: 17.5rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; transition: transform .4s var(--ease); }
   .proof:hover { transform: translateY(-3px); }
   @media (min-width: 56rem) { .proof { display: block; } }
@@ -270,7 +290,7 @@
   .progress i { display: block; height: 100%; width: 30%; background: var(--umber); transition: transform .15s linear; }
   .rail-ctrl .arrows { display: flex; gap: .5rem; }
 
-  /* Inside Keelson */
+  /* Inside the homes */
   .inside { display: grid; gap: 1rem; }
   @media (min-width: 56rem) { .inside { grid-template-columns: 1fr 1.25fr; gap: 1.5rem; } }
   .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; align-content: center; padding-block: 1.25rem; }
@@ -419,8 +439,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .rv { opacity: 1; transform: none; transition: none; }
-    .stage .sk, .stage .rd, .stage .level, .stage .wipe, .stage .drift, .stage .stamp > span { animation: none !important; }
-    .stage .sk { clip-path: none; } .stage .rd, .stage .level, .stage .wipe, .stage .stamp .s2 { display: none; }
+    .slide .sk, .slide .rd, .slide .level, .slide .wipe, .slide .drift { animation: none !important; }
+    .slide .rd { clip-path: none; } .slide .level, .slide .wipe { display: none; }
     [data-px] img { transform: none; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
@@ -481,11 +501,11 @@
     <div class="wrap">
       <div class="hero-top">
         <div>
-          <p class="place"><span class="caps-head">Keelson Court</span><span class="where">Nii Kotey Amlin Street, East Legon</span><span class="from">From ₵1.4M</span></p>
+          <p class="place" id="place" aria-live="polite"><span class="caps-head">Keelson Court</span><span class="where">Nii Kotey Amlin Street, East Legon</span><span class="from">From ₵1.4M</span></p>
           <h1>The best time to buy real estate is before it's real</h1>
         </div>
         <div>
-          <p class="lede muted">Reserve off-plan with staged payments tied to construction milestones, and watch the courtyard take shape floor by floor.</p>
+          <p class="lede muted">Three developments in East Legon and Airport Residential, selling off-plan now. Reserve with $5,000 and pay in stages while your home takes shape.</p>
           <div class="ctas">
             <a class="btn btn-solid" href="#contact" data-intent="Start a reservation">Reserve a unit<svg><use href="#arr"/></svg></a>
             <a class="btn btn-line" href="#homes">Homes &amp; prices</a>
@@ -493,24 +513,54 @@
         </div>
       </div>
 
-      <div class="stage">
-        <div class="sketch" id="build">
-          <div class="drift">
-            <img class="ghost" src="images/keelson-sketch.webp" alt="" aria-hidden="true" />
-            <img class="sk" src="images/keelson-sketch.webp" alt="Pencil sketch of Keelson Court, a terraced mid-rise with a gold-accented glass base among palms" fetchpriority="high" />
-            <img class="rd" src="images/keelson-render.webp" alt="" aria-hidden="true" />
+      <div class="switch" role="tablist" aria-label="Choose a development">
+        <button type="button" role="tab" aria-selected="true" data-go="0"><b>Keelson Court</b><span>East Legon · from ₵1.4M</span></button>
+        <button type="button" role="tab" aria-selected="false" data-go="1"><b>Highbury</b><span>Adjiringanor · from $75,000</span></button>
+        <button type="button" role="tab" aria-selected="false" data-go="2"><b>Casa Viva</b><span>Airport Residential · from $120,000</span></button>
+      </div>
+      <div class="stage" id="stage">
+        <div class="sketch" id="build" aria-roledescription="carousel" aria-label="Our developments, from sketch to render">
+          <div class="slide on" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 3: Keelson Court">
+            <div class="drift">
+              <img class="ghost" src="images/keelson-sketch.webp" alt="" aria-hidden="true" />
+              <img class="sk" src="images/keelson-sketch.webp" alt="Pencil sketch of Keelson Court, a terraced mid-rise with a gold-accented glass base" fetchpriority="high" />
+              <img class="rd" src="images/keelson-render.webp" alt="Render of Keelson Court at dusk" />
+            </div>
+            <span class="level" aria-hidden="true"></span>
+            <span class="wipe" aria-hidden="true"></span>
           </div>
-          <span class="level" aria-hidden="true"></span>
-          <span class="wipe" aria-hidden="true"></span>
+          <div class="slide" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 3: Highbury">
+            <div class="drift">
+              <img class="ghost" src="images/highbury-sketch.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img class="sk" src="images/highbury-sketch.webp" alt="Pencil sketch of the Highbury apartment building" loading="lazy" />
+              <img class="rd" src="images/highbury-apartments.webp" alt="Render of the Highbury apartment building" loading="lazy" />
+            </div>
+            <span class="level" aria-hidden="true"></span>
+            <span class="wipe" aria-hidden="true"></span>
+          </div>
+          <div class="slide" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 3: Casa Viva">
+            <div class="drift">
+              <img class="ghost" src="images/casaviva-sketch.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img class="sk" src="images/casaviva-sketch.webp" alt="Pencil sketch of Casa Viva with curved balconies and timber screens" loading="lazy" />
+              <img class="rd" src="images/casaviva-front.webp" alt="Render of the Casa Viva apartment building among trees" loading="lazy" />
+            </div>
+            <span class="level" aria-hidden="true"></span>
+            <span class="wipe" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="ctrl">
+          <button type="button" class="sq" id="h-prev" aria-label="Previous development"><svg><use href="#left"/></svg></button>
+          <button type="button" class="sq" id="h-pause" aria-label="Pause"><svg viewBox="0 0 14 14"><path id="h-pi" d="M4 2v10M10 2v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button type="button" class="sq" id="h-next" aria-label="Next development"><svg><use href="#right"/></svg></button>
         </div>
         <span class="tag stamp" aria-live="off"><span class="s1">Drawn before it's built</span><span class="s2" aria-hidden="true">Built as it was drawn</span></span>
-        <a class="proof" href="#keelson" id="feat" aria-label="Keelson Court render, from ₵1.4M">
-          <img src="images/keelson-render-sm.webp" alt="Render of Keelson Court at dusk" />
+        <a class="proof" href="#keelson" id="feat" aria-label="Keelson Court, from ₵1.4M">
+          <img id="feat-img" src="images/keelson-render-sm.webp" alt="Render of Keelson Court at dusk" />
           <div class="b">
-            <span class="label muted" style="font-size:.6875rem">The render</span>
-            <div class="caps-head" style="margin-top:.25rem">Keelson Court</div>
+            <span class="label muted" style="font-size:.6875rem" id="feat-area">East Legon</span>
+            <div class="caps-head" style="margin-top:.25rem" id="feat-name">Keelson Court</div>
             <div class="row">
-              <span class="price"><small>From</small>₵1.4M</span>
+              <span class="price"><small>From</small><span id="feat-price">₵1.4M</span></span>
               <span class="sq fill" aria-hidden="true"><svg><use href="#arr"/></svg></span>
             </div>
           </div>
@@ -537,7 +587,7 @@
       </div>
 
       <div class="figures">
-        <div class="rv"><b data-count>10</b><span>Storeys at Keelson Court</span></div>
+        <div class="rv"><b data-count>15</b><span>Home types, studio to 4-bed</span></div>
         <div class="rv d1"><b data-count>3</b><span>Developments selling now</span></div>
         <div class="rv d2"><b data-count>$5,000</b><span>Reserves a unit</span></div>
         <div class="rv d3"><b data-count>$75,000</b><span>Lowest guide price (Highbury studio)</span></div>
@@ -562,14 +612,19 @@
         </div>
         <p class="muted rv d1">Every project starts as a pencil sketch, honest about what isn't built yet. Drag across to see what it becomes.</p>
       </div>
+      <div class="tabs" id="cmp-tabs" role="group" aria-label="Choose a development to compare">
+        <button type="button" aria-pressed="true" data-c="0">Keelson Court</button>
+        <button type="button" aria-pressed="false" data-c="1">Highbury</button>
+        <button type="button" aria-pressed="false" data-c="2">Casa Viva</button>
+      </div>
       <div class="compare rv" id="compare">
-        <img src="images/keelson-render.webp" alt="Render of Keelson Court at dusk" />
-        <img class="top" src="images/keelson-sketch.webp" alt="Pencil sketch of Keelson Court" />
+        <img id="cmp-rd" src="images/keelson-render.webp" alt="Render of Keelson Court at dusk" loading="lazy" />
+        <img class="top" id="cmp-sk" src="images/keelson-sketch.webp" alt="Pencil sketch of Keelson Court" loading="lazy" />
         <span class="tag l">The sketch</span><span class="tag r">The render</span>
         <div class="handle"><span class="knob" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M6 2L1 7l5 5M12 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Compare the Keelson Court sketch with the render" />
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the sketch with the render" />
       </div>
-      <div class="compare-cap muted"><span>Keelson Court, East Legon</span><span>Winner, Best Apartment/Condominium Development in Ghana, African Property Awards</span></div>
+      <div class="compare-cap muted"><span id="cmp-where">Keelson Court, East Legon</span><span id="cmp-note">Winner, Best Apartment/Condominium Development in Ghana, African Property Awards</span></div>
     </div>
   </section>
 
@@ -730,17 +785,22 @@
     <div class="wrap">
       <div class="head">
         <div class="rv">
-          <p class="label eyebrow">04 — Inside Keelson Court</p>
+          <p class="label eyebrow">04 — Inside the homes</p>
           <h2 class="h2">Every room, considered.</h2>
         </div>
-        <p class="muted rv d1">Studios, 1-bed and 2-bed apartments: marble floors, handleless kitchens, backlit feature walls and en-suite baths.</p>
+        <p class="muted rv d1" id="in-note">Studios, 1-bed and 2-bed apartments: marble floors, handleless kitchens, backlit feature walls and en-suite baths.</p>
+      </div>
+      <div class="tabs" id="in-tabs" role="group" aria-label="Choose a development">
+        <button type="button" aria-pressed="true" data-in="keelson">Keelson Court</button>
+        <button type="button" aria-pressed="false" data-in="highbury">Highbury</button>
+        <button type="button" aria-pressed="false" data-in="casa">Casa Viva</button>
       </div>
       <div class="inside rv">
         <div class="mosaic" id="mosaic"></div>
         <div class="viewer">
           <img id="v-img" src="images/keelson-living-balcony.webp" alt="" />
           <span class="tag" id="v-cap" aria-live="polite">Living</span>
-          <span class="count" id="v-count">01 / 08</span>
+          <span class="count" id="v-count"></span>
         </div>
       </div>
     </div>
@@ -976,9 +1036,61 @@
     openWa(`Hi DH Developers, I'm interested in a ${ft.value.toLowerCase()} at ${fp.value}. I'd like to ${fw.value.toLowerCase()}.`, "hero_finder", { project: fp.value, home: ft.value });
   });
 
+  /* Hero carousel */
+  const noMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HERO = [
+    { name: "Keelson Court", where: "Nii Kotey Amlin Street, East Legon", area: "East Legon", from: "₵1.4M", img: "keelson-render", id: "keelson", alt: "Render of Keelson Court at dusk" },
+    { name: "Highbury", where: "Adjiringanor, East Legon", area: "East Legon Adjiringanor", from: "$75,000", img: "highbury-apartments", id: "highbury", alt: "Render of the Highbury apartment building" },
+    { name: "Casa Viva", where: "37 Aviation Road, Airport Residential", area: "Airport Residential", from: "$120,000", img: "casaviva-front", id: "casa-viva", alt: "Render of the Casa Viva apartment building" }];
+  const stage = $("#stage"), slides = $$(".slide", stage), sw = $$(".switch button");
+  const DWELL = 9500; let hi = 0, t0 = performance.now(), paused = noMotion, hover = false, userFinder = false, proofT;
+  fp.addEventListener("change", () => userFinder = true);
+  const goHero = i => {
+    hi = (i + 3) % 3; const d = HERO[hi];
+    slides.forEach((s, j) => { s.classList.remove("on"); if (j === hi) { void s.offsetWidth; s.classList.add("on"); } });
+    sw.forEach((b, j) => { b.setAttribute("aria-selected", j === hi); b.style.setProperty("--p", "0%"); });
+    $("#place").innerHTML = `<span class="caps-head">${d.name}</span><span class="where">${d.where}</span><span class="from">From ${d.from}</span>`;
+    $("#feat-img").style.opacity = 0;
+    setTimeout(() => { $("#feat-img").src = `images/${d.img}-sm.webp`; $("#feat-img").alt = d.alt; $("#feat-img").style.opacity = 1; }, 250);
+    $("#feat-name").textContent = d.name; $("#feat-price").textContent = d.from; $("#feat-area").textContent = d.area;
+    $("#feat").href = "#" + d.id; $("#feat").setAttribute("aria-label", `${d.name}, from ${d.from}`);
+    if (!userFinder) { fp.value = d.name; fill(); }
+    stage.classList.remove("proofed"); clearTimeout(proofT);
+    proofT = setTimeout(() => stage.classList.add("proofed"), noMotion ? 0 : 5000);
+    t0 = performance.now();
+  };
+  const heroTick = t => {
+    if (!paused && !hover && !document.hidden) {
+      const k = Math.min(1, (t - t0) / DWELL); sw[hi].style.setProperty("--p", (k * 100).toFixed(1) + "%");
+      if (k >= 1) goHero(hi + 1);
+    } else t0 = t - parseFloat(sw[hi].style.getPropertyValue("--p") || 0) / 100 * DWELL;
+    requestAnimationFrame(heroTick);
+  };
+  sw.forEach((b, j) => b.addEventListener("click", () => { goHero(j); track("hero_select", { project: HERO[j].name }); }));
+  $("#h-prev").addEventListener("click", () => goHero(hi - 1));
+  $("#h-next").addEventListener("click", () => goHero(hi + 1));
+  const pb = $("#h-pause");
+  const setPause = on => { paused = on; pb.setAttribute("aria-label", on ? "Play" : "Pause"); $("#h-pi").setAttribute("d", on ? "M4 2l8 5-8 5z" : "M4 2v10M10 2v10"); };
+  pb.addEventListener("click", () => setPause(!paused));
+  stage.addEventListener("mouseenter", () => hover = true); stage.addEventListener("mouseleave", () => hover = false);
+  stage.addEventListener("focusin", () => hover = true); stage.addEventListener("focusout", () => hover = false);
+  setPause(noMotion); goHero(0); requestAnimationFrame(heroTick);
+  $("#feat").addEventListener("click", () => { const p = $("#" + HERO[hi].id); if (p) openProj(p, true); });
+
   /* Sketch / render slider */
   const cmp = $("#compare");
   $("input", cmp).addEventListener("input", e => cmp.style.setProperty("--pos", e.target.value + "%"));
+  const PAIRS = [
+    ["keelson-sketch", "keelson-render", "Keelson Court", "Keelson Court, East Legon", "Winner, Best Apartment/Condominium Development in Ghana, African Property Awards"],
+    ["highbury-sketch", "highbury-apartments", "Highbury", "Highbury, East Legon Adjiringanor", "Apartments from $75,000, detached homes from $320,000"],
+    ["casaviva-sketch", "casaviva-front", "Casa Viva", "Casa Viva, Airport Residential", "Apartments from $120,000, townhomes from $450,000"]];
+  $$("#cmp-tabs button").forEach(b => b.addEventListener("click", () => {
+    $$("#cmp-tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const [sk, rd, name, where, note] = PAIRS[+b.dataset.c];
+    $("#cmp-sk").src = `images/${sk}.webp`; $("#cmp-sk").alt = `Pencil sketch of ${name}`;
+    $("#cmp-rd").src = `images/${rd}.webp`; $("#cmp-rd").alt = `Render of ${name}`;
+    $("#cmp-where").textContent = where; $("#cmp-note").textContent = note;
+  }));
 
   /* Projects */
   const projs = $$(".proj");
@@ -994,7 +1106,6 @@
       setTimeout(() => { main.src = b.dataset.src; main.alt = b.dataset.alt; tag.textContent = b.dataset.tag; main.style.opacity = 1; }, 180);
     }));
   });
-  $("#feat").addEventListener("click", () => openProj($("#keelson"), true));
   $$("#projects .tabs button").forEach(b => b.addEventListener("click", () => {
     $$("#projects .tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
     const f = b.dataset.filter;
@@ -1093,29 +1204,50 @@
   hTabs.forEach(b => b.addEventListener("click", () => filterHomes(b.dataset.p)));
   $$("[data-goto]").forEach(a => a.addEventListener("click", () => filterHomes(a.dataset.goto)));
 
-  /* Inside Keelson */
-  const rooms = [
-    ["keelson-living-balcony", "Living", "Living room with ring pendant, backlit TV wall and doors to the balcony"],
-    ["keelson-kitchen-wide", "Kitchen", "Handleless charcoal kitchen with marble waterfall counter"],
-    ["keelson-bedroom-niche", "Bedroom", "Bedroom with a lit display niche above the bed"],
-    ["keelson-open-plan", "Open plan", "Open-plan living and kitchen with marble floors"],
-    ["keelson-bedroom-ensuite", "Bedroom", "Bedroom with floating console and a view into the en-suite"],
-    ["keelson-shower", "Bath", "Walk-in shower room with backlit mirror"],
-    ["keelson-living-lit", "Living", "Living room with linear light strips and a backlit media wall"],
-    ["keelson-bedroom-warm", "Bedroom", "Warm-lit bedroom with linen curtains and brass lamps"]
-  ];
+  /* Inside the homes */
+  const ROOMS = {
+    keelson: { note: "Studios, 1-bed and 2-bed apartments: marble floors, handleless kitchens, backlit feature walls and en-suite baths.", list: [
+      ["keelson-living-balcony", "Living", "Keelson Court living room with ring pendant, backlit TV wall and doors to the balcony"],
+      ["keelson-kitchen-wide", "Kitchen", "Keelson Court handleless charcoal kitchen with marble waterfall counter"],
+      ["keelson-bedroom-niche", "Bedroom", "Keelson Court bedroom with a lit display niche above the bed"],
+      ["keelson-open-plan", "Open plan", "Keelson Court open-plan living and kitchen with marble floors"],
+      ["keelson-bedroom-ensuite", "Bedroom", "Keelson Court bedroom with floating console and a view into the en-suite"],
+      ["keelson-shower", "Bath", "Keelson Court walk-in shower room with backlit mirror"],
+      ["keelson-living-lit", "Living", "Keelson Court living room with linear light strips and a backlit media wall"],
+      ["keelson-bedroom-warm", "Bedroom", "Keelson Court warm-lit bedroom with linen curtains and brass lamps"]] },
+    highbury: { note: "Apartments and detached homes with open kitchens, breakfast bars and light-filled bedrooms.", list: [
+      ["highbury-kitchen", "Kitchen", "Highbury kitchen with breakfast bar and pendant lights"],
+      ["highbury-bedroom", "Bedroom", "Highbury bedroom with rattan headboard and green artwork"],
+      ["highbury-living", "Living", "Highbury living room seen from above, with a double-height stair"],
+      ["highbury-apartments", "Building", "The Highbury apartment building"]] },
+    casa: { note: "Timber, stone and greenery: apartments and townhomes built around a garden courtyard and an indoor pool.", list: [
+      ["casaviva-living", "Living", "Casa Viva apartment living room in timber and stone"],
+      ["casaviva-kitchen", "Kitchen", "Casa Viva open kitchen and dining area"],
+      ["casaviva-bedroom", "Bedroom", "Casa Viva bedroom with timber feature wall"],
+      ["casaviva-townhome-dining", "Townhome", "Casa Viva townhome living and dining room"],
+      ["casaviva-townhome-bedroom", "Townhome", "Casa Viva townhome bedroom with round mirror"],
+      ["casaviva-pool", "Pool", "Casa Viva indoor pool with loungers"],
+      ["casaviva-garden", "Courtyard", "Casa Viva garden courtyard with a tree at its centre"]] }
+  };
   const mosaic = $("#mosaic"), vImg = $("#v-img"), vCap = $("#v-cap"), vCount = $("#v-count");
-  mosaic.innerHTML = rooms.map((r, i) => `<button type="button" aria-label="Show ${r[1].toLowerCase()} render ${i + 1}"><img src="images/${r[0]}-sm.webp" alt="${r[2]}" loading="lazy" /></button>`).join("");
-  const thumbs = $$("button", mosaic);
-  let cur = -1;
+  let rooms = [], thumbs = [], cur = -1;
   const show = i => {
     if (i === cur) return; cur = i;
     thumbs.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
     vImg.style.opacity = 0;
-    setTimeout(() => { vImg.src = "images/" + rooms[i][0] + ".webp"; vImg.alt = rooms[i][2]; vCap.textContent = rooms[i][1]; vCount.textContent = String(i + 1).padStart(2, "0") + " / 08"; vImg.style.opacity = 1; }, 200);
+    setTimeout(() => { vImg.src = "images/" + rooms[i][0] + ".webp"; vImg.alt = rooms[i][2]; vCap.textContent = rooms[i][1]; vCount.textContent = String(i + 1).padStart(2, "0") + " / " + String(rooms.length).padStart(2, "0"); vImg.style.opacity = 1; }, 200);
   };
-  thumbs.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) show(i); }); });
-  show(0);
+  const loadRooms = key => {
+    rooms = ROOMS[key].list; cur = -1;
+    $("#in-note").textContent = ROOMS[key].note;
+    mosaic.style.gridTemplateColumns = rooms.length <= 4 ? "repeat(2, 1fr)" : "";
+    mosaic.innerHTML = rooms.map((r, i) => `<button type="button" aria-label="Show ${r[1].toLowerCase()} render ${i + 1}"><img src="images/${r[0]}-sm.webp" alt="${r[2]}" loading="lazy" /></button>`).join("");
+    thumbs = $$("button", mosaic);
+    thumbs.forEach((b, i) => { b.addEventListener("click", () => show(i)); b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) show(i); }); });
+    show(0);
+  };
+  $$("#in-tabs button").forEach(b => b.addEventListener("click", () => { $$("#in-tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)); loadRooms(b.dataset.in); }));
+  loadRooms("keelson");
 
   /* Values */
   const vals = $$(".val");
