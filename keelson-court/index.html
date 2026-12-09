@@ -800,12 +800,6 @@
     </div>
   </section>
 
-  <section class="block" aria-label="Our other developments" style="padding-bottom:0">
-    <div class="wrap">
-      <p class="label eyebrow rv" style="margin-bottom:1.5rem">Also selling</p>
-      <div class="cross rv"><a href="/highbury" data-cross="Highbury"><img src="/images/highbury-homes-day-sm.webp" alt="Render of Highbury&#x27;s detached homes" loading="lazy" /><span><b>Highbury</b><span>Gated family community, from $75,000</span></span><span class="sq"><svg><use href="#arr"/></svg></span></a><a href="/casa-viva" data-cross="Casa Viva"><img src="/images/casaviva-front-sm.webp" alt="Render of Casa Viva among trees" loading="lazy" /><span><b>Casa Viva</b><span>Airport Residential, from $120,000</span></span><span class="sq"><svg><use href="#arr"/></svg></span></a></div>
-    </div>
-  </section>
 </main>
 
 <footer class="lp-foot">
@@ -856,7 +850,6 @@
   bindWa($("#hero-wa"), "hero", hello); bindWa($("#faq-wa"), "faq", () => `Hi DH Developers, I have a question about ${LP.name}.`);
   bindWa($("#foot-wa"), "footer", hello); bindWa($("#bar-wa"), "sticky_bar", hello);
   $$('a[href^="tel:"]').forEach(a => a.addEventListener("click", () => track_("call_click", { number: a.getAttribute("href").slice(4) })));
-  $$("[data-cross]").forEach(a => a.addEventListener("click", () => track_("cross_click", { to: a.dataset.cross })));
 
   /* Audience switch: headline, lede, CTA label and the form's defaults follow the buyer */
   const h1 = $("#lp-h1"), lede = $("#lp-lede"), fReason = $("#f-reason"), fIntent = $("#f-intent");

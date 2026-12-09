@@ -159,7 +159,6 @@ def page(p):
     cards = "".join(card(p, h) for h in p["homes"])
     chips = "".join(f'<button type="button" aria-pressed="{str(k == p["default"]).lower()}" data-track="{k}">{e(v["chip"])}</button>' for k, v in p["tracks"].items())
     near = "".join(f"<li><span>{e(a)}</span><b>{e(b)}</b></li>" for a, b in p["near"])
-    cross = "".join(f'<a href="/{c["slug"]}" data-cross="{e(c["name"])}"><img src="/images/{c["img"]}-sm.webp" alt="{e(c["alt"])}" loading="lazy" /><span><b>{e(c["name"])}</b><span>{e(c["line"])}</span></span><span class="sq"><svg><use href="#arr"/></svg></span></a>' for c in p["cross"])
     home_opts = "".join(f"<option>{e(h['t'])}</option>" for h in p["homes"]) + "<option>Not sure yet</option>"
     budget_opts = "".join(f"<option>{e(b)}</option>" for b in p["budgets"])
     reason_opts = "".join(f'<option value="{e(v["reason"])}"{" selected" if k == p["default"] else ""}>{e(v["reason"])}</option>' for k, v in p["tracks"].items()) + "<option>Something else</option>"
@@ -379,12 +378,6 @@ def page(p):
     </div>
   </section>
 
-  <section class="block" aria-label="Our other developments" style="padding-bottom:0">
-    <div class="wrap">
-      <p class="label eyebrow rv" style="margin-bottom:1.5rem">{e(p['cross_h'])}</p>
-      <div class="cross rv">{cross}</div>
-    </div>
-  </section>
 </main>
 
 <footer class="lp-foot">
@@ -441,7 +434,6 @@ JS = r"""
   bindWa($("#hero-wa"), "hero", hello); bindWa($("#faq-wa"), "faq", () => `Hi DH Developers, I have a question about ${LP.name}.`);
   bindWa($("#foot-wa"), "footer", hello); bindWa($("#bar-wa"), "sticky_bar", hello);
   $$('a[href^="tel:"]').forEach(a => a.addEventListener("click", () => track_("call_click", { number: a.getAttribute("href").slice(4) })));
-  $$("[data-cross]").forEach(a => a.addEventListener("click", () => track_("cross_click", { to: a.dataset.cross })));
 
   /* Audience switch: headline, lede, CTA label and the form's defaults follow the buyer */
   const h1 = $("#lp-h1"), lede = $("#lp-lede"), fReason = $("#f-reason"), fIntent = $("#f-intent");
