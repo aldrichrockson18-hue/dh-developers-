@@ -545,6 +545,14 @@
   @media (max-width: 47.99rem) { body { --bar: 4.25rem; } }
 
   .contact form .field.third { grid-column: span 1; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+  .form-msg { font-size: .9375rem; }
+  .form-msg:empty { display: none; }
+  .form-msg.err { color: #8A2A1B; }
+  .thanks { display: none; grid-column: 1 / -1; align-content: center; gap: 1rem; }
+  .thanks .rule { display: block; width: 3rem; height: 1px; background: var(--gold); }
+  .contact form.sent > *:not(.thanks) { display: none; }
+  .contact form.sent .thanks { display: grid; }
   @media (min-width: 36rem) { .contact form { grid-template-columns: 1fr 1fr; } }
 </style>
 <script>document.documentElement.classList.add("js");</script>
@@ -553,7 +561,6 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arr" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="plus" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-  <symbol id="wa" viewBox="0 0 14 14"><path d="M7 1.2a5.8 5.8 0 0 0-5 8.7L1.3 12.8l3-.8A5.8 5.8 0 1 0 7 1.2z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
 </svg>
 
 <header class="nav lp-nav">
@@ -573,7 +580,7 @@
 <dialog class="plan-dlg" id="plan-dlg" aria-labelledby="plan-title">
   <div class="top"><h3 class="caps-head" id="plan-title">Floor plan</h3><button type="button" class="sq" id="plan-close" aria-label="Close floor plan"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
   <img id="plan-img" src="" alt="" />
-  <div class="bot"><span>Layouts are indicative and can change during construction.</span><a class="btn btn-solid" id="plan-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">Ask about this home<svg><use href="#arr"/></svg></a></div>
+  <div class="bot"><span>Layouts are indicative and can change during construction.</span><a class="btn btn-solid" id="plan-ask" href="#enquire">Ask about this home<svg><use href="#arr"/></svg></a></div>
 </dialog>
 
 <main id="top">
@@ -585,7 +592,7 @@
         <p class="lede muted" id="lp-lede">Apartments and townhomes in Airport Residential, composed around wood, light and a garden courtyard. Reserve before it&#x27;s real.</p>
         <div class="ctas">
           <a class="btn btn-solid js-cta" href="#enquire">Request a private viewing<svg><use href="#arr"/></svg></a>
-          <a class="btn btn-line" id="hero-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-line" href="#homes">Homes &amp; prices</a>
         </div>
         <div class="chips" role="group" aria-labelledby="chips-l"><p id="chips-l">I'm buying</p><div><button type="button" aria-pressed="true" data-track="legacy">To hand down</button><button type="button" aria-pressed="false" data-track="abroad">From abroad</button><button type="button" aria-pressed="false" data-track="downsize">To downsize</button><button type="button" aria-pressed="false" data-track="invest">To invest</button></div></div>
       </div>
@@ -602,7 +609,7 @@
           </div>
         </div>
         <span class="tag stamp"><span class="s1">Drawn before it's built</span><span class="s2" aria-hidden="true">Built as it was drawn</span></span>
-        <span class="price-tag"><small>Townhomes from</small><b>$450,000</b></span>
+        <span class="price-tag"><small>Townhomes from</small><b>$550,000</b></span>
         <div class="ctrl"><button type="button" class="sq" id="h-pause" aria-label="Pause"><svg viewBox="0 0 14 14"><path id="h-pi" d="M4 2v10M10 2v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
       </div>
     </div>
@@ -628,7 +635,7 @@
     <div class="wrap">
       <div class="head">
         <div class="rv"><p class="label eyebrow">Homes &amp; prices</p><h2 class="h2">Apartments and townhomes.</h2></div>
-        <p class="muted rv d1">Every Casa Viva home with its size and guide price. Tap the arrow to ask about one on WhatsApp.</p>
+        <p class="muted rv d1">Every Casa Viva home with its size and guide price. Tap the arrow to ask about one, or open its floor plan.</p>
       </div>
       <div class="homes-grid">
         <article class="card rv" data-home="Studio apartment">
@@ -640,7 +647,7 @@
             <div class="tags"><span class="tag">50 m²</span><span class="tag">Studio</span></div>
             <div class="foot">
               <span class="price"><small>Guide price</small>$120,000</span>
-              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Casa Viva studio apartment (guide price $120,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Casa Viva Studio apartment on WhatsApp"><svg><use href="#arr"/></svg></a>
+              <a class="sq fill js-ask" href="#enquire" aria-label="Enquire about the Casa Viva Studio apartment"><svg><use href="#arr"/></svg></a>
             </div>
           </div>
         </article>
@@ -653,7 +660,7 @@
             <div class="tags"><span class="tag">65–75 m²</span><span class="tag">1 bedroom</span></div>
             <div class="foot">
               <span class="price"><small>Guide price</small>$165,000</span>
-              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Casa Viva 1-bed apartment (guide price $165,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Casa Viva 1-bed apartment on WhatsApp"><svg><use href="#arr"/></svg></a>
+              <a class="sq fill js-ask" href="#enquire" aria-label="Enquire about the Casa Viva 1-bed apartment"><svg><use href="#arr"/></svg></a>
             </div>
           </div>
         </article>
@@ -666,7 +673,7 @@
             <div class="tags"><span class="tag">100–125 m²</span><span class="tag">2 bedrooms</span></div>
             <div class="foot">
               <span class="price"><small>Guide price</small>$240,000</span>
-              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Casa Viva 2-bed apartment (guide price $240,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Casa Viva 2-bed apartment on WhatsApp"><svg><use href="#arr"/></svg></a>
+              <a class="sq fill js-ask" href="#enquire" aria-label="Enquire about the Casa Viva 2-bed apartment"><svg><use href="#arr"/></svg></a>
             </div>
           </div>
         </article>
@@ -678,8 +685,8 @@
             <button type="button" class="plan-link" data-plan="c-3th" data-name="Casa Viva · 3-bed townhome" data-size="160 m²">View floor plan</button>
             <div class="tags"><span class="tag">160 m²</span><span class="tag">3 bedrooms</span></div>
             <div class="foot">
-              <span class="price"><small>Guide price</small>$450,000</span>
-              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Casa Viva 3-bed townhome (guide price $450,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Casa Viva 3-bed townhome on WhatsApp"><svg><use href="#arr"/></svg></a>
+              <span class="price"><small>Guide price</small>$550,000</span>
+              <a class="sq fill js-ask" href="#enquire" aria-label="Enquire about the Casa Viva 3-bed townhome"><svg><use href="#arr"/></svg></a>
             </div>
           </div>
         </article>
@@ -692,7 +699,7 @@
             <div class="tags"><span class="tag">220 m²</span><span class="tag">4 bedrooms</span></div>
             <div class="foot">
               <span class="price"><small>Guide price</small>$620,000</span>
-              <a class="sq fill" data-wamsg="Hi DH Developers, I&#x27;m interested in the Casa Viva 4-bed townhome (guide price $620,000). Please send floor plans and availability." href="https://wa.me/233200584558" target="_blank" rel="noopener" aria-label="Ask about the Casa Viva 4-bed townhome on WhatsApp"><svg><use href="#arr"/></svg></a>
+              <a class="sq fill js-ask" href="#enquire" aria-label="Enquire about the Casa Viva 4-bed townhome"><svg><use href="#arr"/></svg></a>
             </div>
           </div>
         </article></div>
@@ -756,8 +763,8 @@
       <aside class="rv">
         <p class="label eyebrow">Questions</p>
         <h2 class="h2">Asked often, answered plainly.</h2>
-        <p class="muted">Anything else? A real person replies on WhatsApp.</p>
-        <a class="btn btn-solid" id="faq-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">Ask us<svg><use href="#arr"/></svg></a>
+        <p class="muted">Anything else? Leave your number and a real person will call you back.</p>
+        <a class="btn btn-solid" id="faq-ask" href="#enquire">Ask us<svg><use href="#arr"/></svg></a>
       </aside>
       <div class="rv d1"><details open><summary>What does buying off-plan mean?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">You reserve a home before it&#x27;s finished and pay in stages while it&#x27;s built, at today&#x27;s price.</p></details><details><summary>How much do I need to reserve?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">A $5,000 reservation fee holds your home, followed by a 20% deposit on the offer price.</p></details><details><summary>How long do I have to pay the balance?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Up to 3 years on an off-plan payment plan.</p></details><details><summary>What&#x27;s the difference between the apartments and the townhomes?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">The apartments are studios to 2-beds of 50 to 125 m². The townhomes are 3 and 4-bed, at 160 and 220 m².</p></details><details><summary>Can my lawyer see the documents first?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">Yes. Ask us for the project documents before you reserve.</p></details><details><summary>I live abroad. How do I view it?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">We&#x27;ll arrange a video viewing at your local time, and an in-person viewing for your next visit.</p></details><details><summary>Is smart-home technology included?<span class="sq"><svg><use href="#plus"/></svg></span></summary><p class="a">It&#x27;s optional. Ask us what&#x27;s available for the home you&#x27;re considering.</p></details></div>
     </div>
@@ -774,6 +781,7 @@
           </dl>
         </div>
         <form id="lead-form">
+          <div class="thanks" tabindex="-1" id="thanks"><p class="label eyebrow">Casa Viva</p><h2>Thank you. We have your details.</h2><span class="rule" aria-hidden="true"></span><p class="muted">A senior member of our sales team will be in touch personally within the hour (7 am to 10 pm).</p><p class="muted">Need us sooner? Call <a href="tel:+233200584558" style="text-decoration:underline">+233 200 584 558</a>.</p></div>
           <p class="label eyebrow">Casa Viva</p>
           <h2 id="form-h">Request a private viewing.</h2>
           <p class="muted">Leave your number and a senior member of our sales team will be in touch personally within the hour (7 am to 10 pm).</p>
@@ -786,8 +794,10 @@
           <label class="field half"><span>When</span><select name="when"><option>Ready now</option><option>Within 3 months</option><option>3–12 months</option><option>Just exploring</option></select></label>
           <label class="field"><span>I'd like to</span><select name="intent" id="f-intent"><option>Request a private viewing</option><option>Book a video viewing</option><option>Get the brochure and prices</option><option>Start a reservation</option><option>Ask a question</option></select></label>
           <label class="field"><span>Anything else</span><textarea name="msg" placeholder="Who is this home for, and when are you next in Accra?"></textarea></label>
-          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that DH Developers may contact me by phone, WhatsApp or email about this enquiry. We won't share your details.</span></label>
-          <button class="btn btn-solid" type="submit">Send on WhatsApp<svg><use href="#arr"/></svg></button>
+          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that DH Developers may contact me by phone, text or email about this enquiry. We won't share your details.</span></label>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-solid" type="submit" id="lead-send">Send enquiry<svg><use href="#arr"/></svg></button>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
           <p class="note">A personal reply within the hour, 7 am to 10 pm. Prefer to call? <a href="tel:+233200584558" style="text-decoration:underline">+233 200 584 558</a></p>
         </form>
       </div>
@@ -801,7 +811,6 @@
     <a href="#top" class="lockup" aria-label="DH Developers, back to top"><img src="/images/dh-mark-flat.png" alt="DH Developers" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></a>
     <span class="slg">The Gold Standard</span>
     <div class="links">
-      <a href="https://wa.me/233200584558" id="foot-wa" target="_blank" rel="noopener">WhatsApp</a>
       <a href="tel:+233200440730">+233 200 440 730</a>
       <a href="https://instagram.com/dhdevelopersgh" target="_blank" rel="noopener">@dhdevelopersgh</a>
     </div>
@@ -810,14 +819,13 @@
 </footer>
 
 <div class="bar-cta" id="bar-cta">
-  <a class="btn btn-line" id="bar-wa" href="https://wa.me/233200584558" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-line" href="tel:+233200584558">Call</a>
   <a class="btn btn-solid js-cta js-short" href="#enquire">Private viewing</a>
 </div>
 
 <script>const LP = {"name": "Casa Viva", "slug": "casa-viva", "def": "legacy", "tracks": {"legacy": {"h1": "Built to be handed down, with papers to match.", "lede": "Apartments and townhomes in Airport Residential, composed around wood, light and a garden courtyard. Reserve before it's real.", "cta": "Request a private viewing", "short": "Private viewing", "reason": "A home to hand down", "intent": "Request a private viewing"}, "abroad": {"h1": "Eight minutes from arrivals to your own courtyard.", "lede": "Watch it being built from wherever you are, with a video viewing at your local time and a named contact throughout.", "cta": "Book a video viewing", "reason": "A home for when I'm in Ghana", "intent": "Book a video viewing"}, "downsize": {"h1": "Less to look after. More life to live.", "lede": "Apartments raised above shared gardens, with a pool and lounge, and far less upkeep than the family house.", "cta": "Request a private viewing", "short": "Private viewing", "reason": "Moving to something smaller", "intent": "Request a private viewing"}, "invest": {"h1": "Something you can stand in.", "lede": "A part of your portfolio built to last, at an established, central address. Apartments from $120,000.", "cta": "Request a private viewing", "short": "Private viewing", "reason": "Part of my portfolio", "intent": "Request a private viewing"}}, "map": "37 Aviation Road, Airport Residential Area, Accra"}; const ROOMS = [["casaviva-living", "Living", "Casa Viva apartment living room in timber and stone"], ["casaviva-kitchen", "Kitchen", "Casa Viva open kitchen and dining area"], ["casaviva-bedroom", "Bedroom", "Casa Viva bedroom with timber feature wall"], ["casaviva-townhome-dining", "Townhome", "Casa Viva townhome living and dining room"], ["casaviva-townhome-bedroom", "Townhome", "Casa Viva townhome bedroom with round mirror"], ["casaviva-pool", "Pool", "Casa Viva indoor pool with loungers"], ["casaviva-garden", "Courtyard", "Casa Viva garden courtyard with a tree at its centre"]];</script>
 <script>
 (() => {
-  const WA = "233200584558";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -831,18 +839,11 @@
   const fresh = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"].reduce((o, k) => (q.get(k) ? { ...o, [k]: q.get(k).slice(0, 60) } : o), {});
   try { if (Object.keys(fresh).length) sessionStorage.setItem(SRC_KEY, JSON.stringify(fresh)); } catch (e) {}
   const src = (() => { try { return JSON.parse(sessionStorage.getItem(SRC_KEY)) || {}; } catch (e) { return {}; } })();
-  const refTag = () => [LP.name, track, src.ref || src.utm_source, src.utm_campaign, src.utm_content].filter(Boolean).join(" / ");
   const track_ = (name, data = {}) => {
     const payload = { project: LP.name, audience: track, ...data, source: src.utm_source || src.ref || "direct", campaign: src.utm_campaign || "" };
     try { window.va && window.va("event", { name, data: payload }); } catch (e) {}
     (window.dataLayer = window.dataLayer || []).push({ event: name, ...payload });
   };
-  const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text + `\n\n(Ref: ${refTag()})`)}`;
-  const openWa = (text, placement, extra = {}) => { track_("whatsapp_click", { placement, ...extra }); window.open(wa(text), "_blank", "noopener"); };
-  const hello = () => `Hi DH Developers, I'm interested in ${LP.name}.`;
-  const bindWa = (el, placement, msg) => { if (!el) return; el.addEventListener("click", ev => { ev.preventDefault(); openWa(typeof msg === "function" ? msg() : msg, placement); }); };
-  bindWa($("#hero-wa"), "hero", hello); bindWa($("#faq-wa"), "faq", () => `Hi DH Developers, I have a question about ${LP.name}.`);
-  bindWa($("#foot-wa"), "footer", hello); bindWa($("#bar-wa"), "sticky_bar", hello);
   $$('a[href^="tel:"]').forEach(a => a.addEventListener("click", () => track_("call_click", { number: a.getAttribute("href").slice(4) })));
 
   /* Audience switch: headline, lede, CTA label and the form's defaults follow the buyer */
@@ -878,8 +879,10 @@
   pb.addEventListener("click", () => setPause(!paused));
   if (still) { stage.classList.add("proofed"); setPause(true); } else play();
 
-  /* Home cards: WhatsApp, floor plans, and preselect the home in the form */
-  $$(".card a.sq").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); openWa(a.dataset.wamsg, "home_card", { home: $("h3", a.closest(".card")).textContent }); }));
+  /* Home cards and floor plans lead to the form with the home already picked */
+  const pickHome = home => { const fh = $("#f-home"); if (fh && home) fh.value = home; };
+  $$(".js-ask").forEach(a => a.addEventListener("click", () => { const home = a.closest(".card").dataset.home; pickHome(home); track_("cta_click", { cta: "home_card", home }); }));
+  $("#faq-ask").addEventListener("click", () => { const fi = $("#f-intent"); fi.value = "Ask a question"; track_("cta_click", { cta: "faq" }); });
   const dlg = $("#plan-dlg"); let planName = "";
   document.addEventListener("click", ev => {
     const b = ev.target.closest(".plan-link"); if (!b) return;
@@ -893,7 +896,7 @@
   });
   $("#plan-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
-  $("#plan-wa").addEventListener("click", ev => { ev.preventDefault(); openWa(`Hi DH Developers, I've seen the floor plan for the ${planName}. Please send availability.`, "floorplan", { home: planName }); });
+  $("#plan-ask").addEventListener("click", () => { dlg.close(); track_("cta_click", { cta: "floorplan", home: planName }); });
 
   /* Inside: thumbnails and a large viewer */
   const mosaic = $("#mosaic"), vImg = $("#v-img"), vCap = $("#v-cap"), vCount = $("#v-count");
@@ -916,20 +919,25 @@
   const mio = new IntersectionObserver(es => { if (es[0].isIntersecting) { map.src = `https://maps.google.com/maps?q=${qq}&z=15&output=embed`; mio.disconnect(); } }, { rootMargin: "300px" });
   mio.observe(map);
 
-  /* Lead form → WhatsApp, with every answer the sales team qualifies on */
-  $("#lead-form").addEventListener("submit", ev => {
+  /* Lead form: saved on our server; the team follows up by phone */
+  const formEl = $("#lead-form"), sendBtn = $("#lead-send"), msgEl = $("#form-msg");
+  formEl.addEventListener("submit", async ev => {
     ev.preventDefault();
-    const d = new FormData(ev.target);
-    const lines = [`Hi DH Developers, I'd like to ${d.get("intent").toLowerCase()} at ${LP.name}.`];
-    if (d.get("name")) lines.push(`Name: ${d.get("name")}`);
-    lines.push(`Phone: ${d.get("phone")}`);
-    if (d.get("email")) lines.push(`Email: ${d.get("email")}`);
-    lines.push(`Home: ${d.get("home")}`);
-    if (d.get("budget")) lines.push(`Budget: ${d.get("budget")}`);
-    lines.push(`Main reason: ${d.get("reason")}`, `Timing: ${d.get("when")}`);
-    if (d.get("msg")) lines.push(d.get("msg"));
-    openWa(lines.join("\n"), "lead_form", { intent: d.get("intent"), home: d.get("home"), budget: d.get("budget"), reason: d.get("reason"), when: d.get("when") });
-    track_("lead_submit", { intent: d.get("intent"), home: d.get("home") });
+    const d = Object.fromEntries(new FormData(formEl));
+    const body = { ...d, consent: !!d.consent, project: LP.name, audience: track, page: location.pathname,
+      source: src.utm_source || src.ref || "", medium: src.utm_medium || "", campaign: src.utm_campaign || "", content: src.utm_content || "" };
+    sendBtn.disabled = true; msgEl.className = "form-msg"; msgEl.textContent = "Sending…";
+    try {
+      const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "Something went wrong.");
+      track_("lead_submit", { intent: d.intent, home: d.home, budget: d.budget, reason: d.reason, when: d.when });
+      formEl.classList.add("sent"); $("#thanks").focus();
+    } catch (err) {
+      msgEl.className = "form-msg err";
+      msgEl.textContent = (err.message || "Something went wrong.") + " Please try again, or call +233 200 584 558.";
+      sendBtn.disabled = false;
+    }
   });
 
   /* Sticky bar on phones: after the hero, hidden while the form is on screen */

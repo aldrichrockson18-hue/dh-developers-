@@ -11,7 +11,6 @@ from pathlib import Path
 
 REPO = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
 BASE = "https://dh-developers-bay.vercel.app"
-WA = "233200584558"
 # The pages carry their own copy of the brand styles, so they don't depend on the main page.
 BASE_CSS = (Path(__file__).resolve().parent / "lp_base.css").read_text()
 # Root-relative image paths so the pages work at /keelson-court, /keelson-court/ and /keelson-court/invest
@@ -119,12 +118,19 @@ LP_CSS = r"""
   @media (max-width: 47.99rem) { body { --bar: 4.25rem; } }
 
   .contact form .field.third { grid-column: span 1; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+  .form-msg { font-size: .9375rem; }
+  .form-msg:empty { display: none; }
+  .form-msg.err { color: #8A2A1B; }
+  .thanks { display: none; grid-column: 1 / -1; align-content: center; gap: 1rem; }
+  .thanks .rule { display: block; width: 3rem; height: 1px; background: var(--gold); }
+  .contact form.sent > *:not(.thanks) { display: none; }
+  .contact form.sent .thanks { display: grid; }
   @media (min-width: 36rem) { .contact form { grid-template-columns: 1fr 1fr; } }
 """
 
 
 def card(p, h):
-    msg = f"Hi DH Developers, I'm interested in the {p['name']} {h['t'].lower()}" + (f" (guide price {h['price']})" if h.get('price') else "") + ". Please send floor plans and availability."
     return f"""
         <article class="card rv" data-home="{e(h['t'])}">
           <div class="ph"><img src="/images/{h['img']}-sm.webp" width="560" height="448" alt="{e(p['name'])}: {e(h['t'])}" loading="lazy" /><span class="tag">{e(h['badge'])}</span></div>
@@ -135,7 +141,7 @@ def card(p, h):
             <div class="tags">{''.join(f'<span class="tag">{e(t)}</span>' for t in h['tags'])}</div>
             <div class="foot">
               <span class="price"><small>Guide price</small>{e(h.get('price') or 'On request')}</span>
-              <a class="sq fill" data-wamsg="{e(msg)}" href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Ask about the {e(p['name'])} {e(h['t'])} on WhatsApp"><svg><use href="#arr"/></svg></a>
+              <a class="sq fill js-ask" href="#enquire" aria-label="Enquire about the {e(p['name'])} {e(h['t'])}"><svg><use href="#arr"/></svg></a>
             </div>
           </div>
         </article>"""
@@ -202,7 +208,6 @@ def page(p):
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arr" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="plus" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-  <symbol id="wa" viewBox="0 0 14 14"><path d="M7 1.2a5.8 5.8 0 0 0-5 8.7L1.3 12.8l3-.8A5.8 5.8 0 1 0 7 1.2z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
 </svg>
 
 <header class="nav lp-nav">
@@ -222,7 +227,7 @@ def page(p):
 <dialog class="plan-dlg" id="plan-dlg" aria-labelledby="plan-title">
   <div class="top"><h3 class="caps-head" id="plan-title">Floor plan</h3><button type="button" class="sq" id="plan-close" aria-label="Close floor plan"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
   <img id="plan-img" src="" alt="" />
-  <div class="bot"><span>Layouts are indicative and can change during construction.</span><a class="btn btn-solid" id="plan-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">Ask about this home<svg><use href="#arr"/></svg></a></div>
+  <div class="bot"><span>Layouts are indicative and can change during construction.</span><a class="btn btn-solid" id="plan-ask" href="#enquire">Ask about this home<svg><use href="#arr"/></svg></a></div>
 </dialog>
 
 <main id="top">
@@ -234,7 +239,7 @@ def page(p):
         <p class="lede muted" id="lp-lede">{e(t0['lede'])}</p>
         <div class="ctas">
           <a class="btn btn-solid js-cta" href="#enquire">{e(t0['cta'])}<svg><use href="#arr"/></svg></a>
-          <a class="btn btn-line" id="hero-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-line" href="#homes">Homes &amp; prices</a>
         </div>
         <div class="chips" role="group" aria-labelledby="chips-l"><p id="chips-l">I'm buying</p><div>{chips}</div></div>
       </div>
@@ -340,8 +345,8 @@ def page(p):
       <aside class="rv">
         <p class="label eyebrow">Questions</p>
         <h2 class="h2">Asked often, answered plainly.</h2>
-        <p class="muted">Anything else? A real person replies on WhatsApp.</p>
-        <a class="btn btn-solid" id="faq-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">Ask us<svg><use href="#arr"/></svg></a>
+        <p class="muted">Anything else? Leave your number and a real person will call you back.</p>
+        <a class="btn btn-solid" id="faq-ask" href="#enquire">Ask us<svg><use href="#arr"/></svg></a>
       </aside>
       <div class="rv d1">{faqs}</div>
     </div>
@@ -358,6 +363,7 @@ def page(p):
           </dl>
         </div>
         <form id="lead-form">
+          <div class="thanks" tabindex="-1" id="thanks"><p class="label eyebrow">{e(p['name'])}</p><h2>Thank you. We have your details.</h2><span class="rule" aria-hidden="true"></span><p class="muted">{e(p['thanks'])}</p><p class="muted">Need us sooner? Call <a href="tel:+233200584558" style="text-decoration:underline">+233 200 584 558</a>.</p></div>
           <p class="label eyebrow">{e(p['name'])}</p>
           <h2 id="form-h">{e(p['form_h'])}</h2>
           <p class="muted">{e(p['form_p'])}</p>
@@ -370,8 +376,10 @@ def page(p):
           <label class="field half"><span>When</span><select name="when"><option>Ready now</option><option>Within 3 months</option><option>3–12 months</option><option>Just exploring</option></select></label>
           <label class="field"><span>I'd like to</span><select name="intent" id="f-intent">{intent_opts}</select></label>
           <label class="field"><span>Anything else</span><textarea name="msg" placeholder="{e(p['msg_ph'])}"></textarea></label>
-          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that DH Developers may contact me by phone, WhatsApp or email about this enquiry. We won't share your details.</span></label>
-          <button class="btn btn-solid" type="submit">Send on WhatsApp<svg><use href="#arr"/></svg></button>
+          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that DH Developers may contact me by phone, text or email about this enquiry. We won't share your details.</span></label>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-solid" type="submit" id="lead-send">Send enquiry<svg><use href="#arr"/></svg></button>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
           <p class="note">{e(p['reply'])} Prefer to call? <a href="tel:+233200584558" style="text-decoration:underline">+233 200 584 558</a></p>
         </form>
       </div>
@@ -385,7 +393,6 @@ def page(p):
     <a href="#top" class="lockup" aria-label="DH Developers, back to top"><img src="/images/dh-mark-flat.png" alt="DH Developers" width="48" height="26" /><span class="rule" aria-hidden="true"></span><span class="word"><b>DH</b><span>DEVELOPERS</span></span></a>
     <span class="slg">The Gold Standard</span>
     <div class="links">
-      <a href="https://wa.me/{WA}" id="foot-wa" target="_blank" rel="noopener">WhatsApp</a>
       <a href="tel:+233200440730">+233 200 440 730</a>
       <a href="https://instagram.com/dhdevelopersgh" target="_blank" rel="noopener">@dhdevelopersgh</a>
     </div>
@@ -394,7 +401,7 @@ def page(p):
 </footer>
 
 <div class="bar-cta" id="bar-cta">
-  <a class="btn btn-line" id="bar-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-line" href="tel:+233200584558">Call</a>
   <a class="btn btn-solid js-cta js-short" href="#enquire">{e(t0.get('short', t0['cta']))}</a>
 </div>
 
@@ -407,7 +414,6 @@ def page(p):
 
 JS = r"""
 (() => {
-  const WA = "233200584558";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -421,18 +427,11 @@ JS = r"""
   const fresh = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"].reduce((o, k) => (q.get(k) ? { ...o, [k]: q.get(k).slice(0, 60) } : o), {});
   try { if (Object.keys(fresh).length) sessionStorage.setItem(SRC_KEY, JSON.stringify(fresh)); } catch (e) {}
   const src = (() => { try { return JSON.parse(sessionStorage.getItem(SRC_KEY)) || {}; } catch (e) { return {}; } })();
-  const refTag = () => [LP.name, track, src.ref || src.utm_source, src.utm_campaign, src.utm_content].filter(Boolean).join(" / ");
   const track_ = (name, data = {}) => {
     const payload = { project: LP.name, audience: track, ...data, source: src.utm_source || src.ref || "direct", campaign: src.utm_campaign || "" };
     try { window.va && window.va("event", { name, data: payload }); } catch (e) {}
     (window.dataLayer = window.dataLayer || []).push({ event: name, ...payload });
   };
-  const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text + `\n\n(Ref: ${refTag()})`)}`;
-  const openWa = (text, placement, extra = {}) => { track_("whatsapp_click", { placement, ...extra }); window.open(wa(text), "_blank", "noopener"); };
-  const hello = () => `Hi DH Developers, I'm interested in ${LP.name}.`;
-  const bindWa = (el, placement, msg) => { if (!el) return; el.addEventListener("click", ev => { ev.preventDefault(); openWa(typeof msg === "function" ? msg() : msg, placement); }); };
-  bindWa($("#hero-wa"), "hero", hello); bindWa($("#faq-wa"), "faq", () => `Hi DH Developers, I have a question about ${LP.name}.`);
-  bindWa($("#foot-wa"), "footer", hello); bindWa($("#bar-wa"), "sticky_bar", hello);
   $$('a[href^="tel:"]').forEach(a => a.addEventListener("click", () => track_("call_click", { number: a.getAttribute("href").slice(4) })));
 
   /* Audience switch: headline, lede, CTA label and the form's defaults follow the buyer */
@@ -468,8 +467,10 @@ JS = r"""
   pb.addEventListener("click", () => setPause(!paused));
   if (still) { stage.classList.add("proofed"); setPause(true); } else play();
 
-  /* Home cards: WhatsApp, floor plans, and preselect the home in the form */
-  $$(".card a.sq").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); openWa(a.dataset.wamsg, "home_card", { home: $("h3", a.closest(".card")).textContent }); }));
+  /* Home cards and floor plans lead to the form with the home already picked */
+  const pickHome = home => { const fh = $("#f-home"); if (fh && home) fh.value = home; };
+  $$(".js-ask").forEach(a => a.addEventListener("click", () => { const home = a.closest(".card").dataset.home; pickHome(home); track_("cta_click", { cta: "home_card", home }); }));
+  $("#faq-ask").addEventListener("click", () => { const fi = $("#f-intent"); fi.value = "Ask a question"; track_("cta_click", { cta: "faq" }); });
   const dlg = $("#plan-dlg"); let planName = "";
   document.addEventListener("click", ev => {
     const b = ev.target.closest(".plan-link"); if (!b) return;
@@ -483,7 +484,7 @@ JS = r"""
   });
   $("#plan-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
-  $("#plan-wa").addEventListener("click", ev => { ev.preventDefault(); openWa(`Hi DH Developers, I've seen the floor plan for the ${planName}. Please send availability.`, "floorplan", { home: planName }); });
+  $("#plan-ask").addEventListener("click", () => { dlg.close(); track_("cta_click", { cta: "floorplan", home: planName }); });
 
   /* Inside: thumbnails and a large viewer */
   const mosaic = $("#mosaic"), vImg = $("#v-img"), vCap = $("#v-cap"), vCount = $("#v-count");
@@ -506,20 +507,25 @@ JS = r"""
   const mio = new IntersectionObserver(es => { if (es[0].isIntersecting) { map.src = `https://maps.google.com/maps?q=${qq}&z=15&output=embed`; mio.disconnect(); } }, { rootMargin: "300px" });
   mio.observe(map);
 
-  /* Lead form → WhatsApp, with every answer the sales team qualifies on */
-  $("#lead-form").addEventListener("submit", ev => {
+  /* Lead form: saved on our server; the team follows up by phone */
+  const formEl = $("#lead-form"), sendBtn = $("#lead-send"), msgEl = $("#form-msg");
+  formEl.addEventListener("submit", async ev => {
     ev.preventDefault();
-    const d = new FormData(ev.target);
-    const lines = [`Hi DH Developers, I'd like to ${d.get("intent").toLowerCase()} at ${LP.name}.`];
-    if (d.get("name")) lines.push(`Name: ${d.get("name")}`);
-    lines.push(`Phone: ${d.get("phone")}`);
-    if (d.get("email")) lines.push(`Email: ${d.get("email")}`);
-    lines.push(`Home: ${d.get("home")}`);
-    if (d.get("budget")) lines.push(`Budget: ${d.get("budget")}`);
-    lines.push(`Main reason: ${d.get("reason")}`, `Timing: ${d.get("when")}`);
-    if (d.get("msg")) lines.push(d.get("msg"));
-    openWa(lines.join("\n"), "lead_form", { intent: d.get("intent"), home: d.get("home"), budget: d.get("budget"), reason: d.get("reason"), when: d.get("when") });
-    track_("lead_submit", { intent: d.get("intent"), home: d.get("home") });
+    const d = Object.fromEntries(new FormData(formEl));
+    const body = { ...d, consent: !!d.consent, project: LP.name, audience: track, page: location.pathname,
+      source: src.utm_source || src.ref || "", medium: src.utm_medium || "", campaign: src.utm_campaign || "", content: src.utm_content || "" };
+    sendBtn.disabled = true; msgEl.className = "form-msg"; msgEl.textContent = "Sending…";
+    try {
+      const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "Something went wrong.");
+      track_("lead_submit", { intent: d.intent, home: d.home, budget: d.budget, reason: d.reason, when: d.when });
+      formEl.classList.add("sent"); $("#thanks").focus();
+    } catch (err) {
+      msgEl.className = "form-msg err";
+      msgEl.textContent = (err.message || "Something went wrong.") + " Please try again, or call +233 200 584 558.";
+      sendBtn.disabled = false;
+    }
   });
 
   /* Sticky bar on phones: after the hero, hidden while the form is on screen */
@@ -597,7 +603,7 @@ K_HOMES = [
     dict(t="2-bed duplex penthouse", img="keelson-living-lit", plan="k-2ph", tags=["185 m²", "2 bed + office"], price="$320,000", badge="Penthouse"),
 ]
 H_HOMES = [
-    dict(t="Studio apartment", img="highbury-apartments", plan="h-studio", tags=["40 m²", "Studio"], price="$75,000", badge="Off-plan"),
+    dict(t="Studio apartment", img="highbury-apartments", plan="h-studio", tags=["40 m²", "Studio"], price="$89,000", badge="Off-plan"),
     dict(t="1-bed apartment", img="highbury-kitchen", plan="h-1bed", tags=["50 m²", "1 bedroom"], price="$99,000", badge="Off-plan"),
     dict(t="2-bed apartment", img="highbury-bedroom", plan="h-2bed", tags=["80 m²", "2 bedrooms"], price="$169,000", badge="Off-plan"),
     dict(t="3-bed detached home", img="highbury-homes-day", plan="h-3bed", tags=["210 m²", "3 bedrooms"], price="$320,000", badge="Detached"),
@@ -607,11 +613,11 @@ C_HOMES = [
     dict(t="Studio apartment", img="casaviva-living", plan="c-studio", tags=["50 m²", "Studio"], price="$120,000", badge="Off-plan"),
     dict(t="1-bed apartment", img="casaviva-bedroom", plan="c-1bed", tags=["65–75 m²", "1 bedroom"], price="$165,000", badge="Off-plan"),
     dict(t="2-bed apartment", img="casaviva-kitchen", plan="c-2bed", tags=["100–125 m²", "2 bedrooms"], price="$240,000", badge="Off-plan"),
-    dict(t="3-bed townhome", img="casaviva-render", plan="c-3th", tags=["160 m²", "3 bedrooms"], price="$450,000", badge="Townhome"),
+    dict(t="3-bed townhome", img="casaviva-render", plan="c-3th", tags=["160 m²", "3 bedrooms"], price="$550,000", badge="Townhome"),
     dict(t="4-bed townhome", img="casaviva-townhome-dining", plan="c-4th", tags=["220 m²", "4 bedrooms"], price="$620,000", badge="Townhome"),
 ]
 X_K = dict(slug="keelson-court", name="Keelson Court", img="keelson-render", alt="Render of Keelson Court at dusk", line="East Legon apartments, from ₵1.4M")
-X_H = dict(slug="highbury", name="Highbury", img="highbury-homes-day", alt="Render of Highbury's detached homes", line="Gated family community, from $75,000")
+X_H = dict(slug="highbury", name="Highbury", img="highbury-homes-day", alt="Render of Highbury's detached homes", line="Gated family community, from $89,000")
 X_C = dict(slug="casa-viva", name="Casa Viva", img="casaviva-front", alt="Render of Casa Viva among trees", line="Airport Residential, from $120,000")
 STEPS_HC = [
     ("Reserve", "A reservation fee holds your home at today's price.", "$5,000"),
@@ -638,7 +644,7 @@ PAGES = [
         },
         intents=["Book a viewing", "Book a video tour", "Get prices and a rental example", "Request a multi-unit proposal", "Start a reservation", "Ask a question"],
         budgets=["Under $100,000", "$100,000–$200,000", "$200,000–$350,000", "Over $350,000"],
-        figures=[("5", "Home types, studio to penthouse", True), ("10", "Storeys in East Legon", True), ("$5,000", "Reserves a unit", True), ("13 min", "From the airport", False)],
+        figures=[("5", "Home types, studio to penthouse", True), ("8", "Storeys in East Legon", True), ("$5,000", "Reserves a unit", True), ("13 min", "From the airport", False)],
         why_h="Four sizes of life, one award-winning address.",
         why_p="Winner of Best Apartment/Condominium Development in Ghana at the African Property Awards.",
         why_img="keelson-render", why_alt="Render of Keelson Court at dusk",
@@ -646,7 +652,7 @@ PAGES = [
              ("A building that runs itself", "Concierge, lifts and backup power, so the building keeps working when you're busy or away."),
              ("Downstairs, upstairs", "A pool and rooftop lounge, a gym, a restaurant and a dental clinic, all in the building."),
              ("In the middle of East Legon", "Near banks, malls, restaurants and international schools, about 13 minutes from the airport.")],
-        homes_h="Real numbers, up front.", homes_p="Every Keelson Court home with its size and guide price. Tap the arrow and we reply on WhatsApp with floor plans and availability.",
+        homes_h="Real numbers, up front.", homes_p="Every Keelson Court home with its size and guide price. Tap the arrow to ask about one, or open its floor plan.",
         price_note="Guide prices are averages across layouts from our current brochure. Prices can change, so confirm with us.",
         homes=K_HOMES,
         inside_h="Every room, considered.", inside_p="Marble floors, handleless kitchens, backlit feature walls and en-suite baths.",
@@ -682,25 +688,26 @@ PAGES = [
              ("Can my company buy several units?", "Yes. Tell us how many staff and for how long, and we'll prepare a multi-unit proposal."),
              ("Can I visit?", "Yes. Book a viewing, or come to our sales office at No. 3 Bamboo St, East Legon.")],
         form_img="keelson-open-plan", form_alt="Keelson Court open-plan living and kitchen",
-        form_h="Book a viewing, or just ask.", form_p="Leave your number and a named salesperson replies within 15 minutes in working hours (7 am to 10 pm). Sending opens WhatsApp with your details ready.",
+        form_h="Book a viewing, or just ask.", form_p="Leave your number and a named salesperson calls you back within 15 minutes in working hours (7 am to 10 pm).",
+        thanks="A member of our sales team will call you within 15 minutes in working hours (7 am to 10 pm). After hours, we'll call by 9 am.",
         msg_ph="Where do you work, or when does your current rent run out?", reply="We reply within 15 minutes, 7 am to 10 pm. After hours, we call by 9 am.",
         cross_h="Also selling", cross=[X_H, X_C],
     ),
     dict(
         slug="highbury", name="Highbury", area="East Legon Adjiringanor",
         title="Highbury, East Legon Adjiringanor · DH Developers",
-        desc="A gated family community in Adjiringanor: apartments from $75,000 and detached homes from $320,000. Reserve with $5,000.",
+        desc="A gated family community in Adjiringanor: apartments from $89,000 and detached homes from $320,000. Reserve with $5,000.",
         og_alt="Render of Highbury's detached homes and apartment building",
-        where="Adjiringanor, East Legon", from_="$75,000", sketch="highbury-sketch", render="highbury-apartments", render_alt="Render of the Highbury apartment building",
+        where="Adjiringanor, East Legon", from_="$89,000", sketch="highbury-sketch", render="highbury-apartments", render_alt="Render of the Highbury apartment building",
         tag_k="Detached homes from", tag_v="$320,000",
         default="family",
         tracks={
-            "family": dict(chip="For my family", h1="Room for your family to grow, and neighbours to grow up with.", lede="A gated community in Adjiringanor with a pool, a gym and 24-hour security. Detached 3 and 4-bed homes, and apartments from $75,000.", cta="Book a family tour", reason="A home for my family", intent="Book a family site tour"),
-            "renting": dict(chip="To stop renting", h1="Stop renting someone else's house.", lede="Start paying for your own as it's built. Reserve with $5,000 and spread the balance over up to 3 years.", cta="Book a family tour", reason="To stop renting", intent="Book a family site tour"),
+            "family": dict(chip="For my family", h1="Room for your family to grow, and neighbours to grow up with.", lede="A gated community in Adjiringanor with a pool, a gym and 24-hour security. Detached 3 and 4-bed homes, and apartments from $89,000.", cta="Book a tour", reason="A home for my family", intent="Book a site tour"),
+            "renting": dict(chip="To stop renting", h1="Stop renting someone else's house.", lede="Start paying for your own as it's built. Reserve with $5,000 and spread the balance over up to 3 years.", cta="Book a tour", reason="To stop renting", intent="Book a site tour"),
             "abroad": dict(chip="From abroad", h1="A family home in Ghana, ready whenever you are.", lede="And looked after while you're away, in a gated, managed community about 17 minutes from the airport.", cta="Book a video tour", reason="A family base in Ghana", intent="Book a video tour"),
-            "invest": dict(chip="To rent out", h1="An easy first rental.", lede="Managed, secure, inside a family community. Studios from $75,000 and 1-beds from $99,000.", cta="Get the numbers", reason="Rental income", intent="Get prices and a rental example"),
+            "invest": dict(chip="To rent out", h1="An easy first rental.", lede="Managed, secure, inside a family community. Studios from $89,000 and 1-beds from $99,000.", cta="Get the numbers", reason="Rental income", intent="Get prices and a rental example"),
         },
-        intents=["Book a family site tour", "Book a video tour", "Get prices and a rental example", "Start a reservation", "Ask a question"],
+        intents=["Book a site tour", "Book a video tour", "Get prices and a rental example", "Start a reservation", "Ask a question"],
         budgets=["Under $100,000", "$100,000–$200,000", "$200,000–$350,000", "Over $350,000"],
         figures=[("270 m²", "Largest detached home", False), ("4", "Bedrooms, at most", True), ("$5,000", "Reserves a home", True), ("3 yrs", "To pay the balance, at most", False)],
         why_h="A community, not just a compound.",
@@ -710,7 +717,7 @@ PAGES = [
              ("A house with its own front door", "Fully detached 3 and 4-bed homes of 210 and 270 m², beside an apartment building."),
              ("Somewhere to be together", "A pool and a gym inside the gates."),
              ("Everyday life, close by", "Hospitals, schools and supermarkets within five minutes. Calmer than central East Legon, still within reach of it.")],
-        homes_h="From a first studio to a family home.", homes_p="Every Highbury home with its size and guide price. Tap the arrow and we reply on WhatsApp with floor plans and availability.",
+        homes_h="From a first studio to a family home.", homes_p="Every Highbury home with its size and guide price. Tap the arrow to ask about one, or open its floor plan.",
         price_note="Guide prices from our current price list. Prices can change, so confirm with us.",
         homes=H_HOMES,
         inside_h="Made for everyday family life.", inside_p="Open kitchens with breakfast bars, light-filled bedrooms and a double-height living room.",
@@ -718,11 +725,11 @@ PAGES = [
                ["highbury-bedroom", "Bedroom", "Highbury bedroom with rattan headboard and green artwork"],
                ["highbury-living", "Living", "Highbury living room seen from above, with a double-height stair"],
                ["highbury-homes-night", "Homes", "Evening render of Highbury's detached homes"]],
-        asks_h="What families ask first.", asks_p="The questions that matter before a family tour.",
+        asks_h="What families ask first.", asks_p="The questions that matter before a tour.",
         asks=[("Is it safe for the children?", "Highbury is gated, with 24-hour security and a concierge."),
               ("Can we afford it on a family budget?", "Reserve with $5,000, put down 20% and spread the balance over up to 3 years while it's built."),
               ("What's nearby?", "Hospitals, schools and supermarkets are within five minutes. Ask us for drive times to your children's schools.")],
-        pay_h="Stop paying rent. Start paying for your own.", pay_p="Lock today's price, then pay in stages while your home is built.",
+        pay_h="Lock today's price. Pay as it's built.", pay_p="Reserve with $5,000, put down 20% and pay the rest in stages while your home is built.",
         steps=STEPS_HC,
         loc_h="Calm, and close to everything.", loc_p="In Adjiringanor, East Legon, with schools, hospitals and supermarkets a few minutes away.",
         address="Adjiringanor, East Legon, Accra", map="Adjiringanor, East Legon, Accra",
@@ -733,9 +740,10 @@ PAGES = [
              ("What's the difference between the homes?", "Studios, 1 and 2-bed apartments are in the apartment building. The 3 and 4-bed homes are fully detached, at 210 and 270 m²."),
              ("Is Highbury gated?", "Yes. It's a gated community with 24-hour security, a concierge, a pool and a gym."),
              ("Can I rent out a studio or 1-bed?", "Yes. Ask us for a rental example on the home you're considering. It's a forecast, not a promise."),
-             ("Can we see it as a family?", "Yes. Book a family site tour. Saturdays suit most families. If you're abroad, we'll do a video tour at your local time.")],
+             ("Can we visit?", "Yes. Book a site tour. Saturdays suit most families. If you're abroad, we'll do a video tour at your local time.")],
         form_img="highbury-homes-day", form_alt="Daytime aerial render of Highbury's detached homes",
-        form_h="Book a family tour, or just ask.", form_p="Leave your number and we'll call to find a time the whole family can make. Sending opens WhatsApp with your details ready.",
+        form_h="Book a tour, or just ask.", form_p="Leave your number and we'll call to find a time that suits you.",
+        thanks="We'll call you shortly to find a time for your tour. In working hours (7 am to 10 pm) that's usually within 15 minutes.",
         msg_ph="How many in the family, and which schools are the children in?", reply="We reply within 15 minutes, 7 am to 10 pm. After hours, we call by 9 am.",
         cross_h="Also selling", cross=[X_K, X_C],
     ),
@@ -745,7 +753,7 @@ PAGES = [
         desc="Apartments and townhomes in Airport Residential, composed around wood, light and a garden courtyard. Private viewings by appointment.",
         og_alt="Render of Casa Viva among trees",
         where="37 Aviation Road, Airport Residential", from_="$120,000", sketch="casaviva-sketch", render="casaviva-front", render_alt="Render of the Casa Viva apartment building among trees",
-        tag_k="Townhomes from", tag_v="$450,000",
+        tag_k="Townhomes from", tag_v="$550,000",
         default="legacy",
         tracks={
             "legacy": dict(chip="To hand down", h1="Built to be handed down, with papers to match.", lede="Apartments and townhomes in Airport Residential, composed around wood, light and a garden courtyard. Reserve before it's real.", cta="Request a private viewing", short="Private viewing", reason="A home to hand down", intent="Request a private viewing"),
@@ -763,7 +771,7 @@ PAGES = [
              ("Two ways to live", "Studio to 2-bed apartments, and 3 and 4-bed townhomes of 160 and 220 m²."),
              ("Quietly well equipped", "Pool and lounge, gym, concierge and optional smart-home technology."),
              ("An established address", "Airport Residential, close to the airport, international schools, hospitals, embassies and offices.")],
-        homes_h="Apartments and townhomes.", homes_p="Every Casa Viva home with its size and guide price. Tap the arrow to ask about one on WhatsApp.",
+        homes_h="Apartments and townhomes.", homes_p="Every Casa Viva home with its size and guide price. Tap the arrow to ask about one, or open its floor plan.",
         price_note="Guide prices from our current brochure. Prices can change, so confirm with us.",
         homes=C_HOMES,
         inside_h="Timber, stone and greenery.", inside_p="Apartments and townhomes built around a garden courtyard and an indoor pool.",
@@ -792,6 +800,7 @@ PAGES = [
              ("Is smart-home technology included?", "It's optional. Ask us what's available for the home you're considering.")],
         form_img="casaviva-courtyard", form_alt="Render of the Casa Viva courtyard",
         form_h="Request a private viewing.", form_p="Leave your number and a senior member of our sales team will be in touch personally within the hour (7 am to 10 pm).",
+        thanks="A senior member of our sales team will be in touch personally within the hour (7 am to 10 pm).",
         msg_ph="Who is this home for, and when are you next in Accra?", reply="A personal reply within the hour, 7 am to 10 pm.",
         cross_h="Also selling", cross=[X_K, X_H],
     ),

@@ -515,7 +515,7 @@
 
       <div class="switch" role="tablist" aria-label="Choose a development">
         <button type="button" role="tab" aria-selected="true" data-go="0"><b>Keelson Court</b><span>East Legon · from ₵1.4M</span></button>
-        <button type="button" role="tab" aria-selected="false" data-go="1"><b>Highbury</b><span>Adjiringanor · from $75,000</span></button>
+        <button type="button" role="tab" aria-selected="false" data-go="1"><b>Highbury</b><span>Adjiringanor · from $89,000</span></button>
         <button type="button" role="tab" aria-selected="false" data-go="2"><b>Casa Viva</b><span>Airport Residential · from $120,000</span></button>
       </div>
       <div class="stage" id="stage">
@@ -590,7 +590,7 @@
         <div class="rv"><b data-count>15</b><span>Home types, studio to 4-bed</span></div>
         <div class="rv d1"><b data-count>3</b><span>Developments selling now</span></div>
         <div class="rv d2"><b data-count>$5,000</b><span>Reserves a unit</span></div>
-        <div class="rv d3"><b data-count>$75,000</b><span>Lowest guide price (Highbury studio)</span></div>
+        <div class="rv d3"><b data-count>$89,000</b><span>Lowest guide price (Highbury studio)</span></div>
       </div>
     </div>
   </section>
@@ -649,7 +649,7 @@
           <button type="button" aria-expanded="true" aria-controls="p-keelson">
             <span class="thumb"><img src="images/keelson-sketch-sm.webp" alt="Pencil sketch of Keelson Court" loading="lazy" /></span>
             <span class="name">Keelson Court<span class="loc">East Legon · from ₵1.4M</span></span>
-            <span class="line">10 storeys, award-winning, in the heart of East Legon.</span>
+            <span class="line">8 storeys, award-winning, in the heart of East Legon.</span>
             <span class="sq"><svg><use href="#plus"/></svg></span>
           </button>
           <div class="panel" id="p-keelson"><div>
@@ -681,7 +681,7 @@
         <article class="proj" id="highbury" data-kind="apt house">
           <button type="button" aria-expanded="false" aria-controls="p-highbury">
             <span class="thumb"><img src="images/highbury-sketch-sm.webp" alt="Pencil sketch of Highbury" loading="lazy" /></span>
-            <span class="name">Highbury<span class="loc">East Legon Adjiringanor · from $75,000</span></span>
+            <span class="name">Highbury<span class="loc">East Legon Adjiringanor · from $89,000</span></span>
             <span class="line">A gated community: apartments, a pool and fully detached homes.</span>
             <span class="sq"><svg><use href="#plus"/></svg></span>
           </button>
@@ -703,7 +703,7 @@
                 <p class="quote">If community doesn't feel like family, it's just a compound.</p>
                 <p class="muted">An apartment building and fully detached homes in a gated community in East Legon Adjiringanor, with a pool, gym, concierge and 24-hour security. Hospitals, schools and supermarkets within five minutes.</p>
                 <dl>
-                  <div><dt>Apartments</dt><dd>Studio–2 bed, from $75,000</dd></div>
+                  <div><dt>Apartments</dt><dd>Studio–2 bed, from $89,000</dd></div>
                   <div><dt>Detached</dt><dd>3 &amp; 4 bed, from $320,000</dd></div>
                   <div><dt>Sizes</dt><dd>40 m² – 270 m²</dd></div>
                   <div><dt>Location</dt><dd>East Legon Adjiringanor</dd></div>
@@ -739,7 +739,7 @@
                 <p class="muted">Townhomes beside an apartment building, designed around wood, curves and greenery. Pool and lounge, garden courtyard, gym, concierge and optional smart-home tech. International schools, hospitals and the airport within five minutes.</p>
                 <dl>
                   <div><dt>Apartments</dt><dd>Studio–2 bed, from $120,000</dd></div>
-                  <div><dt>Townhomes</dt><dd>3 &amp; 4 bed, from $450,000</dd></div>
+                  <div><dt>Townhomes</dt><dd>3 &amp; 4 bed, from $550,000</dd></div>
                   <div><dt>Sizes</dt><dd>50 m² – 220 m²</dd></div>
                   <div><dt>Location</dt><dd>Airport Residential</dd></div>
                 </dl>
@@ -1040,7 +1040,7 @@
   const noMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const HERO = [
     { name: "Keelson Court", where: "Nii Kotey Amlin Street, East Legon", area: "East Legon", from: "₵1.4M", img: "keelson-render", id: "keelson", alt: "Render of Keelson Court at dusk" },
-    { name: "Highbury", where: "Adjiringanor, East Legon", area: "East Legon Adjiringanor", from: "$75,000", img: "highbury-apartments", id: "highbury", alt: "Render of the Highbury apartment building" },
+    { name: "Highbury", where: "Adjiringanor, East Legon", area: "East Legon Adjiringanor", from: "$89,000", img: "highbury-apartments", id: "highbury", alt: "Render of the Highbury apartment building" },
     { name: "Casa Viva", where: "37 Aviation Road, Airport Residential", area: "Airport Residential", from: "$120,000", img: "casaviva-front", id: "casa-viva", alt: "Render of the Casa Viva apartment building" }];
   const stage = $("#stage"), slides = $$(".slide", stage), sw = $$(".switch button");
   const DWELL = 9500; let hi = 0, t0 = performance.now(), paused = noMotion, hover = false, userFinder = false, proofT;
@@ -1082,8 +1082,8 @@
   $("input", cmp).addEventListener("input", e => cmp.style.setProperty("--pos", e.target.value + "%"));
   const PAIRS = [
     ["keelson-sketch", "keelson-render", "Keelson Court", "Keelson Court, East Legon", "Winner, Best Apartment/Condominium Development in Ghana, African Property Awards"],
-    ["highbury-sketch", "highbury-apartments", "Highbury", "Highbury, East Legon Adjiringanor", "Apartments from $75,000, detached homes from $320,000"],
-    ["casaviva-sketch", "casaviva-front", "Casa Viva", "Casa Viva, Airport Residential", "Apartments from $120,000, townhomes from $450,000"]];
+    ["highbury-sketch", "highbury-apartments", "Highbury", "Highbury, East Legon Adjiringanor", "Apartments from $89,000, detached homes from $320,000"],
+    ["casaviva-sketch", "casaviva-front", "Casa Viva", "Casa Viva, Airport Residential", "Apartments from $120,000, townhomes from $550,000"]];
   $$("#cmp-tabs button").forEach(b => b.addEventListener("click", () => {
     $$("#cmp-tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
     const [sk, rd, name, where, note] = PAIRS[+b.dataset.c];
@@ -1120,7 +1120,7 @@
     { p: "Keelson Court", t: "2-bed apartment", img: "keelson-open-plan", plan: "k-2bed", tags: ["89–95 m²", "2 bedrooms"], meta: K, price: "$195,000", badge: "Award winner" },
     { p: "Keelson Court", t: "3-bed penthouse", img: "keelson-render", plan: "k-3ph", tags: ["175 m²", "3 bed + study"], meta: K, badge: "Penthouse" },
     { p: "Keelson Court", t: "2-bed duplex penthouse", img: "keelson-living-lit", plan: "k-2ph", tags: ["185 m²", "2 bed + office"], meta: K, price: "$320,000", badge: "Penthouse" },
-    { p: "Highbury", t: "Studio apartment", img: "highbury-apartments", plan: "h-studio", tags: ["40 m²", "Studio"], meta: H, price: "$75,000", badge: "Off-plan" },
+    { p: "Highbury", t: "Studio apartment", img: "highbury-apartments", plan: "h-studio", tags: ["40 m²", "Studio"], meta: H, price: "$89,000", badge: "Off-plan" },
     { p: "Highbury", t: "1-bed apartment", img: "highbury-kitchen", plan: "h-1bed", tags: ["50 m²", "1 bedroom"], meta: H, price: "$99,000", badge: "Off-plan" },
     { p: "Highbury", t: "2-bed apartment", img: "highbury-bedroom", plan: "h-2bed", tags: ["80 m²", "2 bedrooms"], meta: H, price: "$169,000", badge: "Off-plan" },
     { p: "Highbury", t: "3-bed detached home", img: "highbury-homes-day", plan: "h-3bed", tags: ["210 m²", "3 bedrooms"], meta: H, price: "$320,000", badge: "Detached" },
@@ -1128,7 +1128,7 @@
     { p: "Casa Viva", t: "Studio apartment", img: "casaviva-living", plan: "c-studio", tags: ["50 m²", "Studio"], meta: C, price: "$120,000", badge: "Off-plan" },
     { p: "Casa Viva", t: "1-bed apartment", img: "casaviva-bedroom", plan: "c-1bed", tags: ["65–75 m²", "1 bedroom"], meta: C, price: "$165,000", badge: "Off-plan" },
     { p: "Casa Viva", t: "2-bed apartment", img: "casaviva-kitchen", plan: "c-2bed", tags: ["100–125 m²", "2 bedrooms"], meta: C, price: "$240,000", badge: "Off-plan" },
-    { p: "Casa Viva", t: "3-bed townhome", img: "casaviva-render", plan: "c-3th", tags: ["160 m²", "3 bedrooms"], meta: C, price: "$450,000", badge: "Townhome" },
+    { p: "Casa Viva", t: "3-bed townhome", img: "casaviva-render", plan: "c-3th", tags: ["160 m²", "3 bedrooms"], meta: C, price: "$550,000", badge: "Townhome" },
     { p: "Casa Viva", t: "4-bed townhome", img: "casaviva-townhome-dining", plan: "c-4th", tags: ["220 m²", "4 bedrooms"], meta: C, price: "$620,000", badge: "Townhome" }
   ];
   const rail = $("#rail");

@@ -34,6 +34,12 @@ Each development has its own page, and each page has a version per buyer type fr
 | Casa Viva | Downsizers | `/casa-viva/downsize` |
 | Casa Viva | Portfolio | `/casa-viva/invest` |
 
-The audience changes the headline, the button labels and the form's "Main reason" default. WhatsApp messages from a landing page end with `(Ref: development / audience / source / campaign / content)`, and Vercel Analytics shows page views per path, so each audience link reports separately even on the free plan.
+The audience changes the headline, the button labels and the form's "Main reason" default. Vercel Analytics shows page views per path, so each audience link reports separately even on the free plan.
 
 Example ad link: `https://dh-developers-bay.vercel.app/keelson-court/invest?utm_source=instagram&utm_campaign=keelson-invest-dec&utm_content=reel-01`
+
+## Enquiries from the landing pages
+
+The landing pages have no WhatsApp buttons. Their form posts to `/api/lead`, which saves each enquiry as a private JSON file in the `dh-developers-leads` Vercel Blob store (`leads/YYYY-MM/...`). Each enquiry keeps the development, audience and the ad's `utm_source`, `utm_campaign` and `utm_content`.
+
+The sales team reads them at `/leads`, which can filter, search and download a CSV. It asks for a password: set it as the `LEADS_KEY` environment variable in Vercel (Settings, Environment Variables, Production), then redeploy. Until `LEADS_KEY` is set, `/leads` shows nothing.

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Enquiries · DH Developers</title>
+<link rel="icon" type="image/png" href="/images/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --ivory: #FDFCF9; --sand: #E8DFCB; --stone: #B3A88F; --gold: #C6A14E; --umber: #1C1914; --line: #E5DDCC; --ink-2: rgba(28,25,20,.72); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hanken Grotesk", system-ui, sans-serif; background: var(--ivory); color: var(--umber); line-height: 1.5; }
+  .wrap { max-width: 90rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
+  .brand { display: flex; align-items: center; gap: .875rem; }
+  .brand img { width: 44px; }
+  h1 { font-family: Archivo, Arial, sans-serif; font-weight: 500; font-size: 1.5rem; }
+  .muted { color: var(--ink-2); font-size: .9375rem; }
+  button, input, select { font: inherit; color: inherit; }
+  .btn { height: 2.75rem; padding: 0 1.125rem; border: 1px solid var(--umber); border-radius: 2px; background: var(--umber); color: var(--ivory); font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--umber); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  input, select { height: 2.75rem; border: 1px solid var(--line); border-radius: 2px; padding: 0 .75rem; background: #fff; }
+  input:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  #login { max-width: 26rem; margin: 12vh auto 0; display: grid; gap: .875rem; }
+  #login h1 { margin-bottom: .25rem; }
+  .err { color: #8A2A1B; font-size: .9375rem; min-height: 1.4em; }
+  .bar { display: flex; flex-wrap: wrap; gap: .625rem; align-items: center; margin-bottom: 1rem; }
+  .bar .sp { flex: 1; }
+  .stats { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+  .stats span { border: 1px solid var(--line); border-radius: 2px; padding: .375rem .75rem; font-size: .875rem; }
+  .stats b { font-weight: 500; }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+  th, td { text-align: left; padding: .625rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .6875rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); background: #F4EFE6; white-space: nowrap; position: sticky; top: 0; }
+  td.n { white-space: nowrap; }
+  td.msg { min-width: 16rem; max-width: 28rem; }
+  tr:hover td { background: #FBF8F2; }
+  a { color: inherit; }
+  .empty { padding: 3rem 1rem; text-align: center; color: var(--ink-2); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form id="login">
+    <div class="brand"><img src="/images/dh-mark.png" alt="DH Developers" /><h1>Enquiries</h1></div>
+    <p class="muted">Enter the leads password to see enquiries from the Keelson Court, Highbury and Casa Viva pages.</p>
+    <input type="password" id="key" autocomplete="current-password" placeholder="Password" required />
+    <button class="btn" type="submit" id="go">Open</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section id="app" hidden>
+    <header>
+      <div class="brand"><img src="/images/dh-mark.png" alt="DH Developers" /><div><h1>Enquiries</h1><p class="muted" id="updated"></p></div></div>
+      <div class="bar" style="margin:0">
+        <button class="btn line" id="refresh" type="button">Refresh</button>
+        <button class="btn" id="csv" type="button">Download CSV</button>
+        <button class="btn line" id="out" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="bar">
+      <select id="f-proj" aria-label="Development"><option value="">All developments</option><option>Keelson Court</option><option>Highbury</option><option>Casa Viva</option></select>
+      <input id="f-q" type="search" placeholder="Search name, phone, email, campaign…" aria-label="Search" style="min-width:18rem" />
+      <span class="sp"></span>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Received</th><th>Development</th><th>Name</th><th>Phone</th><th>Email</th><th>Wants to</th><th>Home</th><th>Budget</th><th>Reason</th><th>When</th><th>Message</th><th>Audience</th><th>Source</th><th>Campaign</th><th>Content</th><th>Country</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table><p class="empty" id="empty" hidden>No enquiries yet.</p></div>
+  </section>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const K = "dh_leads_key";
+  let leads = [];
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const when = iso => new Date(iso).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+
+  const load = async key => {
+    $("#go").disabled = true; $("#err").textContent = "";
+    try {
+      const r = await fetch("/api/leads", { headers: { "x-leads-key": key }, cache: "no-store" });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "Couldn't load enquiries.");
+      sessionStorage.setItem(K, key);
+      leads = j.leads; $("#login").hidden = true; $("#app").hidden = false;
+      $("#updated").textContent = `${j.count} enquiries · updated ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+      render();
+    } catch (e) {
+      sessionStorage.removeItem(K); $("#app").hidden = true; $("#login").hidden = false; $("#err").textContent = e.message;
+    } finally { $("#go").disabled = false; }
+  };
+
+  const filtered = () => {
+    const p = $("#f-proj").value, q = $("#f-q").value.trim().toLowerCase();
+    return leads.filter(l => (!p || l.project === p) && (!q || [l.name, l.phone, l.email, l.campaign, l.source, l.content, l.msg].join(" ").toLowerCase().includes(q)));
+  };
+  const render = () => {
+    const rows = filtered();
+    $("#rows").innerHTML = rows.map(l => `<tr>
+      <td class="n">${esc(when(l.received_at))}</td><td class="n">${esc(l.project)}</td><td>${esc(l.name)}</td>
+      <td class="n"><a href="tel:${esc(l.phone.replace(/[^0-9+]/g, ""))}">${esc(l.phone)}</a></td>
+      <td>${l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : ""}</td>
+      <td>${esc(l.intent)}</td><td>${esc(l.home)}</td><td class="n">${esc(l.budget)}</td><td>${esc(l.reason)}</td><td class="n">${esc(l.when)}</td>
+      <td class="msg">${esc(l.msg)}</td><td>${esc(l.audience)}</td><td>${esc(l.source)}</td><td>${esc(l.campaign)}</td><td>${esc(l.content)}</td><td>${esc(l.country)}</td></tr>`).join("");
+    $("#empty").hidden = rows.length > 0;
+    const by = {}; rows.forEach(l => by[l.project] = (by[l.project] || 0) + 1);
+    $("#stats").innerHTML = `<span><b>${rows.length}</b> shown</span>` + Object.entries(by).map(([k, v]) => `<span>${esc(k)}: <b>${v}</b></span>`).join("");
+  };
+
+  const COLS = ["received_at", "project", "name", "phone", "email", "intent", "home", "budget", "reason", "when", "msg", "audience", "page", "source", "medium", "campaign", "content", "country"];
+  $("#csv").addEventListener("click", () => {
+    const cell = v => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const val = (l, c) => c === "phone" ? `="${String(l.phone || "").replace(/"/g, "")}"` : cell(l[c]);
+    const csv = [COLS.join(","), ...filtered().map(l => COLS.map(c => c === "phone" ? `"${val(l, c).replace(/"/g, '""')}"` : val(l, c)).join(","))].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `dh-enquiries-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("#login").addEventListener("submit", e => { e.preventDefault(); load($("#key").value); });
+  $("#refresh").addEventListener("click", () => load(sessionStorage.getItem(K) || ""));
+  $("#out").addEventListener("click", () => { sessionStorage.removeItem(K); leads = []; $("#rows").innerHTML = ""; $("#app").hidden = true; $("#login").hidden = false; $("#key").value = ""; });
+  $("#f-proj").addEventListener("change", render); $("#f-q").addEventListener("input", render);
+  const saved = sessionStorage.getItem(K); if (saved) load(saved);
+})();
+</script>
+</body>
+</html>
